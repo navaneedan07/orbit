@@ -32,6 +32,11 @@ jobs:
       - name: Verify Alembic migration graph
         working-directory: backend
         run: alembic heads
+      - name: Checkout pinned pallets/click baseline for repository intelligence test
+        run: |
+          mkdir -p data/repos
+          git clone https://github.com/pallets/click.git data/repos/pallets_click
+          git -C data/repos/pallets_click checkout 08b803cf32ceb2ae6a772c62d5da42757a897d44
       - name: Run deterministic unit & integration test suites
         run: |
           pytest -v backend/tests/test_full_system_integration.py \
@@ -67,4 +72,6 @@ jobs:
         run: |
           git clone --depth 1 --branch "${GITHUB_REF_NAME}" "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
       - name: Validate docker-compose configuration
-        run: docker compose config -q
+        run: |
+          cp .env.example .env
+          docker compose config -q
