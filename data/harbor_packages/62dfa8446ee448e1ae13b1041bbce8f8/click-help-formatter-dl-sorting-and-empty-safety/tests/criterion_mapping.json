@@ -1,0 +1,14 @@
+{
+  "AC-1": [
+    "test_write_dl_empty_iterable_is_safe_noop"
+  ],
+  "AC-2": [
+    "test_write_dl_sort_rows_case_insensitive_and_stable"
+  ],
+  "AC-3": [
+    "test_write_dl_malformed_rows_raise_type_error"
+  ],
+  "AC-4": [
+    "test_write_dl_preserves_insertion_order_by_default"
+  ]
+}

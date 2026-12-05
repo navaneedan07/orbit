@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ORBIT Forge — Innodata AI Hackathon Presentation</title>
+  <style>
+    :root { --bg:#090b0f; --panel:#0e1218; --border:#27272a; --text:#f4f4f5; --muted:#a1a1aa; --emerald:#34d399; --sky:#38bdf8; --amber:#fbbf24; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif; background:var(--bg); color:var(--text); }
+    .deck { max-width: 1200px; margin: 0 auto; padding: 32px 24px 80px; }
+    .slide { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 36px 40px; margin-bottom: 28px; page-break-after: always; }
+    .tag { display:inline-block; font-family: ui-monospace, Consolas, monospace; font-size: 11px; color: var(--emerald); background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.35); border-radius: 6px; padding: 3px 10px; letter-spacing: 0.06em; text-transform: uppercase; }
+    h1 { font-size: 36px; margin: 14px 0 8px; letter-spacing: -0.02em; }
+    h2 { font-size: 26px; margin: 12px 0 12px; letter-spacing: -0.01em; }
+    p, li { color: #d4d4d8; line-height: 1.6; font-size: 15px; }
+    ul { padding-left: 20px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; margin-top: 16px; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+    .box { background: #0a0d12; border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+    .kpi { font-family: ui-monospace, Consolas, monospace; font-size: 26px; font-weight: 700; color: var(--emerald); }
+    .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    img.shot { width: 100%; border-radius: 10px; border: 1px solid #3f3f46; display: block; margin-top: 10px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-size: 11px; text-transform: uppercase; }
+    code { font-family: ui-monospace, Consolas, monospace; color: var(--emerald); background: #141821; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+    .roadmap { color: var(--amber); font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
+    @media (max-width: 860px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<div class="deck">
+
+  <section class="slide">
+    <span class="tag">Slide 01 · Innodata AI Hackathon — Challenge 01</span>
+    <h1>ORBIT Forge</h1>
+    <p style="font-size:19px; color:#e4e4e7;">Autonomous Coding Benchmark Factory &amp; Outcome-Driven AI Engineering Intelligence</p>
+    <p style="color:var(--emerald); font-style:italic;">"ORBIT Forge doesn't simply choose which AI model answers a prompt. It helps determine which AI capabilities can deliver verified engineering outcomes within a defined budget."</p>
+    <img class="shot" src="screenshots/01_project_dashboard.png" alt="ORBIT Forge Dashboard" />
+  </section>
+
+  <section class="slide">
+    <span class="tag">Slide 02 · The Problem</span>
+    <h2>Measuring &amp; Budgeting Real AI Coding Outcomes Is Still Broken</h2>
+    <div class="grid3">
+      <div class="box"><div class="label">Benchmark Drift</div><p>Static public leaderboards do not reflect a team's actual repository, API contracts, or regression surface.</p></div>
+      <div class="box"><div class="label">Token-Price Illusion</div><p>Picking the cheapest per-token model often costs more once retries, failed patches, and debugging are counted.</p></div>
+      <div class="box"><div class="label">Unverified Changes</div><p>Teams need container-verified functional &amp; regression evidence, hard budget caps, and safe human approval gates.</p></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <span class="tag">Slide 03 · Why Existing Approaches Are Insufficient</span>
+    <h2>Static Benchmarks vs. Generic Routers vs. ORBIT Forge</h2>
+    <table>
+      <thead><tr><th>Capability</th><th>Static Benchmarks</th><th>Generic Token Routers</th><th>ORBIT Forge (Implemented)</th></tr></thead>
+      <tbody>
+        <tr><td>Repository-grounded task generation</td><td>Fixed dataset</td><td>None</td><td>Tree-sitter/AST + 7-gate self-auditing factory</td></tr>
+        <tr><td>Containerized standard execution</td><td>Manual / custom</td><td>None</td><td>Harbor v0.25.0 (<code>schema_version 1.4</code>, <code>oracle</code>/<code>nop</code>)</td></tr>
+        <tr><td>Model selection signal</td><td>Public leaderboard</td><td>List token price / heuristics</td><td>Measured pass rate, retries, cost/success, regressions</td></tr>
+        <tr><td>Runtime budget &amp; patch safety</td><td>N/A</td><td>Soft rate limits</td><td>Transactional budget reservations + staged patch rollback</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="slide">
+    <span class="tag">Slide 04 · Our Solution</span>
+    <h2>Three Connected Systems in One 16-Stage Platform</h2>
+    <div class="grid3">
+      <div class="box"><div class="kpi">System A</div><div class="label">Coding Task Factory &amp; Harbor</div><p>Repository analysis, orthogonal task generation, verified reference patches, pytest suites, 7-gate Docker verification, and Harbor v0.25.0 execution.</p></div>
+      <div class="box"><div class="kpi" style="color:var(--sky);">System B</div><div class="label">Empirical Model Intelligence</div><p>Multi-provider Docker benchmarking, 5-way classification (infra failures excluded), Beta/Wilson posteriors, and Pareto cost-quality analytics.</p></div>
+      <div class="box"><div class="kpi" style="color:var(--amber);">System C</div><div class="label">Outcome Intelligence &amp; Guardrails</div><p>Prompt-injection scanning, conflict-free DAG decomposition, 3-scenario budget solver, transactional budget guard, independent verification, and adaptive replanning.</p></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <span class="tag">Slide 05 · Coding Task Factory</span>
+    <h2>Verified Baseline &amp; 7-Gate Self-Auditing Challenges on <code>pallets/click</code></h2>
+    <p>Pinned commit <code>08b803cf32ceb2ae6a772c62d5da42757a897d44</code> · Baseline verified in Docker: <strong>2,628 passed, 24 skipped, 1 xfailed</strong> (21.01s).</p>
+    <div class="grid2">
+      <img class="shot" src="screenshots/02_repo_intelligence.png" alt="Repo Intelligence" />
+      <img class="shot" src="screenshots/03_coding_task_factory.png" alt="Coding Task Factory" />
+    </div>
+  </section>
+
+  <section class="slide">
+    <span class="tag">Slide 06 · Harbor v0.25.0 Integration</span>
+    <h2>Standardized, Zero-Leakage Containerized Benchmark Packages</h2>
+    <ul>
+      <li><strong>4 / 4</strong> Click tasks passed all 7 gates including AST mutation testing (<code>80%–100%</code> kill rate).</li>
+      <li>Real <code>harbor lint --json</code>: <strong>0 findings</strong> across all packages (<code>schema_version = "1.4"</code>, <code>verifier.environment_mode = "separate"</code>).</li>
+      <li>Real <code>harbor run</code> CLI: <strong><code>oracle = 1.0</code></strong> (PASS) and <strong><code>nop = 0.0</code></strong> (EXPECTED FAIL), <code>reproducibility_verified = true</code>.</li>
+    </ul>
+    <img class="shot" src="screenshots/04_verification_harbor.png" alt="Verification & Harbor Center" />
+  </section>
+
+  <section class="slide">
+    <span class="tag">Slide 07 · Model Performance Intelligence (Preliminary Real Data)</span>
+    <h2>20 Real Live Docker Benchmark Trials (0 Synthetic Rows)</h2>
+    <table>
+      <thead><tr><th>Model</th><th>Valid Runs (Infra Excl.)</th><th>Completion Rate</th><th>Avg Test Pass</th><th>Regressions</th><th>Avg Cost / Success</th><th>Avg Duration</th></tr></thead>
+      <tbody>
+        <tr><td><code>gemini/gemini-2.5-flash</code> (Pareto)</td><td>8 (0 infra)</td><td><strong>62.5%</strong> (5/8)</td><td>62.5%</td><td>0%</td><td><strong>$0.002465</strong></td><td>16.12s</td></tr>
+        <tr><td><code>groq/openai/gpt-oss-120b</code></td><td>5 (1 infra)</td><td><strong>60.0%</strong> (3/5)</td><td>78.2%</td><td>0%</td><td>$0.004861</td><td>23.69s</td></tr>
+        <tr><td><code>groq/openai/gpt-oss-20b</code></td><td>2 (4 infra)</td><td><strong>50.0%</strong> (1/2)</td><td>50.0%</td><td>0%</td><td>$0.006124</td><td>15.81s</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:13px; color:var(--muted);">Key preliminary finding: <code>gemini-2.5-flash</code> delivered <strong>2.48× lower cost per successful task</strong> than the lower-priced-per-token 20B model. Findings are preliminary due to n=20 sample size.</p>
+    <img class="shot" src="screenshots/05_model_intelligence.png" alt="Model Intelligence Dashboard" />
+  </section>
+
+  <section class="slide">
+    <span class="tag">Slide 08 · Outcome Intelligence &amp; Budget Optimization</span>
+    <h2>Conflict-Free Task DAG &amp; Deterministic 3-Scenario Optimization</h2>
+    <p>Solves <code>E[Cost] = E[A(p, K)] · (c_attempt + c_verify)</code> from real benchmarks across <strong>Budget Optimized</strong>, <strong>Balanced</strong>, and <strong>Quality Optimized</strong> plans with hard budget caps and explicit cold-start mode.</p>
+    <div class="grid2">
+      <img class="shot" src="screenshots/08_dependency_dag.png" alt="Interactive Task DAG" />
+      <img class="shot" src="screenshots/09_budget_scenarios.png" alt="3-Scenario Comparison" />
+    </div>
+  </section>
+
+  <section class="slide">
+    <span class="tag">Slide 09 · Adaptive Execution, Budget Guard &amp; Approval Center</span>
+    <h2>16-Stage SSE Monitor, Concurrency-Safe Spend &amp; Atomic Rollback</h2>
+    <div class="grid2">
+      <img class="shot" src="screenshots/10_live_workflow_monitor.png" alt="Live Workflow Monitor" />
+      <img class="shot" src="screenshots/11_approval_center.png" alt="Approval Center" />
+    </div>
+  </section>
+
+  <section class="slide">
+    <span class="tag">Slide 10 · Technical Architecture &amp; Security</span>
+    <h2>30 DB Tables · 60+ REST/SSE Endpoints · Zero Orphans Verified</h2>
+    <img class="shot" src="screenshots/13_system_architecture.png" alt="Interactive System Architecture" />
+  </section>
+
+  <section class="slide">
+    <span class="tag">Slide 11 · Official Live Demo &amp; Test Verification</span>
+    <h2>Reproducible Evidence on <code>pallets/click</code></h2>
+    <div class="grid3">
+      <div class="box"><div class="kpi">28 / 28</div><div class="label">Automated Tests Passing</div><p>Includes 8-thread concurrency budget test, crash resume, patch rollback, SSE &amp; auth tests.</p></div>
+      <div class="box"><div class="kpi" style="color:var(--sky);">$0.00185</div><div class="label">Actual Reconciled Spend</div><p>Live Gemini execution + independent verification within ₹2,500 ($29.41) Click plan.</p></div>
+      <div class="box"><div class="kpi" style="color:var(--amber);">0 Orphans</div><div class="label">30-Table Integrity Audit</div><p>Every task, Harbor package, benchmark, plan, reservation, and outcome cleanly linked.</p></div>
+    </div>
+    <img class="shot" src="screenshots/12_final_outcome_report.png" alt="Final Outcome Report" />
+  </section>
+
+  <section class="slide">
+    <span class="tag">Slide 12 · Roadmap &amp; Conclusion</span>
+    <h2>Honest Boundaries &amp; Next Engineering Milestones</h2>
+    <ul>
+      <li><span class="roadmap">[ROADMAP]</span> Autonomous AST patch/test synthesis and Harbor Dockerfiles for TypeScript (<code>colinhacks/zod</code>) and C++ (<code>jsoncpp</code>).</li>
+      <li><span class="roadmap">[ROADMAP]</span> Distributed Redis worker queue for asynchronous large-scale multi-model benchmark sweeps.</li>
+      <li><span class="roadmap">[ROADMAP]</span> Expanded 100+ trial cross-provider benchmark corpus (OpenAI, Anthropic, local Ollama) and multi-tenant RBAC SSO.</li>
+    </ul>
+    <div class="box" style="margin-top:20px; border-color:rgba(16,185,129,0.5);">
+      <p style="margin:0; font-size:17px; color:#f4f4f5;"><strong>ORBIT Forge</strong> bridges repository-grounded benchmarking and budget-constrained software delivery — verifiable, reproducible, and ready to run today.</p>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

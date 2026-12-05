@@ -1,0 +1,9 @@
+{
+    "job_name": "2026-12-04__12-39-06",
+    "jobs_dir": "data\\harbor_jobs",
+    "tasks": [
+        {
+            "path": "data\\harbor_packages\\click-short-help-custom-ellipsis"
+        }
+    ]
+}

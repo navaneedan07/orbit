@@ -1,0 +1,44 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.db
+*.sqlite3
+
+# Node / Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.env.local
+
+# Secrets & local config
+.env
+.env.local
+
+# Generated runtime artifacts (keep sample/validated packages if committed)
+data/repos/
+data/sandboxes/
+data/tmp/
+jobs/
+logs/
+*.log
+
+# Intermediate video render scratch files (keep final demo_video.mp4 & orbit_forge_launch_film.mp4)
+submission/video/_work/
+submission/video/_actual_demo_build/
+submission/video/_customer_demo_v2/
+submission/video/_hackathon_demo_v3/
+submission/launch-film/renders/
+submission/launch-film/audio/
+submission/launch-film/audio_clear/
+submission/launch-film/final/orbit_forge_demo_final.mp4
+submission/launch-film/final/orbit_forge_launch_film.mp4
+submission/video/demo_video.mp4
+orbit_forge_demo_final.mp4
+orbit_forge_actual_demo.mp4
+*.webm
+*.wav

@@ -1,0 +1,17 @@
+{
+  "AC-1": [
+    "test_choice_unique_prefix_resolution_and_case_insensitive"
+  ],
+  "AC-2": [
+    "test_choice_exact_match_takes_precedence_over_prefix"
+  ],
+  "AC-3": [
+    "test_choice_ambiguous_prefix_fails_with_candidates"
+  ],
+  "AC-4": [
+    "test_choice_empty_and_disabled_prefix_rejected"
+  ],
+  "AC-5": [
+    "test_choice_allow_prefix_info_dict_compat"
+  ]
+}

@@ -1,0 +1,4 @@
+[
+  "tests/test_info_dict.py",
+  "tests/test_types/test_Choice.py"
+]

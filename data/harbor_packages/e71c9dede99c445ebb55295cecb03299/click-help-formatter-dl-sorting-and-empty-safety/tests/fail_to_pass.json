@@ -1,0 +1,6 @@
+[
+  "tests/test_orbit_help_formatter_dl.py::test_write_dl_empty_iterable_is_safe_noop",
+  "tests/test_orbit_help_formatter_dl.py::test_write_dl_sort_rows_case_insensitive_and_stable",
+  "tests/test_orbit_help_formatter_dl.py::test_write_dl_malformed_rows_raise_type_error",
+  "tests/test_orbit_help_formatter_dl.py::test_write_dl_preserves_insertion_order_by_default"
+]

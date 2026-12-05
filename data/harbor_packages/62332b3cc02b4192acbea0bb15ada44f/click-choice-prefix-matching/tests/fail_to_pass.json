@@ -1,0 +1,7 @@
+[
+  "tests/test_orbit_choice_prefix.py::test_choice_unique_prefix_resolution_and_case_insensitive",
+  "tests/test_orbit_choice_prefix.py::test_choice_exact_match_takes_precedence_over_prefix",
+  "tests/test_orbit_choice_prefix.py::test_choice_ambiguous_prefix_fails_with_candidates",
+  "tests/test_orbit_choice_prefix.py::test_choice_empty_and_disabled_prefix_rejected",
+  "tests/test_orbit_choice_prefix.py::test_choice_allow_prefix_info_dict_compat"
+]

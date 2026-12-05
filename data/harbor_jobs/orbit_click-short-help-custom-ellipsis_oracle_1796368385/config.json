@@ -1,0 +1,9 @@
+{
+    "job_name": "orbit_click-short-help-custom-ellipsis_oracle_1796368385",
+    "jobs_dir": "C:\\git\\innodata\\data\\harbor_jobs",
+    "tasks": [
+        {
+            "path": "C:\\git\\innodata\\data\\harbor_packages\\click-short-help-custom-ellipsis"
+        }
+    ]
+}

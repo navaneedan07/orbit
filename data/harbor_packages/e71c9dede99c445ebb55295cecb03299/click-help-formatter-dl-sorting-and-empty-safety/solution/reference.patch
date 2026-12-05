@@ -1,0 +1,30 @@
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -240,6 +240,7 @@
+         rows: cabc.Iterable[tuple[str, str]],
+         col_max: int = 30,
+         col_spacing: int = 2,
++        sort_rows: bool = False,
+     ) -> None:
+         """Writes a definition list into the buffer.  This is how options
+         and commands are usually formatted.
+@@ -248,8 +249,19 @@
+         :param col_max: the maximum width of the first column.
+         :param col_spacing: the number of spaces between the first and
+                             second column.
++        :param sort_rows: if True, stably sort rows case-insensitively by term
++                          ignoring leading '-', '/', and spaces.
+         """
+         rows = list(rows)
++        if not rows:
++            return
++
++        if any(len(row) != 2 for row in rows):
++            raise TypeError("Expected two columns for definition list")
++
++        if sort_rows:
++            rows = sorted(rows, key=lambda r: r[0].lstrip("-/ ").casefold())
++
+         widths = measure_table(rows)
+         if len(widths) != 2:
+             raise TypeError("Expected two columns for definition list")

@@ -1,0 +1,33 @@
+{
+  "package_id": "6e984d3d-08e1-454d-9372-a5c7ceaff4d7",
+  "harbor_version": "0.25.0",
+  "oracle_status": "completed_zero_reward",
+  "oracle_reward": 0.0,
+  "nop_status": "completed_zero_reward",
+  "nop_reward": 0.0,
+  "reproducibility_verified": false,
+  "runs": {
+    "oracle": {
+      "task_slug": "click-int-range-step-validation",
+      "harbor_version": "0.25.0",
+      "agent": "oracle",
+      "status": "completed_zero_reward",
+      "exit_code": 0,
+      "reward": 0.0,
+      "stdout": "  1/1 Mean: 0.000 ---------------------------------------- 0:00:44 0:00:00\nadhoc \u2022 oracle\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Trials \u2502 Exceptions \u2502  Mean \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502      1 \u2502          0 \u2502 0.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Reward \u2502 Count \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502 0.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 44s\nResults written to \nC:\\git\\innodata\\data\\harbor_jobs\\orbit_click-int-range-step-validation_oracle_1\n796368641\\result.json\nInspect results by running `harbor view C:\\git\\innodata\\data\\harbor_jobs`\nShare results by running `harbor upload \nC:\\git\\innodata\\data\\harbor_jobs\\orbit_click-int-range-step-validation_oracle_1\n796368641`\n\n",
+      "stderr": "",
+      "duration_sec": 64.205
+    },
+    "nop": {
+      "task_slug": "click-int-range-step-validation",
+      "harbor_version": "0.25.0",
+      "agent": "nop",
+      "status": "completed_zero_reward",
+      "exit_code": 0,
+      "reward": 0.0,
+      "stdout": "  1/1 Mean: 0.000 ---------------------------------------- 0:00:57 0:00:00\nadhoc \u2022 nop\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Trials \u2502 Exceptions \u2502  Mean \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502      1 \u2502          0 \u2502 0.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Reward \u2502 Count \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502 0.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 57s\nResults written to \nC:\\git\\innodata\\data\\harbor_jobs\\orbit_click-int-range-step-validation_nop_1796\n368710\\result.json\nInspect results by running `harbor view C:\\git\\innodata\\data\\harbor_jobs`\nShare results by running `harbor upload \nC:\\git\\innodata\\data\\harbor_jobs\\orbit_click-int-range-step-validation_nop_1796\n368710`\n\n",
+      "stderr": "",
+      "duration_sec": 89.341
+    }
+  }
+}

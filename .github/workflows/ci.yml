@@ -1,0 +1,56 @@
+name: ORBIT Forge CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend-tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install backend dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e backend
+          pip install pytest ruff
+      - name: Verify Alembic migration graph
+        working-directory: backend
+        run: alembic heads
+      - name: Run deterministic unit & integration test suites
+        run: |
+          pytest -v backend/tests/test_full_system_integration.py \
+            backend/tests/test_outcome_intelligence.py \
+            backend/tests/test_model_intelligence.py \
+            backend/tests/test_orbit_suite.py \
+            -k "not test_fastapi_end_to_end_factory_and_adaptive_replanning and not test_harbor_v025_package_schema_and_real_cli_lint"
+
+  frontend-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install dependencies
+        run: npm ci
+      - name: Production build & TypeScript check
+        run: npm run build
+
+  docker-config-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate docker-compose configuration
+        run: docker compose config -q

@@ -1,0 +1,8 @@
+{
+    "jobs_dir": "data\\harbor_jobs",
+    "tasks": [
+        {
+            "path": "data\\harbor_packages\\click-short-help-custom-ellipsis"
+        }
+    ]
+}

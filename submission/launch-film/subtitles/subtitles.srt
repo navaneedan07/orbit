@@ -1,0 +1,66 @@
+1
+00:00:00,800 --> 00:00:03,927
+AI coding models are changing software development.
+
+2
+00:00:03,927 --> 00:00:06,870
+But generating code is only part of the problem.
+
+3
+00:00:06,870 --> 00:00:09,752
+What matters is whether that code actually works.
+
+4
+00:00:12,752 --> 00:00:19,736
+Choosing a model based on price or generic benchmarks doesn't
+tell us which one will successfully solve a real engineering task.
+
+5
+00:00:22,736 --> 00:00:24,256
+Introducing ORBIT Forge.
+
+6
+00:00:24,256 --> 00:00:34,136
+An engineering intelligence platform designed to evaluate AI capabilities against
+real software tasks and optimize the cost of verified engineering outcomes.
+
+7
+00:00:37,136 --> 00:00:39,412
+ORBIT starts with real repositories.
+
+8
+00:00:39,412 --> 00:00:48,200
+It analyzes their structure and generates realistic engineering
+tasks, complete with requirements, reference solutions and executable tests.
+
+9
+00:00:51,400 --> 00:00:53,895
+Every task is independently evaluated.
+
+10
+00:00:53,895 --> 00:00:59,344
+Verified tasks are packaged for
+standardized containerized execution through Harbor.
+
+11
+00:01:02,544 --> 00:01:10,680
+ORBIT measures what models actually achieve, tracking reliability,
+execution time and cost across different engineering tasks.
+
+12
+00:01:13,880 --> 00:01:19,792
+Instead of choosing a model for every
+prompt, ORBIT plans around the entire engineering outcome.
+
+13
+00:01:19,792 --> 00:01:26,504
+It decomposes projects, allocates budgets using measured
+model performance and adapts as execution progresses.
+
+14
+00:01:30,104 --> 00:01:31,304
+ORBIT Forge.
+
+15
+00:01:31,304 --> 00:01:34,976
+From AI capability to verified engineering outcomes.

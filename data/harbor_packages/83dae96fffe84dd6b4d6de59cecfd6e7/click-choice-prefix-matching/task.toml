@@ -1,0 +1,46 @@
+schema_version = "1.4"
+artifacts = [
+    "/workspace/src/click/types.py",
+]
+
+[task]
+name = "orbit/click-choice-prefix-matching"
+version = "1.0.0"
+description = "Implement unambiguous prefix matching option in click.Choice"
+authors = [
+    { name = "ORBIT Task Factory", email = "orbit@innodata-hackathon.local" },
+]
+keywords = [
+    "orbit",
+    "click",
+    "edge_case_handling",
+    "medium",
+]
+
+[metadata]
+author_name = "ORBIT Task Factory"
+difficulty = "medium"
+category = "edge_case_handling"
+repository = "https://github.com/pallets/click"
+baseline_commit = "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+tags = [
+    "coding-task-factory",
+    "pallets-click",
+    "edge_case_handling",
+]
+
+[verifier]
+timeout_sec = 300.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 600.0
+user = "orbit"
+
+[environment]
+build_timeout_sec = 600.0
+os = "linux"
+cpus = 2
+memory_mb = 2048
+storage_mb = 4096
+workdir = "/workspace"

@@ -1,0 +1,76 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.8, pytest-8.3.4, pluggy-1.7.0 -- /usr/local/bin/python3.12
+cachedir: /tmp/pytest_cache
+rootdir: /workspace
+configfile: pyproject.toml
+collecting ... collected 53 items
+
+tests/test_orbit_help_formatter_dl.py::test_write_dl_empty_iterable_is_safe_noop FAILED [  1%]
+tests/test_orbit_help_formatter_dl.py::test_write_dl_sort_rows_case_insensitive_and_stable FAILED [  3%]
+tests/test_orbit_help_formatter_dl.py::test_write_dl_malformed_rows_raise_type_error[bad_rows0] PASSED [  5%]
+tests/test_orbit_help_formatter_dl.py::test_write_dl_malformed_rows_raise_type_error[bad_rows1] PASSED [  7%]
+tests/test_orbit_help_formatter_dl.py::test_write_dl_malformed_rows_raise_type_error[bad_rows2] PASSED [  9%]
+tests/test_orbit_help_formatter_dl.py::test_write_dl_preserves_insertion_order_by_default PASSED [ 11%]
+tests/test_formatting.py::test_basic_functionality PASSED                [ 13%]
+tests/test_formatting.py::test_wrapping_long_options_strings PASSED      [ 15%]
+tests/test_formatting.py::test_wrapping_long_command_name PASSED         [ 16%]
+tests/test_formatting.py::test_formatting_empty_help_lines PASSED        [ 18%]
+tests/test_formatting.py::test_formatting_usage_error PASSED             [ 20%]
+tests/test_formatting.py::test_formatting_usage_error_metavar_missing_arg PASSED [ 22%]
+tests/test_formatting.py::test_formatting_usage_error_metavar_bad_arg PASSED [ 24%]
+tests/test_formatting.py::test_formatting_usage_error_nested PASSED      [ 26%]
+tests/test_formatting.py::test_formatting_usage_error_no_help PASSED     [ 28%]
+tests/test_formatting.py::test_formatting_usage_custom_help PASSED       [ 30%]
+tests/test_formatting.py::test_formatting_usage_error_help_hint[help_names0-extra_options0-Try 'cli foo --help' for help.] PASSED [ 32%]
+tests/test_formatting.py::test_formatting_usage_error_help_hint[help_names1-extra_options1-Try 'cli foo --help' for help.] PASSED [ 33%]
+tests/test_formatting.py::test_formatting_usage_error_help_hint[help_names2-extra_options2-Try 'cli foo -h' for help.] PASSED [ 35%]
+tests/test_formatting.py::test_formatting_usage_error_help_hint[help_names3-extra_options3-None] PASSED [ 37%]
+tests/test_formatting.py::test_formatting_usage_error_help_hint[help_names4-extra_options4-Try 'cli foo --man' for help.] PASSED [ 39%]
+tests/test_formatting.py::test_formatting_usage_error_help_hint[help_names5-extra_options5-Try 'cli foo --help' for help.] PASSED [ 41%]
+tests/test_formatting.py::test_formatting_custom_type_metavar PASSED     [ 43%]
+tests/test_formatting.py::test_truncating_docstring PASSED               [ 45%]
+tests/test_formatting.py::test_truncating_docstring_no_help PASSED       [ 47%]
+tests/test_formatting.py::test_removing_multiline_marker PASSED          [ 49%]
+tests/test_formatting.py::test_global_show_default PASSED                [ 50%]
+tests/test_formatting.py::test_formatting_with_options_metavar_empty PASSED [ 52%]
+tests/test_formatting.py::test_help_formatter_write_text PASSED          [ 54%]
+tests/test_formatting.py::test_wrap_text_visible_width[styled-initial-indent-does-not-break-body] PASSED [ 56%]
+tests/test_formatting.py::test_wrap_text_visible_width[styled-body-wraps-on-visible-width] PASSED [ 58%]
+tests/test_formatting.py::test_wrap_text_visible_width[colon-truecolor-body-wraps-on-visible-width] PASSED [ 60%]
+tests/test_formatting.py::test_wrap_text_visible_width[mouse-sequence-is-zero-width] PASSED [ 62%]
+tests/test_formatting.py::test_wrap_text_keeps_words_whole[hyphenated-word] PASSED [ 64%]
+tests/test_formatting.py::test_wrap_text_keeps_words_whole[long-word] PASSED [ 66%]
+tests/test_formatting.py::test_wrap_text_keeps_words_whole[styled-long-word] PASSED [ 67%]
+tests/test_formatting.py::test_wrap_text_rejects_width_below_one PASSED  [ 69%]
+tests/test_formatting.py::test_wrap_under_indent_wider_than_width_returns[wrap_text] PASSED [ 71%]
+tests/test_formatting.py::test_write_usage_styled_prefix_keeps_arguments_on_one_line PASSED [ 73%]
+tests/test_formatting.py::test_help_formatter_write_usage[empty-args-default-prefix] PASSED [ 75%]
+tests/test_formatting.py::test_help_formatter_write_usage[empty-args-custom-prefix] PASSED [ 77%]
+tests/test_formatting.py::test_help_formatter_write_usage[empty-args-indented] PASSED [ 79%]
+tests/test_formatting.py::test_help_formatter_write_usage[empty-args-long-prog] PASSED [ 81%]
+tests/test_formatting.py::test_help_formatter_write_usage[with-args-default-prefix] PASSED [ 83%]
+tests/test_formatting.py::test_help_formatter_write_usage_without_args_styled_prefix PASSED [ 84%]
+tests/test_formatting.py::test_help_formatter_write_usage_keeps_arguments_whole[hyphenated-options] PASSED [ 86%]
+tests/test_formatting.py::test_help_formatter_write_usage_keeps_arguments_whole[argument-wider-than-line] PASSED [ 88%]
+tests/test_formatting.py::test_help_formatter_write_usage_keeps_arguments_whole[arguments-below-program-name] PASSED [ 90%]
+tests/test_formatting.py::test_help_formatter_keeps_words_whole[write_usage] PASSED [ 92%]
+tests/test_formatting.py::test_help_formatter_keeps_words_whole[write_text] PASSED [ 94%]
+tests/test_formatting.py::test_help_formatter_keeps_words_whole[write_dl] PASSED [ 96%]
+tests/test_formatting.py::test_command_write_usage_no_args[empty-options-metavar-no-params] PASSED [ 98%]
+tests/test_formatting.py::test_command_write_usage_no_args[none-options-metavar-no-params] PASSED [100%]
+
+=================================== FAILURES ===================================
+__________________ test_write_dl_empty_iterable_is_safe_noop ___________________
+tests/test_orbit_help_formatter_dl.py:11: in test_write_dl_empty_iterable_is_safe_noop
+    fmt.write_dl([])
+src/click/formatting.py:255: in write_dl
+    raise TypeError("Expected two columns for definition list")
+E   TypeError: Expected two columns for definition list
+_____________ test_write_dl_sort_rows_case_insensitive_and_stable ______________
+tests/test_orbit_help_formatter_dl.py:27: in test_write_dl_sort_rows_case_insensitive_and_stable
+    fmt.write_dl(rows, sort_rows=True)
+E   TypeError: HelpFormatter.write_dl() got an unexpected keyword argument 'sort_rows'
+=========================== short test summary info ============================
+FAILED tests/test_orbit_help_formatter_dl.py::test_write_dl_empty_iterable_is_safe_noop
+FAILED tests/test_orbit_help_formatter_dl.py::test_write_dl_sort_rows_case_insensitive_and_stable
+========================= 2 failed, 51 passed in 0.17s =========================

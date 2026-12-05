@@ -1,0 +1,59 @@
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -353,19 +353,27 @@
+ 
+     choices: tuple[_ValueT_co, ...]
+     case_sensitive: bool
++    allow_prefix: bool
+ 
+     def __init__(
+-        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True
++        self,
++        choices: cabc.Iterable[_ValueT_co],
++        case_sensitive: bool = True,
++        allow_prefix: bool = False,
+     ) -> None:
+         self.choices = tuple(choices)
+         self.case_sensitive = case_sensitive
++        self.allow_prefix = allow_prefix
+ 
+     def to_info_dict(self) -> ChoiceInfoDict[_ValueT_co]:
+-        return {
++        info: dict[str, t.Any] = {
+             "choices": self.choices,
+             "case_sensitive": self.case_sensitive,
+             **super().to_info_dict(),
+         }
++        if self.allow_prefix:
++            info["allow_prefix"] = True
++        return t.cast("ChoiceInfoDict[_ValueT_co]", info)
+ 
+     def _normalized_mapping(
+         self, ctx: Context | None = None
+@@ -451,6 +459,26 @@
+                 if normalized == normed_value
+             )
+         except StopIteration:
++            if self.allow_prefix and normed_value != "":
++                prefix_matches = [
++                    (original, normalized)
++                    for original, normalized in normalized_mapping.items()
++                    if normalized.startswith(normed_value)
++                ]
++                if len(prefix_matches) == 1:
++                    return prefix_matches[0][0]
++                if len(prefix_matches) > 1:
++                    matched_str = ", ".join(
++                        repr(norm) for _, norm in prefix_matches
++                    )
++                    self.fail(
++                        _("Ambiguous choice {value!r}; matches: {matches}.").format(
++                            value=value, matches=matched_str
++                        ),
++                        param=param,
++                        ctx=ctx,
++                    )
++
+             self.fail(
+                 self.get_invalid_choice_message(value=value, ctx=ctx),
+                 param=param,

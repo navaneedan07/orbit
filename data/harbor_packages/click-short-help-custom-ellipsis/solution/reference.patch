@@ -1,0 +1,43 @@
+--- a/src/click/utils.py
++++ b/src/click/utils.py
+@@ -55,11 +55,19 @@
+     return str(value)
+ 
+ 
+-def _make_default_short_help(help: str, max_length: int = 45) -> str:
++def _make_default_short_help(
++    help: str, max_length: int = 45, ellipsis: str = "..."
++) -> str:
+     """Returns a condensed version of help string.
+ 
+     :meta private:
+     """
++    if not isinstance(ellipsis, str) or ellipsis == "":
++        raise ValueError("ellipsis must be a non-empty string.")
++
++    if max_length <= 0:
++        return ""
++
+     # Consider only the first paragraph and collapse newlines, tabs and spaces.
+     words = help.partition("\n\n")[0].split()
+ 
+@@ -86,14 +94,16 @@
+         return text
+ 
+     # The suffix alone does not fit, and shorten() rejects such a width.
+-    if max_length < len("..."):
+-        return "..."
++    if max_length < len(ellipsis):
++        return ellipsis[:max_length]
+ 
+     # Imported late to keep the import footprint small.
+     import textwrap
+ 
+     # Do not split hyphenated words.
+-    return textwrap.shorten(text, max_length, placeholder="...", break_on_hyphens=False)
++    return textwrap.shorten(
++        text, max_length, placeholder=ellipsis, break_on_hyphens=False
++    )
+ 
+ 
+ class _LazyFile:

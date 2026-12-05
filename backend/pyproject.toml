@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "orbit-platform"
+version = "0.1.0"
+description = "ORBIT — Autonomous Coding Benchmark Factory & Outcome-Driven AI Engineering Intelligence"
+requires-python = ">=3.12"
+dependencies = [
+    "harbor==0.25.0",
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "pydantic>=2.9.0",
+    "pydantic-settings>=2.6.0",
+    "sqlalchemy>=2.0.35",
+    "alembic>=1.13.3",
+    "psycopg[binary]>=3.2.0",
+    "redis>=5.2.0",
+    "gitpython>=3.1.43",
+    "tree-sitter>=0.23.0",
+    "tree-sitter-python>=0.23.0",
+    "cryptography>=43.0.0",
+    "httpx>=0.27.0",
+    "litellm>=1.50.0",
+    "pandas>=2.2.3",
+    "scipy>=1.14.0",
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "python-dotenv>=1.0.1",
+    "tomli-w>=1.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["orbit*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"

@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, initial-scale=1.0" />
+<title>ORBIT Forge — Clear Product Demo</title>
+<style>
+  :root {
+    --bg: #FAF9F6;
+    --surface: #FFFFFF;
+    --subtle: #F3F1EC;
+    --ink: #0F172A;
+    --ink2: #334155;
+    --muted: #526071;
+    --border: #E6E4DD;
+    --cobalt: #0052CC;
+    --cobalt-soft: #EBF3FF;
+    --emerald: #047857;
+    --emerald-soft: #E7F7F0;
+    --red: #B91C1C;
+    --red-soft: #FEE2E2;
+    --amber: #B45309;
+    --shadow-lg: 0 28px 64px -16px rgba(15, 23, 42, 0.12), 0 8px 24px -6px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+  #bg-canvas { position: absolute; inset: 0; width: 1920px; height: 1080px; z-index: 1; pointer-events: none; }
+  #grid {
+    position: absolute; inset: -100px; z-index: 2; pointer-events: none;
+    background-image:
+      linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+    background-size: 84px 84px;
+  }
+
+  /* Minimal Editorial Top Bar */
+  #topbar {
+    position: absolute; top: 34px; left: 72px; right: 72px; z-index: 40;
+    display: flex; align-items: center; justify-content: space-between; pointer-events: none;
+  }
+  .brand-pill {
+    display: inline-flex; align-items: center; gap: 14px;
+    background: rgba(255,255,255,0.92); border: 1px solid var(--border);
+    border-radius: 999px; padding: 10px 24px 10px 12px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+  }
+  .brand-sq {
+    width: 36px; height: 36px; border-radius: 10px; background: var(--ink); color: #fff;
+    display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 17px;
+  }
+  .brand-txt { font-size: 21px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+  .step-pill {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: rgba(255,255,255,0.92); border: 1px solid var(--border);
+    border-radius: 999px; padding: 10px 24px;
+    font-size: 19px; font-weight: 700; color: var(--ink2);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+  }
+  .step-dot { width: 11px; height: 11px; border-radius: 50%; background: var(--cobalt); }
+
+  /* Scene Layout with generous bottom caption safe zone (140px) */
+  .scene {
+    position: absolute; inset: 0; z-index: 10; display: none;
+    padding: 112px 92px 144px 92px;
+    perspective: 1800px; will-change: transform, opacity, clip-path;
+  }
+  .scene.active { display: flex; }
+
+  .mask-line { overflow: hidden; display: block; padding-bottom: 0.14em; margin-bottom: -0.14em; }
+  .mask-inner { display: block; will-change: transform, opacity; }
+
+  .card {
+    background: var(--surface); border: 1.5px solid var(--border);
+    border-radius: 24px; box-shadow: var(--shadow-lg);
+    will-change: transform, opacity;
+  }
+  .tag {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 10px 22px; border-radius: 999px;
+    background: var(--cobalt-soft); color: var(--cobalt);
+    font-size: 22px; font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase;
+  }
+  .tag.green { background: var(--emerald-soft); color: var(--emerald); }
+  .h1 { font-size: 108px; font-weight: 800; line-height: 1.04; letter-spacing: -0.04em; color: var(--ink); }
+  .h2 { font-size: 70px; font-weight: 800; line-height: 1.08; letter-spacing: -0.035em; color: var(--ink); }
+  .lead { font-size: 32px; font-weight: 500; line-height: 1.42; color: var(--ink2); }
+  .mono { font-family: "Cascadia Code", "JetBrains Mono", ui-monospace, Consolas, monospace; font-variant-numeric: tabular-nums; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 9px 20px; border-radius: 999px; font-size: 22px; font-weight: 800; white-space: nowrap;
+  }
+  .b-green { background: var(--emerald-soft); color: var(--emerald); border: 1.5px solid #A7DFC8; }
+  .b-cobalt { background: var(--cobalt-soft); color: var(--cobalt); border: 1.5px solid #BFDBFE; }
+  .b-red { background: var(--red-soft); color: var(--red); border: 1.5px solid #FCA5A5; }
+  .b-slate { background: var(--subtle); color: var(--ink2); border: 1.5px solid var(--border); }
+
+  #cursor-layer { position: absolute; inset: 0; z-index: 60; pointer-events: none; }
+  #cursor { position: absolute; width: 46px; height: 46px; opacity: 0; filter: drop-shadow(0 8px 14px rgba(15,23,42,0.28)); }
+  #ripple {
+    position: absolute; width: 96px; height: 96px; margin-left: -48px; margin-top: -48px;
+    border-radius: 50%; border: 5px solid var(--cobalt); opacity: 0;
+  }
+  #prog-track { position: absolute; bottom: 0; left: 0; right: 0; height: 6px; background: rgba(15,23,42,0.06); z-index: 50; }
+  #prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--cobalt), var(--emerald)); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="bg-canvas" width="1920" height="1080"></canvas>
+  <div id="grid"></div>
+
+  <div id="topbar">
+    <div class="brand-pill"><div class="brand-sq">OF</div><div class="brand-txt">ORBIT Forge</div></div>
+    <div class="step-pill"><span class="step-dot" id="sdot"></span><span id="slabel">01 · THE PROBLEM</span></div>
+  </div>
+
+  <!-- SCENE 1: 10th-Std Analogy -->
+  <section id="s0" class="scene" style="flex-direction:column; justify-content:center; gap:36px;">
+    <div class="tag">Every Developer's Question</div>
+    <div class="h1" style="max-width:1620px;">
+      <span class="mask-line"><span class="mask-inner" id="s0-l1">3 AI coders say "Done!"</span></span>
+      <span class="mask-line"><span class="mask-inner" id="s0-l2" style="color:var(--cobalt);">Whose code actually works?</span></span>
+    </div>
+    <div id="s0-cards" style="display:grid; grid-template-columns:repeat(3,1fr); gap:28px; margin-top:12px; transform-style:preserve-3d;">
+      <div id="s0-c0" class="card" style="padding:34px 36px; display:flex; flex-direction:column; gap:16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:30px; font-weight:800;">AI Assistant A</span>
+          <span id="s0-b0" class="badge b-slate">"Done!"</span>
+        </div>
+        <div style="font-size:24px; color:var(--ink2);">Writes code fast, but breaks an older feature.</div>
+      </div>
+      <div id="s0-c1" class="card" style="padding:34px 36px; display:flex; flex-direction:column; gap:16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:30px; font-weight:800;">AI Assistant B</span>
+          <span id="s0-b1" class="badge b-slate">"Done!"</span>
+        </div>
+        <div style="font-size:24px; color:var(--ink2);">Passes all new tests AND keeps old code safe.</div>
+      </div>
+      <div id="s0-c2" class="card" style="padding:34px 36px; display:flex; flex-direction:column; gap:16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:30px; font-weight:800;">AI Assistant C</span>
+          <span id="s0-b2" class="badge b-slate">"Done!"</span>
+        </div>
+        <div style="font-size:24px; color:var(--ink2);">Looks right at first, but crashes on edge cases.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 2: Why Cheapest AI Costs More -->
+  <section id="s1" class="scene" style="align-items:center; justify-content:space-between; gap:64px;">
+    <div style="flex:0 0 650px; display:flex; flex-direction:column; gap:26px;">
+      <div class="tag">Why Guessing Wastes Money</div>
+      <div class="h2">
+        <span class="mask-line"><span class="mask-inner" id="s1-l1">Cheap AI that fails</span></span>
+        <span class="mask-line"><span class="mask-inner" id="s1-l2" style="color:var(--cobalt);">ends up costing more.</span></span>
+      </div>
+      <p class="lead">When a cheaper AI fails half the time, you pay again and again to fix its mistakes.</p>
+    </div>
+    <div id="s1-stage" style="flex:1; display:flex; flex-direction:column; gap:28px; transform-style:preserve-3d;">
+      <div id="s1-c1" class="card" style="padding:36px 40px; display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <div class="badge b-red" style="margin-bottom:14px;">Fails 5 out of 10 times</div>
+          <div style="font-size:38px; font-weight:800;">GPT-OSS 20B</div>
+          <div style="font-size:24px; color:var(--muted); margin-top:6px;">Cheap per word, expensive after retries</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:20px; font-weight:700; color:var(--muted);">COST PER WORKING FIX</div>
+          <div class="mono" style="font-size:56px; font-weight:800; color:var(--red);">$0.0061</div>
+        </div>
+      </div>
+      <div id="s1-c2" class="card" style="padding:40px 42px; border:3px solid var(--emerald); background:linear-gradient(135deg,#FFFFFF 60%,#E7F7F0 100%); display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <div class="badge b-green" style="margin-bottom:14px;">✓ Best Real Value</div>
+          <div style="font-size:40px; font-weight:800;">Gemini 2.5 Flash</div>
+          <div style="font-size:24px; color:var(--emerald); margin-top:6px;">62.5% solved · zero old tests broken</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:20px; font-weight:700; color:var(--emerald);">COST PER WORKING FIX</div>
+          <div class="mono" style="font-size:62px; font-weight:800; color:var(--cobalt);">$0.0025</div>
+        </div>
+      </div>
+      <div id="s1-pill" style="align-self:flex-end; background:var(--ink); color:#fff; padding:18px 34px; border-radius:18px; font-size:28px; font-weight:800;">
+        <span style="color:#34D399;" class="mono">2.5×</span> cheaper for every working answer
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 3: Meet ORBIT Forge — 3 Simple Steps -->
+  <section id="s2" class="scene" style="flex-direction:column; justify-content:center; align-items:center; text-align:center; gap:36px;">
+    <div class="tag">Meet ORBIT Forge</div>
+    <div class="h1" style="font-size:112px;">
+      <span class="mask-line"><span class="mask-inner" id="s2-l1">Test AI fairly.</span></span>
+      <span class="mask-line"><span class="mask-inner" id="s2-l2" style="color:var(--cobalt);">Stay on budget.</span></span>
+    </div>
+    <div id="s2-flow" class="card" style="width:1680px; padding:44px 48px;">
+      <svg viewBox="0 0 1584 230" style="width:100%; height:230px; display:block;">
+        <path id="p3-1" d="M 480 115 L 552 115" fill="none" stroke="#CBD5E1" stroke-width="5" stroke-dasharray="8 8"/>
+        <path id="p3-2" d="M 1032 115 L 1104 115" fill="none" stroke="#CBD5E1" stroke-width="5" stroke-dasharray="8 8"/>
+        <g>
+          <rect x="16" y="24" width="464" height="182" rx="22" fill="#EBF3FF" stroke="#0052CC" stroke-width="3"/>
+          <text x="248" y="76" text-anchor="middle" fill="#0052CC" font-size="22" font-weight="800">STEP 1</text>
+          <text x="248" y="122" text-anchor="middle" fill="#0F172A" font-size="34" font-weight="800">Create Real Tests</text>
+          <text x="248" y="164" text-anchor="middle" fill="#334155" font-size="23">Reads real open-source code</text>
+        </g>
+        <g>
+          <rect x="552" y="24" width="480" height="182" rx="22" fill="#E7F7F0" stroke="#047857" stroke-width="3"/>
+          <text x="792" y="76" text-anchor="middle" fill="#047857" font-size="22" font-weight="800">STEP 2</text>
+          <text x="792" y="122" text-anchor="middle" fill="#0F172A" font-size="34" font-weight="800">Grade Every AI Fairly</text>
+          <text x="792" y="164" text-anchor="middle" fill="#334155" font-size="23">Locked offline Docker exam box</text>
+        </g>
+        <g>
+          <rect x="1104" y="24" width="464" height="182" rx="22" fill="#0F172A" stroke="#0F172A" stroke-width="3"/>
+          <text x="1336" y="76" text-anchor="middle" fill="#93C5FD" font-size="22" font-weight="800">STEP 3</text>
+          <text x="1336" y="122" text-anchor="middle" fill="#FFFFFF" font-size="34" font-weight="800">Plan Your Budget</text>
+          <text x="1336" y="164" text-anchor="middle" fill="#6EE7B7" font-size="23">Best AI team within your limit</text>
+        </g>
+        <circle id="pkt3-1" r="10" fill="#0052CC"/>
+        <circle id="pkt3-2" r="10" fill="#047857"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- SCENE 4: Step 1 — Automatic Real Coding Homework -->
+  <section id="s3" class="scene" style="align-items:center; justify-content:space-between; gap:56px;">
+    <div style="flex:0 0 580px; display:flex; flex-direction:column; gap:24px;">
+      <div class="tag">Step 1 · Coding Task Factory</div>
+      <div class="h2">
+        <span class="mask-line"><span class="mask-inner" id="s3-l1">Real software,</span></span>
+        <span class="mask-line"><span class="mask-inner" id="s3-l2" style="color:var(--cobalt);">real coding tasks.</span></span>
+      </div>
+      <p class="lead">ORBIT reads a famous Python library (<span class="mono" style="font-weight:700; color:var(--ink);">pallets/click</span>) and creates 4 verified coding challenges with answer keys and tests.</p>
+      <div class="card" style="padding:26px 32px; display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <div style="font-size:19px; font-weight:700; color:var(--muted);">REAL PYTHON CODEBASE</div>
+          <div class="mono" style="font-size:28px; font-weight:800;">pallets/click</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:19px; font-weight:700; color:var(--muted);">FUNCTIONS FOUND</div>
+          <div class="mono" style="font-size:44px; font-weight:800; color:var(--cobalt);" id="s3-sym">0</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="s3-win" class="card" style="flex:1; padding:36px 40px; display:flex; flex-direction:column; gap:20px; transform-style:preserve-3d;">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid var(--border); padding-bottom:18px;">
+        <div>
+          <div style="font-size:32px; font-weight:800;">Coding Task Factory</div>
+          <div style="font-size:22px; color:var(--muted);">4 real bug-fix &amp; feature tasks</div>
+        </div>
+        <div id="s3-btn" style="background:var(--cobalt); color:#fff; padding:16px 30px; border-radius:14px; font-size:24px; font-weight:800;">▶ Generate Tasks</div>
+      </div>
+      <div id="s3-t1" style="background:var(--bg); border:1.5px solid var(--border); border-radius:16px; padding:20px 26px; display:flex; justify-content:space-between; align-items:center;">
+        <div><div style="font-size:26px; font-weight:800;">1. Add step validation to IntRange</div><div style="font-size:20px; color:var(--muted);">Feature · 7 rules · 5 auto tests</div></div>
+        <span class="badge b-green">✓ VERIFIED</span>
+      </div>
+      <div id="s3-t2" style="background:var(--bg); border:1.5px solid var(--border); border-radius:16px; padding:20px 26px; display:flex; justify-content:space-between; align-items:center;">
+        <div><div style="font-size:26px; font-weight:800;">2. Add smart prefix matching to Choice</div><div style="font-size:20px; color:var(--muted);">Edge Case · 7 rules · 5 auto tests</div></div>
+        <span class="badge b-green">✓ VERIFIED</span>
+      </div>
+      <div id="s3-t3" style="background:var(--bg); border:1.5px solid var(--border); border-radius:16px; padding:20px 26px; display:flex; justify-content:space-between; align-items:center;">
+        <div><div style="font-size:26px; font-weight:800;">3. Safe sorting for empty Help lists</div><div style="font-size:20px; color:var(--muted);">Compatibility · 5 rules · 4 auto tests</div></div>
+        <span class="badge b-green">✓ VERIFIED</span>
+      </div>
+      <div id="s3-t4" style="background:var(--bg); border:1.5px solid var(--border); border-radius:16px; padding:20px 26px; display:flex; justify-content:space-between; align-items:center;">
+        <div><div style="font-size:26px; font-weight:800;">4. Custom "..." ellipsis in short help</div><div style="font-size:20px; color:var(--muted);">Bug Fix · 6 rules · 4 auto tests</div></div>
+        <span class="badge b-green">✓ VERIFIED</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 5: Step 2 — Cheat-Proof Offline Exam Hall -->
+  <section id="s4" class="scene" style="flex-direction:column; justify-content:center; gap:36px;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end;">
+      <div>
+        <div class="tag green" style="margin-bottom:18px;">Step 2 · Fair Grading Box</div>
+        <div class="h2">
+          <span class="mask-line"><span class="mask-inner" id="s4-l1">Tested inside a locked</span></span>
+          <span class="mask-line"><span class="mask-inner" id="s4-l2" style="color:var(--emerald);">offline Docker exam box.</span></span>
+        </div>
+      </div>
+      <div class="card" style="padding:26px 40px; border:2.5px solid var(--emerald); text-align:right;">
+        <div style="font-size:20px; font-weight:800; color:var(--emerald);">EXISTING APP TESTS PASSED</div>
+        <div class="mono" style="font-size:58px; font-weight:800;"><span id="s4-pass">0</span> <span style="font-size:28px; color:var(--emerald);">/ 2,628</span></div>
+      </div>
+    </div>
+
+    <div id="s4-boxes" style="display:grid; grid-template-columns:repeat(3,1fr); gap:28px; transform-style:preserve-3d;">
+      <div id="s4-b0" class="card" style="padding:36px 34px; display:flex; flex-direction:column; gap:14px;">
+        <div class="badge b-cobalt">Rule 1</div>
+        <div style="font-size:32px; font-weight:800;">No Internet, No Peeking</div>
+        <div style="font-size:24px; color:var(--ink2);">Every AI runs in a clean, offline Docker container via Harbor v0.25.0.</div>
+      </div>
+      <div id="s4-b1" class="card" style="padding:36px 34px; display:flex; flex-direction:column; gap:14px;">
+        <div class="badge b-green">Rule 2</div>
+        <div style="font-size:32px; font-weight:800;">Must Solve the Task</div>
+        <div style="font-size:24px; color:var(--ink2);">The answer key passes 100% of new tests — empty answers always score 0%.</div>
+      </div>
+      <div id="s4-b2" class="card" style="padding:36px 34px; display:flex; flex-direction:column; gap:14px;">
+        <div class="badge b-green">Rule 3</div>
+        <div style="font-size:32px; font-weight:800;">Zero Old Bugs Added</div>
+        <div style="font-size:24px; color:var(--ink2);">All 2,628 existing tests in the project must still pass after the change.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 6: Real Scoreboard (20 Live Tests) -->
+  <section id="s5" class="scene" style="flex-direction:column; justify-content:center; gap:36px;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end;">
+      <div>
+        <div class="tag" style="margin-bottom:16px;">Live Scoreboard</div>
+        <div class="h2">
+          <span class="mask-line"><span class="mask-inner" id="s5-l1">20 real tests.</span></span>
+          <span class="mask-line"><span class="mask-inner" id="s5-l2" style="color:var(--cobalt);">Zero fake scores.</span></span>
+        </div>
+      </div>
+      <div class="badge b-green" style="font-size:24px; padding:14px 28px;">✓ Measured on Gemini &amp; Groq</div>
+    </div>
+
+    <div id="s5-card" class="card" style="padding:46px 52px; display:flex; flex-direction:column; gap:34px; transform-style:preserve-3d;">
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:30px; font-weight:800; margin-bottom:14px;">
+          <span>1. Gemini 2.5 Flash <span class="badge b-green" style="font-size:20px; padding:6px 16px; margin-left:12px;">Winner · Best Value</span></span>
+          <span class="mono" style="color:var(--emerald);">62.5% solved · $0.0025 / fix</span>
+        </div>
+        <div style="height:30px; background:var(--subtle); border-radius:999px; overflow:hidden;">
+          <div id="s5-b1" style="height:100%; width:0%; background:var(--emerald); border-radius:999px;"></div>
+        </div>
+      </div>
+
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:30px; font-weight:800; margin-bottom:14px;">
+          <span>2. GPT-OSS 120B (Groq)</span>
+          <span class="mono" style="color:var(--cobalt);">60.0% solved · $0.0049 / fix</span>
+        </div>
+        <div style="height:30px; background:var(--subtle); border-radius:999px; overflow:hidden;">
+          <div id="s5-b2" style="height:100%; width:0%; background:var(--cobalt); border-radius:999px;"></div>
+        </div>
+      </div>
+
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:30px; font-weight:800; margin-bottom:14px;">
+          <span>3. GPT-OSS 20B (Groq)</span>
+          <span class="mono" style="color:var(--ink2);">50.0% solved · $0.0061 / fix</span>
+        </div>
+        <div style="height:30px; background:var(--subtle); border-radius:999px; overflow:hidden;">
+          <div id="s5-b3" style="height:100%; width:0%; background:#64748B; border-radius:999px;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 7: Step 3 — Smart Budget Planner -->
+  <section id="s6" class="scene" style="flex-direction:column; justify-content:center; gap:28px;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end;">
+      <div>
+        <div class="tag" style="margin-bottom:14px;">Step 3 · Smart Budget Planner</div>
+        <div class="h2">
+          <span class="mask-line"><span class="mask-inner" id="s6-l1">Pick the best AI team</span></span>
+          <span class="mask-line"><span class="mask-inner" id="s6-l2" style="color:var(--cobalt);">for your budget.</span></span>
+        </div>
+      </div>
+      <div class="card" style="padding:22px 34px; display:flex; align-items:center; gap:24px;">
+        <div>
+          <div style="font-size:18px; font-weight:800; color:var(--muted);">YOUR STRICT BUDGET</div>
+          <div class="mono" style="font-size:44px; font-weight:800;">₹<span id="s6-cap">0</span> <span style="font-size:24px; color:var(--muted);">/ 7 Days</span></div>
+        </div>
+        <span class="badge b-green">Never Overspends</span>
+      </div>
+    </div>
+
+    <div class="card" style="padding:24px 36px;">
+      <div style="display:flex; justify-content:space-between; font-size:22px; font-weight:700; margin-bottom:12px;">
+        <span>How your budget is protected</span>
+        <span style="color:var(--emerald);">AI Cost + Safety Testing Reserve + Money Left Over</span>
+      </div>
+      <div style="height:24px; width:100%; border-radius:999px; background:var(--subtle); overflow:hidden; display:flex;">
+        <div id="s6-bar1" style="height:100%; width:0%; background:var(--cobalt);"></div>
+        <div id="s6-bar2" style="height:100%; width:0%; background:var(--emerald);"></div>
+      </div>
+    </div>
+
+    <div id="s6-cards" style="display:grid; grid-template-columns:repeat(3,1fr); gap:28px; transform-style:preserve-3d;">
+      <div class="card" style="padding:32px 34px; display:flex; flex-direction:column; gap:16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div style="font-size:32px; font-weight:800;">Saver</div>
+          <span class="badge b-slate">Lowest Cost</span>
+        </div>
+        <div class="mono" style="font-size:48px; font-weight:800;">₹14.20</div>
+        <div style="font-size:22px; color:var(--ink2);">Fast Gemini Flash handles routine coding tasks.</div>
+      </div>
+
+      <div id="s6-c1" class="card" style="padding:32px 34px; border:3px solid var(--cobalt); display:flex; flex-direction:column; gap:16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div style="font-size:32px; font-weight:800;">Balanced</div>
+          <span id="s6-status" class="badge b-cobalt">Recommended</span>
+        </div>
+        <div class="mono" style="font-size:48px; font-weight:800; color:var(--cobalt);">₹21.85</div>
+        <div style="font-size:22px; color:var(--ink2);">Gemini writes code; GPT-OSS 120B double-checks it.</div>
+        <div id="s6-approve" style="margin-top:6px; background:var(--cobalt); color:#fff; text-align:center; padding:16px; border-radius:14px; font-size:24px; font-weight:800;">
+          Approve Balanced Plan
+        </div>
+      </div>
+
+      <div class="card" style="padding:32px 34px; display:flex; flex-direction:column; gap:16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div style="font-size:32px; font-weight:800;">Top Quality</div>
+          <span class="badge b-slate">Max Safety</span>
+        </div>
+        <div class="mono" style="font-size:48px; font-weight:800;">₹36.40</div>
+        <div style="font-size:22px; color:var(--ink2);">Extra retry rounds + strict safety rollback guard.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 8: Memorable Simple Finale -->
+  <section id="s7" class="scene" style="flex-direction:column; justify-content:center; align-items:center; text-align:center; gap:34px;">
+    <svg width="132" height="132" viewBox="0 0 132 132" id="s7-logo">
+      <rect x="6" y="6" width="120" height="120" rx="28" fill="#0F172A"/>
+      <circle id="s7-ring" cx="66" cy="66" r="36" fill="none" stroke="#60A5FA" stroke-width="6" stroke-dasharray="230" stroke-dashoffset="230"/>
+      <circle cx="66" cy="66" r="14" fill="#34D399"/>
+    </svg>
+    <div class="h1" style="font-size:132px;">
+      <span class="mask-line"><span class="mask-inner" id="s7-l1">ORBIT Forge</span></span>
+    </div>
+    <p id="s7-sub" style="font-size:38px; font-weight:700; color:var(--ink2); max-width:1320px;">
+      Stop guessing which AI writes good code. <span style="color:var(--cobalt);">Test it, prove it, and stay on budget.</span>
+    </p>
+    <div id="s7-meta" style="display:flex; gap:20px; margin-top:8px;">
+      <span class="badge b-slate" style="font-size:24px; padding:12px 26px;">Innodata AI Hackathon · Challenge 01</span>
+      <span class="badge b-green" style="font-size:24px; padding:12px 26px;">✓ 29 / 29 Automated Tests Passing</span>
+    </div>
+  </section>
+
+  <div id="cursor-layer">
+    <div id="ripple"></div>
+    <svg id="cursor" viewBox="0 0 46 46">
+      <path d="M8 5 L8 36 L17 28 L24 40 L29 37 L22 25 L34 25 Z" fill="#0F172A" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <div id="prog-track"><div id="prog-fill"></div></div>
+</div>
+
+<script>
+(function () {
+  const params = new URLSearchParams(window.location.search);
+  const durs = params.get("durs") ? params.get("durs").split(",").map(Number) : [12, 11, 13, 13, 12, 11, 14, 10];
+  const totalDur = durs.reduce((a, b) => a + b, 0);
+
+  const CHAPTERS = [
+    ["01 · THE PROBLEM", "#0052CC"],
+    ["02 · WHY GUESSING COSTS MORE", "#B91C1C"],
+    ["03 · HOW ORBIT WORKS", "#0052CC"],
+    ["04 · STEP 1: REAL TESTS", "#0052CC"],
+    ["05 · STEP 2: OFFLINE EXAM BOX", "#047857"],
+    ["06 · REAL AI SCOREBOARD", "#0052CC"],
+    ["07 · STEP 3: BUDGET PLANNER", "#047857"],
+    ["08 · ORBIT FORGE", "#047857"],
+  ];
+
+  const scenes = Array.from({ length: 8 }, (_, i) => document.getElementById("s" + i));
+  const slabel = document.getElementById("slabel");
+  const sdot = document.getElementById("sdot");
+  const pfill = document.getElementById("prog-fill");
+  const grid = document.getElementById("grid");
+  const cursorEl = document.getElementById("cursor");
+  const rippleEl = document.getElementById("ripple");
+
+  const canvas = document.getElementById("bg-canvas");
+  const ctx = canvas.getContext("2d");
+  function drawBg(t) {
+    ctx.clearRect(0, 0, 1920, 1080);
+    const blobs = [
+      { x: 1620 + Math.sin(t * 0.4) * 150, y: 180 + Math.cos(t * 0.35) * 90, r: 520, c: "rgba(0, 82, 204, 0.075)" },
+      { x: 280 + Math.cos(t * 0.3) * 150, y: 900 + Math.sin(t * 0.38) * 100, r: 480, c: "rgba(4, 120, 87, 0.07)" },
+    ];
+    for (const b of blobs) {
+      const g = ctx.createRadialGradient(b.x, b.y, 10, b.x, b.y, b.r);
+      g.addColorStop(0, b.c);
+      g.addColorStop(1, "rgba(250, 249, 246, 0)");
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
+  const clamp = (v, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, v));
+  const easeOut = (x) => 1 - Math.pow(1 - clamp(x), 3.5);
+  const easeIO = (x) => { const t = clamp(x); return t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t+2, 3)/2; };
+  const seg = (t, a, b) => clamp((t - a) / Math.max(0.001, b - a));
+
+  function mask(id, p) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const e = easeOut(p);
+    el.style.transform = `translateY(${(1 - e) * 115}%)`;
+    el.style.opacity = String(clamp(p * 2.2));
+  }
+
+  function setCursor(x, y, op, cp = 0) {
+    cursorEl.style.opacity = String(op);
+    cursorEl.style.transform = `translate(${x}px,${y}px) scale(${cp > 0 && cp < 0.4 ? 0.86 : 1})`;
+    if (cp > 0 && cp < 1) {
+      rippleEl.style.opacity = String((1 - cp) * 0.85);
+      rippleEl.style.transform = `translate(${x + 8}px,${y + 6}px) scale(${0.35 + cp * 1.4})`;
+    } else {
+      rippleEl.style.opacity = "0";
+    }
+  }
+
+  function pkt(pid, cid, f) {
+    const p = document.getElementById(pid), c = document.getElementById(cid);
+    if (!p || !c) return;
+    const pt = p.getPointAtLength((f % 1) * p.getTotalLength());
+    c.setAttribute("cx", pt.x); c.setAttribute("cy", pt.y);
+  }
+
+  function render(globalT) {
+    const t = clamp(globalT, 0, totalDur);
+    drawBg(t);
+    grid.style.transform = `translate(${-(t * 12) % 84}px,${-(t * 7) % 84}px)`;
+    pfill.style.width = `${(t / totalDur) * 100}%`;
+
+    let acc = 0, idx = 0, lt = 0;
+    for (let i = 0; i < durs.length; i++) {
+      if (t <= acc + durs[i] || i === durs.length - 1) { idx = i; lt = Math.max(0, t - acc); break; }
+      acc += durs[i];
+    }
+    const dur = durs[idx], u = clamp(lt / dur);
+    slabel.textContent = CHAPTERS[idx][0];
+    sdot.style.background = CHAPTERS[idx][1];
+
+    scenes.forEach((sc, i) => {
+      if (i === idx) {
+        sc.classList.add("active");
+        const ent = easeOut(seg(lt, 0, 0.5));
+        const ext = 1 - easeIO(seg(lt, dur - 0.45, dur));
+        sc.style.opacity = String(clamp(ent * ext));
+        sc.style.transform = `scale(${0.985 + ent * 0.015 + u * 0.012})`;
+      } else {
+        sc.classList.remove("active");
+      }
+    });
+    setCursor(0, 0, 0, 0);
+
+    if (idx === 0) {
+      mask("s0-l1", seg(lt, 0.1, 0.95));
+      mask("s0-l2", seg(lt, 0.45, 1.35));
+      document.getElementById("s0-cards").style.transform = `rotateX(${5 - u * 4}deg) rotateY(${-4 + u * 7}deg)`;
+      const revealed = lt > 3.6;
+      const b0 = document.getElementById("s0-b0"), b1 = document.getElementById("s0-b1"), b2 = document.getElementById("s0-b2");
+      const c1 = document.getElementById("s0-c1");
+      if (revealed) {
+        b0.className = "badge b-red"; b0.textContent = "✗ Broke App";
+        b1.className = "badge b-green"; b1.textContent = "✓ Works!";
+        b2.className = "badge b-red"; b2.textContent = "✗ Crashed";
+        c1.style.borderColor = "#047857"; c1.style.background = "linear-gradient(135deg,#FFFFFF 55%,#E7F7F0 100%)";
+        c1.style.transform = "translateZ(36px) scale(1.03)";
+      } else {
+        b0.className = b1.className = b2.className = "badge b-slate";
+        b0.textContent = b1.textContent = b2.textContent = '"Done!"';
+        c1.style.borderColor = "#E6E4DD"; c1.style.background = "#FFFFFF"; c1.style.transform = "none";
+      }
+    }
+
+    if (idx === 1) {
+      mask("s1-l1", seg(lt, 0.1, 0.9)); mask("s1-l2", seg(lt, 0.35, 1.2));
+      document.getElementById("s1-stage").style.transform = `rotateY(${-9 + u * 11}deg) rotateX(${3 - u * 3}deg)`;
+      const c1 = easeOut(seg(lt, 0.7, 1.6)), c2 = easeOut(seg(lt, 1.5, 2.4)), bp = easeOut(seg(lt, 2.7, 3.5));
+      document.getElementById("s1-c1").style.opacity = String(c1); document.getElementById("s1-c1").style.transform = `translateX(${(1 - c1) * 80}px)`;
+      document.getElementById("s1-c2").style.opacity = String(c2); document.getElementById("s1-c2").style.transform = `translateX(${(1 - c2) * 100}px) translateZ(${c2 * 30}px)`;
+      document.getElementById("s1-pill").style.opacity = String(bp);
+    }
+
+    if (idx === 2) {
+      mask("s2-l1", seg(lt, 0.1, 0.95)); mask("s2-l2", seg(lt, 0.4, 1.3));
+      const fl = document.getElementById("s2-flow");
+      fl.style.transform = `rotateX(${6 - u * 5}deg) rotateY(${Math.sin(lt * 0.7) * 2.5}deg)`;
+      pkt("p3-1", "pkt3-1", lt * 0.9); pkt("p3-2", "pkt3-2", lt * 0.9 + 0.45);
+    }
+
+    if (idx === 3) {
+      mask("s3-l1", seg(lt, 0.1, 0.9)); mask("s3-l2", seg(lt, 0.35, 1.2));
+      document.getElementById("s3-sym").textContent = Math.round(721 * easeOut(seg(lt, 0.6, 2.2))).toLocaleString();
+      document.getElementById("s3-win").style.transform = `rotateY(${-8 + u * 10}deg) rotateX(${3 - u * 2.5}deg)`;
+      const cm = easeIO(seg(lt, 0.5, 1.8));
+      const cp = seg(lt, 1.85, 2.55);
+      const op = lt < 4.2 ? clamp(seg(lt, 0.3, 0.7)) * (1 - seg(lt, 3.6, 4.2)) : 0;
+      setCursor(1140 + cm * 520, 700 - cm * 420, op, cp);
+      document.getElementById("s3-btn").style.transform = cp > 0 && cp < 0.35 ? "scale(0.95)" : "scale(1)";
+      ["s3-t1", "s3-t2", "s3-t3", "s3-t4"].forEach((id, k) => {
+        const p = easeOut(seg(lt, 2.1 + k * 0.35, 2.85 + k * 0.35));
+        const el = document.getElementById(id);
+        el.style.opacity = String(p); el.style.transform = `translateY(${(1 - p) * 28}px)`;
+      });
+    }
+
+    if (idx === 4) {
+      mask("s4-l1", seg(lt, 0.1, 0.9)); mask("s4-l2", seg(lt, 0.35, 1.2));
+      document.getElementById("s4-pass").textContent = Math.round(2628 * easeOut(seg(lt, 1.0, 4.2))).toLocaleString();
+      document.getElementById("s4-boxes").style.transform = `rotateX(${5 - u * 4}deg) rotateY(${-3 + u * 6}deg)`;
+      [0, 1, 2].forEach((k) => {
+        const p = easeOut(seg(lt, 0.8 + k * 0.65, 1.6 + k * 0.65));
+        const el = document.getElementById("s4-b" + k);
+        el.style.opacity = String(p); el.style.transform = `translateY(${(1 - p) * 32}px)`;
+      });
+    }
+
+    if (idx === 5) {
+      mask("s5-l1", seg(lt, 0.1, 0.9)); mask("s5-l2", seg(lt, 0.35, 1.2));
+      document.getElementById("s5-card").style.transform = `rotateY(${-5 + u * 8}deg) rotateX(${2 - u * 2}deg)`;
+      document.getElementById("s5-b1").style.width = `${62.5 * easeOut(seg(lt, 0.8, 2.3))}%`;
+      document.getElementById("s5-b2").style.width = `${60.0 * easeOut(seg(lt, 1.1, 2.6))}%`;
+      document.getElementById("s5-b3").style.width = `${50.0 * easeOut(seg(lt, 1.4, 2.9))}%`;
+    }
+
+    if (idx === 6) {
+      mask("s6-l1", seg(lt, 0.1, 0.9)); mask("s6-l2", seg(lt, 0.35, 1.2));
+      document.getElementById("s6-cap").textContent = Math.round(5000 * easeOut(seg(lt, 0.5, 2.0))).toLocaleString();
+      document.getElementById("s6-bar1").style.width = `${34 * easeOut(seg(lt, 0.9, 2.3))}%`;
+      document.getElementById("s6-bar2").style.width = `${18 * easeOut(seg(lt, 1.2, 2.6))}%`;
+      document.getElementById("s6-cards").style.transform = `rotateX(${4 - u * 3.5}deg) rotateY(${-3.5 + u * 6.5}deg)`;
+      const cm = easeIO(seg(lt, 2.0, 3.6));
+      const cp = seg(lt, 3.7, 4.4);
+      const op = lt < 6.4 ? clamp(seg(lt, 1.8, 2.2)) * (1 - seg(lt, 5.8, 6.4)) : 0;
+      setCursor(1480 - cm * 520, 860 - cm * 120, op, cp);
+      const ok = lt > 3.95;
+      const c1 = document.getElementById("s6-c1"), btn = document.getElementById("s6-approve"), st = document.getElementById("s6-status");
+      if (ok) {
+        c1.style.borderColor = "#047857"; c1.style.background = "linear-gradient(135deg,#FFFFFF 55%,#E7F7F0 100%)";
+        c1.style.transform = "translateZ(38px) scale(1.03)";
+        btn.style.background = "#047857"; btn.textContent = "✓ Plan Approved & Protected";
+        st.className = "badge b-green"; st.textContent = "✓ APPROVED";
+      } else {
+        c1.style.borderColor = "#0052CC"; c1.style.background = "#FFFFFF"; c1.style.transform = "none";
+        btn.style.background = "#0052CC"; btn.textContent = "Approve Balanced Plan";
+        st.className = "badge b-cobalt"; st.textContent = "Recommended";
+      }
+    }
+
+    if (idx === 7) {
+      const rp = easeOut(seg(lt, 0.2, 1.7));
+      document.getElementById("s7-ring").setAttribute("stroke-dashoffset", String(230 * (1 - rp)));
+      document.getElementById("s7-logo").style.transform = `scale(${0.86 + rp * 0.14})`;
+      mask("s7-l1", seg(lt, 0.5, 1.5));
+      document.getElementById("s7-sub").style.opacity = String(easeOut(seg(lt, 1.1, 2.2)));
+      document.getElementById("s7-meta").style.opacity = String(easeOut(seg(lt, 1.6, 2.6)));
+    }
+  }
+
+  if (params.has("t")) {
+    render(Number(params.get("t")));
+  } else {
+    let start = null;
+    function tick(now) {
+      if (start === null) start = now;
+      const elapsed = (now - start) / 1000;
+      render(elapsed);
+      if (elapsed < totalDur + 0.5) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+})();
+</script>
+</body>
+</html>

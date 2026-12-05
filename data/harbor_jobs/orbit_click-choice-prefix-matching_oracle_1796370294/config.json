@@ -1,0 +1,9 @@
+{
+    "job_name": "orbit_click-choice-prefix-matching_oracle_1796370294",
+    "jobs_dir": "C:\\git\\innodata\\data\\harbor_jobs",
+    "tasks": [
+        {
+            "path": "C:\\git\\innodata\\data\\harbor_packages\\83dae96fffe84dd6b4d6de59cecfd6e7\\click-choice-prefix-matching"
+        }
+    ]
+}

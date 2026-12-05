@@ -1,0 +1,16 @@
+# ORBIT Forge — Cinematic Product Launch Film Storyboard
+
+- **Format**: 16:9 · `1920 × 1080` · `30 FPS` · H.264 / AAC MP4 (`~108 seconds`)
+- **Visual Language**: Light-theme Stripe × Google motion design (`#F7F8FA` / `#FFFFFF` / `#171A21` / `#3157D5` / `#21845B` / Geist Sans & Geist Mono)
+- **Production Method**: Deterministic frame-by-frame HTML5 + SVG + Cubic-Bezier Motion Graphics Composition Engine rendered at 30 FPS in headless Chrome (`1920×1080`), mixed with neural voiceover (`en-US-AndrewNeural`), synthesized UI/transition sound design, and original minimal cinematic instrumental score.
+
+| Scene | Time | Visual Composition & Motion Choreography |
+| :---: | :---: | :--- |
+| **01** | `0:00–0:13` | **Opening Hook**: Clean `#F7F8FA` architectural grid. Kinetic word reveal: `"AI CAN WRITE CODE."` → hold → mask reveal `"BUT CAN IT DELIVER?"`. Geometric repository/diff/test/outcome nodes assemble with progressive SVG connecting lines. |
+| **02** | `0:13–0:27` | **The Problem**: Three animated model lanes (`Model A`, `Model B`, `Model C`) attempting engineering tasks — animating retries, failed test indicators, and rising real cost bars vs. deceptive list token price. |
+| **03** | `0:27–0:39` | **Introducing ORBIT Forge**: Crisp wordmark reveal (`ORBIT Forge`) with `"MEASURE ENGINEERING INTELLIGENCE. OPTIMIZE VERIFIED OUTCOMES."` Followed by progressive 7-node horizontal pipeline animation with data pulses flowing left-to-right. |
+| **04** | `0:39–0:55` | **Coding Task Factory (Animated Prototype UI)**: Light-theme ORBIT Forge Task Factory panel slides into frame with smooth camera push. `pallets/click @ 08b803cf` enters → AST symbol count (`721`) counts up → 4 orthogonal task rows reveal sequentially → unified diff & pytest assertions animate inside a split code panel. |
+| **05** | `0:55–1:09` | **Independent Verification & Harbor**: Task package glides sequentially through 5 animated verification gates (`BASELINE TEST`, `TASK DISCRIMINATION`, `REFERENCE SOLUTION`, `REGRESSION CHECK`, `REPRODUCIBILITY`), each snapping cleanly to `#21845B` `PASSED`, then enters a clean isometric Harbor v0.25.0 container diagram showing `oracle = 1.0` & `nop = 0.0`. |
+| **06** | `1:09–1:22` | **Model Intelligence (Real Preliminary Data)**: Animated light-theme analytical dashboard showing real 20-trial measurements (`Gemini 2.5 Flash 62.5% · $0.002465`, `GPT-OSS 120B 60.0% · $0.004861`, `GPT-OSS 20B 50.0% · $0.006124`) with animated horizontal bars and callout contrasting `"CHEAPEST MODEL"` vs `"LOWEST COST PER SUCCESSFUL TASK"`. |
+| **07** | `1:22–1:42` | **Outcome Intelligence (Central Reveal)**: Animated input pill (`PROJECT: BUILD A SAAS APPLICATION` · `BUDGET: ₹5,000` · `DEADLINE: 7 DAYS`) morphs into an animated 3-wave SVG dependency DAG with edges drawing progressively, then reveals 3 restrained light-theme scenario columns (`BUDGET OPTIMIZED`, `BALANCED`, `QUALITY OPTIMIZED`) and animated Projected vs. Actual spend bar. |
+| **08** | `1:42–1:55` | **Final Reveal**: Five precision capability pillars (`REAL REPOSITORIES`, `REAL TASKS`, `VERIFIED RESULTS`, `MEASURED MODEL PERFORMANCE`, `OPTIMIZED ENGINEERING BUDGETS`) lock into place, resolving to a clean light-theme **ORBIT FORGE** wordmark: `"FROM AI CAPABILITY TO VERIFIED ENGINEERING OUTCOMES."` |

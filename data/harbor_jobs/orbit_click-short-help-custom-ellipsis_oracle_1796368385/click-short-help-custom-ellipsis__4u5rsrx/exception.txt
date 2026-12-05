@@ -1,0 +1,253 @@
+Traceback (most recent call last):
+  File "C:\git\innodata\.venv\Lib\site-packages\harbor\trial\trial.py", line 606, in run
+    await self._prepare()
+  File "C:\git\innodata\.venv\Lib\site-packages\harbor\trial\trial.py", line 645, in _prepare
+    await self._setup_agent_environment()
+  File "C:\git\innodata\.venv\Lib\site-packages\harbor\trial\trial.py", line 1849, in _setup_agent_environment
+    await self._start_agent_environment()
+  File "C:\git\innodata\.venv\Lib\site-packages\harbor\trial\trial.py", line 1855, in _start_agent_environment
+    await asyncio.wait_for(
+    ...<4 lines>...
+    )
+  File "C:\Users\Dharshini\AppData\Local\Programs\Python\Python313\Lib\asyncio\tasks.py", line 507, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "C:\git\innodata\.venv\Lib\site-packages\harbor\environments\docker\docker.py", line 1065, in start
+    await self._run_docker_compose_command(["build"])
+  File "C:\git\innodata\.venv\Lib\site-packages\harbor\environments\docker\docker.py", line 765, in _run_docker_compose_command
+    raise RuntimeError(
+    ...<5 lines>...
+    )
+RuntimeError: Docker compose command failed for environment click-short-help-custom-ellipsis. Command: docker compose --project-name click-short-help-custom-ellipsis__4u5rsrx__env --project-directory C:\git\innodata\data\harbor_packages\click-short-help-custom-ellipsis\environment -f C:\Users\Dharshini\AppData\Local\Temp\tmpl_91pqb1\click-short-help-custom-ellipsis__4u5rsrx__env-docker-compose-resources.json -f C:\git\innodata\.venv\Lib\site-packages\harbor\environments\docker\docker-compose-build.yaml -f C:\git\innodata\data\harbor_packages\click-short-help-custom-ellipsis\environment\docker-compose.yaml -f C:\Users\Dharshini\AppData\Local\Temp\tmpefxcik5b\docker-compose-environment.json -f C:\Users\Dharshini\AppData\Local\Temp\tmpn1m3byj0\docker-compose-mounts.json build. Return code: 1. Stdout:  Image click-short-help-custom-ellipsis__4u5rsrx__env-main Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 697B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 753B 0.0s done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/python:3.12.8-slim
+#3 DONE 2.1s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B 0.0s done
+#4 DONE 0.1s
+
+#5 [1/6] FROM docker.io/library/python:3.12.8-slim@sha256:2199a62885a12290dc9c5be3ca0681d367576ab7bf037da120e564723292a2f0
+#5 resolve docker.io/library/python:3.12.8-slim@sha256:2199a62885a12290dc9c5be3ca0681d367576ab7bf037da120e564723292a2f0
+#5 resolve docker.io/library/python:3.12.8-slim@sha256:2199a62885a12290dc9c5be3ca0681d367576ab7bf037da120e564723292a2f0 0.1s done
+#5 CACHED
+
+#6 [2/6] RUN apt-get update &&     apt-get install -y --no-install-recommends git ca-certificates &&     rm -rf /var/lib/apt/lists/*
+#6 0.688 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+#6 0.800 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+#6 0.857 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+#6 0.955 Get:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
+#6 3.250 Get:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+#6 3.257 Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [386 kB]
+#6 4.880 Fetched 9425 kB in 4s (2165 kB/s)
+#6 4.880 Reading package lists...
+#6 5.829 Reading package lists...
+#6 7.096 Building dependency tree...
+#6 7.388 Reading state information...
+#6 7.711 The following additional packages will be installed:
+#6 7.711   git-man libbrotli1 libcurl3-gnutls liberror-perl libexpat1 libgdbm-compat4
+#6 7.711   libldap-2.5-0 libnghttp2-14 libperl5.36 libpsl5 librtmp1 libsasl2-2
+#6 7.712   libsasl2-modules-db libssh2-1 perl perl-base perl-modules-5.36
+#6 7.716 Suggested packages:
+#6 7.716   gettext-base git-daemon-run | git-daemon-sysvinit git-doc git-email git-gui
+#6 7.716   gitk gitweb git-cvs git-mediawiki git-svn sensible-utils perl-doc
+#6 7.716   libterm-readline-gnu-perl | libterm-readline-perl-perl make
+#6 7.716   libtap-harness-archive-perl
+#6 7.716 Recommended packages:
+#6 7.716   patch less ssh-client libldap-common publicsuffix libsasl2-modules
+#6 7.924 The following NEW packages will be installed:
+#6 7.924   git git-man libbrotli1 libcurl3-gnutls liberror-perl libexpat1
+#6 7.924   libgdbm-compat4 libldap-2.5-0 libnghttp2-14 libperl5.36 libpsl5 librtmp1
+#6 7.925   libsasl2-2 libsasl2-modules-db libssh2-1 perl perl-modules-5.36
+#6 7.927 The following packages will be upgraded:
+#6 7.929   ca-certificates perl-base
+#6 8.075 2 upgraded, 17 newly installed, 0 to remove and 43 not upgraded.
+#6 8.075 Need to get 19.8 MB of archives.
+#6 8.075 After this operation, 101 MB of additional disk space will be used.
+#6 8.075 Get:1 http://deb.debian.org/debian-security bookworm-security/main amd64 perl-base amd64 5.36.0-7+deb12u4 [1610 kB]
+#6 8.474 Get:2 http://deb.debian.org/debian-security bookworm-security/main amd64 perl-modules-5.36 all 5.36.0-7+deb12u4 [2817 kB]
+#6 8.797 Get:3 http://deb.debian.org/debian bookworm/main amd64 libgdbm-compat4 amd64 1.23-3 [48.2 kB]
+#6 8.798 Get:4 http://deb.debian.org/debian-security bookworm-security/main amd64 libperl5.36 amd64 5.36.0-7+deb12u4 [4208 kB]
+#6 9.385 Get:5 http://deb.debian.org/debian-security bookworm-security/main amd64 perl amd64 5.36.0-7+deb12u4 [239 kB]
+#6 9.438 Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 ca-certificates all 20250419~deb12u2 [161 kB]
+#6 9.472 Get:7 http://deb.debian.org/debian-security bookworm-security/main amd64 libbrotli1 amd64 1.0.9-2+deb12u1 [275 kB]
+#6 9.538 Get:8 http://deb.debian.org/debian-security bookworm-security/main amd64 libsasl2-modules-db amd64 2.1.28+dfsg-10+deb12u1 [20.5 kB]
+#6 9.540 Get:9 http://deb.debian.org/debian-security bookworm-security/main amd64 libsasl2-2 amd64 2.1.28+dfsg-10+deb12u1 [59.9 kB]
+#6 9.545 Get:10 http://deb.debian.org/debian bookworm/main amd64 libldap-2.5-0 amd64 2.5.13+dfsg-5 [183 kB]
+#6 9.571 Get:11 http://deb.debian.org/debian bookworm/main amd64 libnghttp2-14 amd64 1.52.0-1+deb12u3 [72.4 kB]
+#6 9.599 Get:12 http://deb.debian.org/debian bookworm/main amd64 libpsl5 amd64 0.21.2-1 [58.7 kB]
+#6 9.606 Get:13 http://deb.debian.org/debian bookworm/main amd64 librtmp1 amd64 2.4+20151223.gitfa8646d.1-2+b2 [60.8 kB]
+#6 9.617 Get:14 http://deb.debian.org/debian-security bookworm-security/main amd64 libssh2-1 amd64 1.10.0-3+deb12u1 [176 kB]
+#6 9.669 Get:15 http://deb.debian.org/debian bookworm/main amd64 libcurl3-gnutls amd64 7.88.1-10+deb12u15 [386 kB]
+#6 9.795 Get:16 http://deb.debian.org/debian-security bookworm-security/main amd64 libexpat1 amd64 2.5.0-1+deb12u5 [108 kB]
+#6 9.866 Get:17 http://deb.debian.org/debian bookworm/main amd64 liberror-perl all 0.17029-2 [29.0 kB]
+#6 9.887 Get:18 http://deb.debian.org/debian bookworm/main amd64 git-man all 1:2.39.5-0+deb12u3 [2053 kB]
+#6 11.28 Get:19 http://deb.debian.org/debian bookworm/main amd64 git amd64 1:2.39.5-0+deb12u3 [7264 kB]
+#6 14.11 debconf: delaying package configuration, since apt-utils is not installed
+#6 14.17 Fetched 19.8 MB in 6s (3314 kB/s)
+#6 14.22 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6686 files and directories currently installed.)
+#6 14.24 Preparing to unpack .../perl-base_5.36.0-7+deb12u4_amd64.deb ...
+#6 14.28 Unpacking perl-base (5.36.0-7+deb12u4) over (5.36.0-7+deb12u1) ...
+#6 17.88 Setting up perl-base (5.36.0-7+deb12u4) ...
+#6 17.98 Selecting previously unselected package perl-modules-5.36.
+#6 17.98 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6687 files and directories currently installed.)
+#6 18.00 Preparing to unpack .../00-perl-modules-5.36_5.36.0-7+deb12u4_all.deb ...
+#6 18.01 Unpacking perl-modules-5.36 (5.36.0-7+deb12u4) ...
+#6 18.79 Selecting previously unselected package libgdbm-compat4:amd64.
+#6 18.80 Preparing to unpack .../01-libgdbm-compat4_1.23-3_amd64.deb ...
+#6 18.82 Unpacking libgdbm-compat4:amd64 (1.23-3) ...
+#6 18.95 Selecting previously unselected package libperl5.36:amd64.
+#6 18.95 Preparing to unpack .../02-libperl5.36_5.36.0-7+deb12u4_amd64.deb ...
+#6 18.96 Unpacking libperl5.36:amd64 (5.36.0-7+deb12u4) ...
+#6 19.69 Selecting previously unselected package perl.
+#6 19.69 Preparing to unpack .../03-perl_5.36.0-7+deb12u4_amd64.deb ...
+#6 19.71 Unpacking perl (5.36.0-7+deb12u4) ...
+#6 19.81 Preparing to unpack .../04-ca-certificates_20250419~deb12u2_all.deb ...
+#6 19.83 Unpacking ca-certificates (20250419~deb12u2) over (20230311) ...
+#6 20.50 Selecting previously unselected package libbrotli1:amd64.
+#6 20.50 Preparing to unpack .../05-libbrotli1_1.0.9-2+deb12u1_amd64.deb ...
+#6 20.51 Unpacking libbrotli1:amd64 (1.0.9-2+deb12u1) ...
+#6 20.59 Selecting previously unselected package libsasl2-modules-db:amd64.
+#6 20.59 Preparing to unpack .../06-libsasl2-modules-db_2.1.28+dfsg-10+deb12u1_amd64.deb ...
+#6 20.60 Unpacking libsasl2-modules-db:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#6 20.66 Selecting previously unselected package libsasl2-2:amd64.
+#6 20.66 Preparing to unpack .../07-libsasl2-2_2.1.28+dfsg-10+deb12u1_amd64.deb ...
+#6 20.67 Unpacking libsasl2-2:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#6 20.74 Selecting previously unselected package libldap-2.5-0:amd64.
+#6 20.74 Preparing to unpack .../08-libldap-2.5-0_2.5.13+dfsg-5_amd64.deb ...
+#6 20.75 Unpacking libldap-2.5-0:amd64 (2.5.13+dfsg-5) ...
+#6 20.83 Selecting previously unselected package libnghttp2-14:amd64.
+#6 20.83 Preparing to unpack .../09-libnghttp2-14_1.52.0-1+deb12u3_amd64.deb ...
+#6 20.84 Unpacking libnghttp2-14:amd64 (1.52.0-1+deb12u3) ...
+#6 20.90 Selecting previously unselected package libpsl5:amd64.
+#6 20.90 Preparing to unpack .../10-libpsl5_0.21.2-1_amd64.deb ...
+#6 20.91 Unpacking libpsl5:amd64 (0.21.2-1) ...
+#6 20.98 Selecting previously unselected package librtmp1:amd64.
+#6 20.98 Preparing to unpack .../11-librtmp1_2.4+20151223.gitfa8646d.1-2+b2_amd64.deb ...
+#6 21.00 Unpacking librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2+b2) ...
+#6 21.10 Selecting previously unselected package libssh2-1:amd64.
+#6 21.11 Preparing to unpack .../12-libssh2-1_1.10.0-3+deb12u1_amd64.deb ...
+#6 21.12 Unpacking libssh2-1:amd64 (1.10.0-3+deb12u1) ...
+#6 21.20 Selecting previously unselected package libcurl3-gnutls:amd64.
+#6 21.21 Preparing to unpack .../13-libcurl3-gnutls_7.88.1-10+deb12u15_amd64.deb ...
+#6 21.21 Unpacking libcurl3-gnutls:amd64 (7.88.1-10+deb12u15) ...
+#6 21.33 Selecting previously unselected package libexpat1:amd64.
+#6 21.33 Preparing to unpack .../14-libexpat1_2.5.0-1+deb12u5_amd64.deb ...
+#6 21.34 Unpacking libexpat1:amd64 (2.5.0-1+deb12u5) ...
+#6 21.41 Selecting previously unselected package liberror-perl.
+#6 21.41 Preparing to unpack .../15-liberror-perl_0.17029-2_all.deb ...
+#6 21.42 Unpacking liberror-perl (0.17029-2) ...
+#6 21.48 Selecting previously unselected package git-man.
+#6 21.48 Preparing to unpack .../16-git-man_1%3a2.39.5-0+deb12u3_all.deb ...
+#6 21.49 Unpacking git-man (1:2.39.5-0+deb12u3) ...
+#6 21.72 Selecting previously unselected package git.
+#6 21.72 Preparing to unpack .../17-git_1%3a2.39.5-0+deb12u3_amd64.deb ...
+#6 21.74 Unpacking git (1:2.39.5-0+deb12u3) ...
+#6 22.40 Setting up libexpat1:amd64 (2.5.0-1+deb12u5) ...
+#6 22.42 Setting up libpsl5:amd64 (0.21.2-1) ...
+#6 22.45 Setting up libbrotli1:amd64 (1.0.9-2+deb12u1) ...
+#6 22.47 Setting up libnghttp2-14:amd64 (1.52.0-1+deb12u3) ...
+#6 22.50 Setting up libsasl2-modules-db:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#6 22.53 Setting up ca-certificates (20250419~deb12u2) ...
+#6 22.72 debconf: unable to initialize frontend: Dialog
+#6 22.72 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#6 22.72 debconf: falling back to frontend: Readline
+#6 22.74 debconf: unable to initialize frontend: Readline
+#6 22.74 debconf: (This frontend requires a controlling tty.)
+#6 22.74 debconf: falling back to frontend: Teletype
+#6 26.66 Updating certificates in /etc/ssl/certs...
+#6 28.58 rehash: warning: skipping ca-certificates.crt,it does not contain exactly one certificate or CRL
+#6 28.59 23 added, 15 removed; done.
+#6 28.94 Setting up perl-modules-5.36 (5.36.0-7+deb12u4) ...
+#6 28.97 Setting up librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2+b2) ...
+#6 28.99 Setting up libgdbm-compat4:amd64 (1.23-3) ...
+#6 29.01 Setting up libsasl2-2:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#6 29.02 Setting up git-man (1:2.39.5-0+deb12u3) ...
+#6 29.04 Setting up libssh2-1:amd64 (1.10.0-3+deb12u1) ...
+#6 29.06 Setting up libperl5.36:amd64 (5.36.0-7+deb12u4) ...
+#6 29.08 Setting up libldap-2.5-0:amd64 (2.5.13+dfsg-5) ...
+#6 29.10 Setting up perl (5.36.0-7+deb12u4) ...
+#6 29.15 Setting up libcurl3-gnutls:amd64 (7.88.1-10+deb12u15) ...
+#6 29.17 Setting up liberror-perl (0.17029-2) ...
+#6 29.20 Setting up git (1:2.39.5-0+deb12u3) ...
+#6 29.24 Processing triggers for libc-bin (2.36-9+deb12u9) ...
+#6 29.28 Processing triggers for ca-certificates (20250419~deb12u2) ...
+#6 29.29 Updating certificates in /etc/ssl/certs...
+#6 30.39 0 added, 0 removed; done.
+#6 30.39 Running hooks in /etc/ca-certificates/update.d...
+#6 30.39 done.
+#6 DONE 30.5s
+
+#7 [3/6] RUN pip install --no-cache-dir pytest==8.3.4 flit_core==3.11.0
+#7 3.618 Collecting pytest==8.3.4
+#7 3.954   Downloading pytest-8.3.4-py3-none-any.whl.metadata (7.5 kB)
+#7 4.072 Collecting flit_core==3.11.0
+#7 4.130   Downloading flit_core-3.11.0-py3-none-any.whl.metadata (888 bytes)
+#7 4.205 Collecting iniconfig (from pytest==8.3.4)
+#7 4.261   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+#7 4.359 Collecting packaging (from pytest==8.3.4)
+#7 4.422   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+#7 4.522 Collecting pluggy<2,>=1.5 (from pytest==8.3.4)
+#7 4.582   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+#7 4.652 Downloading pytest-8.3.4-py3-none-any.whl (343 kB)
+#7 4.892 Downloading flit_core-3.11.0-py3-none-any.whl (44 kB)
+#7 4.951 Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+#7 5.012 Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+#7 5.073 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+#7 5.121 Installing collected packages: pluggy, packaging, iniconfig, flit_core, pytest
+#7 5.971 Successfully installed flit_core-3.11.0 iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 pytest-8.3.4
+#7 5.972 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#7 6.454 
+#7 6.454 [notice] A new release of pip is available: 24.3.1 -> 26.3
+#7 6.454 [notice] To update, run: pip install --upgrade pip
+#7 DONE 6.6s
+
+#8 [4/6] RUN useradd -m -s /bin/bash orbit &&     mkdir -p /workspace /logs/verifier &&     chown -R orbit:orbit /workspace /logs
+#8 DONE 0.5s
+
+#9 [5/6] WORKDIR /workspace
+#9 DONE 0.1s
+
+#10 [6/6] RUN git clone https://github.com/pallets/click /workspace &&     git -C /workspace checkout 08b803cf32ceb2ae6a772c62d5da42757a897d44 &&     pip install --no-cache-dir --no-build-isolation --no-deps -e /workspace &&     chown -R orbit:orbit /workspace
+#10 0.357 Cloning into '/workspace'...
+#10 3.728 fatal: detected dubious ownership in repository at '/workspace'
+#10 3.728 To add an exception for this directory, call:
+#10 3.728 
+#10 3.728 	git config --global --add safe.directory /workspace
+#10 ERROR: process "/bin/sh -c git clone https://github.com/pallets/click /workspace &&     git -C /workspace checkout 08b803cf32ceb2ae6a772c62d5da42757a897d44 &&     pip install --no-cache-dir --no-build-isolation --no-deps -e /workspace &&     chown -R orbit:orbit /workspace" did not complete successfully: exit code: 128
+------
+ > [6/6] RUN git clone https://github.com/pallets/click /workspace &&     git -C /workspace checkout 08b803cf32ceb2ae6a772c62d5da42757a897d44 &&     pip install --no-cache-dir --no-build-isolation --no-deps -e /workspace &&     chown -R orbit:orbit /workspace:
+0.357 Cloning into '/workspace'...
+3.728 fatal: detected dubious ownership in repository at '/workspace'
+3.728 To add an exception for this directory, call:
+3.728 
+3.728 	git config --global --add safe.directory /workspace
+------
+Dockerfile:19
+
+--------------------
+
+  18 |     
+
+  19 | >>> RUN git clone https://github.com/pallets/click /workspace && \
+
+  20 | >>>     git -C /workspace checkout 08b803cf32ceb2ae6a772c62d5da42757a897d44 && \
+
+  21 | >>>     pip install --no-cache-dir --no-build-isolation --no-deps -e /workspace && \
+
+  22 | >>>     chown -R orbit:orbit /workspace
+
+  23 |     
+
+--------------------
+
+failed to solve: process "/bin/sh -c git clone https://github.com/pallets/click /workspace &&     git -C /workspace checkout 08b803cf32ceb2ae6a772c62d5da42757a897d44 &&     pip install --no-cache-dir --no-build-isolation --no-deps -e /workspace &&     chown -R orbit:orbit /workspace" did not complete successfully: exit code: 128
+
+. Stderr: None. 

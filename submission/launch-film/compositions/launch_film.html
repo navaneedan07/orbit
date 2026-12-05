@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, initial-scale=1.0" />
+<title>ORBIT Forge — Stripe-Grade Product Launch Film</title>
+<style>
+  :root {
+    --bg: #F6F9FC;
+    --surface: #FFFFFF;
+    --ink: #0A2540;
+    --ink2: #425466;
+    --muted: #697386;
+    --border: #E3E8EE;
+    --indigo: #4F46E5;
+    --indigo-soft: #EEF2FF;
+    --emerald: #059669;
+    --emerald-soft: #ECFDF5;
+    --sky: #0284C7;
+    --amber: #D97706;
+    --shadow-lg: 0 30px 70px -15px rgba(10, 37, 64, 0.14), 0 10px 28px -8px rgba(10, 37, 64, 0.08);
+    --shadow-md: 0 14px 36px -8px rgba(10, 37, 64, 0.10), 0 4px 12px -2px rgba(10, 37, 64, 0.05);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #stage {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: var(--bg);
+  }
+
+  /* Stripe-style animated aurora mesh ribbon + architectural grid */
+  #aurora-canvas {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 1080px;
+    pointer-events: none;
+    z-index: 1;
+  }
+  #grid-layer {
+    position: absolute;
+    inset: -120px;
+    background-image:
+      linear-gradient(to right, rgba(10, 37, 64, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(10, 37, 64, 0.035) 1px, transparent 1px);
+    background-size: 80px 80px;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  /* Top minimal brand chrome */
+  #chrome-top {
+    position: absolute;
+    top: 38px;
+    left: 68px;
+    right: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 40;
+    pointer-events: none;
+  }
+  .brand-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 10px 22px 10px 12px;
+    box-shadow: 0 4px 16px rgba(10, 37, 64, 0.06);
+  }
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: var(--ink);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 16px;
+    letter-spacing: -0.04em;
+  }
+  .brand-name {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .chapter-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 10px 24px;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ink2);
+    letter-spacing: 0.02em;
+    box-shadow: 0 4px 16px rgba(10, 37, 64, 0.05);
+  }
+  .chapter-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--indigo);
+  }
+
+  /* Bottom thin Stripe progress bar */
+  #progress-track {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: rgba(10, 37, 64, 0.06);
+    z-index: 50;
+  }
+  #progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--indigo), #0EA5E9, var(--emerald));
+  }
+
+  /* Scene container */
+  .scene {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    display: none;
+    padding: 110px 88px 110px 88px;
+    perspective: 1800px;
+    will-change: transform, opacity, clip-path;
+  }
+  .scene.active {
+    display: flex;
+  }
+
+  /* Masked kinetic text reveal */
+  .mask-line {
+    overflow: hidden;
+    display: block;
+    padding-bottom: 0.14em;
+    margin-bottom: -0.14em;
+  }
+  .mask-inner {
+    display: block;
+    will-change: transform, opacity;
+  }
+
+  /* Reusable Macro Stripe UI Surfaces */
+  .stripe-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    box-shadow: var(--shadow-lg);
+    will-change: transform, opacity;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 22px;
+    border-radius: 999px;
+    background: var(--indigo-soft);
+    color: var(--indigo);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .eyebrow.emerald {
+    background: var(--emerald-soft);
+    color: var(--emerald);
+  }
+  .hero-h1 {
+    font-size: 116px;
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+    color: var(--ink);
+  }
+  .section-h2 {
+    font-size: 74px;
+    font-weight: 800;
+    line-height: 1.06;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+  }
+  .lead-copy {
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--ink2);
+  }
+  .mono {
+    font-family: "Cascadia Code", "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-size: 22px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .pill-green { background: var(--emerald-soft); color: var(--emerald); border: 1px solid #A7F3D0; }
+  .pill-indigo { background: var(--indigo-soft); color: var(--indigo); border: 1px solid #C7D2FE; }
+  .pill-slate { background: #F1F5F9; color: var(--ink2); border: 1px solid var(--border); }
+
+  /* Interactive Animated Cursor + Click Ripple */
+  #cursor-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+  }
+  #cursor {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    opacity: 0;
+    filter: drop-shadow(0 8px 16px rgba(10, 37, 64, 0.28));
+    will-change: transform, opacity;
+  }
+  #cursor-ripple {
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    margin-left: -45px;
+    margin-top: -45px;
+    border-radius: 50%;
+    border: 5px solid var(--indigo);
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="aurora-canvas" width="1920" height="1080"></canvas>
+  <div id="grid-layer"></div>
+
+  <!-- Minimal Stripe Top Chrome -->
+  <div id="chrome-top">
+    <div class="brand-chip">
+      <div class="brand-mark">OF</div>
+      <div class="brand-name">ORBIT Forge</div>
+    </div>
+    <div class="chapter-pill">
+      <span class="chapter-dot" id="chapter-dot"></span>
+      <span id="chapter-label">01 · THE VERIFICATION GAP</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SCENE 1: KINETIC TYPOGRAPHY HOOK
+  ========================================================= -->
+  <section id="s0" class="scene" style="flex-direction:column; justify-content:center; align-items:flex-start; gap:36px;">
+    <div id="s0-eyebrow" class="eyebrow">AI Software Engineering</div>
+    <div class="hero-h1" style="max-width:1600px;">
+      <span class="mask-line"><span class="mask-inner" id="s0-l1">Generating code is</span></span>
+      <span class="mask-line"><span class="mask-inner" id="s0-l2" style="color:var(--indigo);">only half the problem.</span></span>
+      <span class="mask-line"><span class="mask-inner" id="s0-l3">Does it actually work?</span></span>
+    </div>
+    <!-- 3D Floating Proof Pill -->
+    <div id="s0-card" class="stripe-panel" style="margin-top:16px; padding:32px 44px; display:flex; align-items:center; gap:44px; transform-style:preserve-3d;">
+      <div style="display:flex; align-items:center; gap:20px;">
+        <svg width="56" height="56" viewBox="0 0 56 56">
+          <circle cx="28" cy="28" r="25" fill="#ECFDF5" stroke="#059669" stroke-width="3"/>
+          <path id="s0-check" d="M17 28.5 L24.5 36 L39.5 20.5" fill="none" stroke="#059669" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="40" stroke-dashoffset="40"/>
+        </svg>
+        <div>
+          <div style="font-size:22px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.05em;">Verified Baseline</div>
+          <div class="mono" style="font-size:48px; font-weight:800; color:var(--ink);"><span id="s0-counter">0</span> <span style="font-size:28px; color:var(--emerald);">pytest passed</span></div>
+        </div>
+      </div>
+      <div style="width:2px; height:72px; background:var(--border);"></div>
+      <div>
+        <div style="font-size:22px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.05em;">Execution Isolation</div>
+        <div class="mono" style="font-size:32px; font-weight:700; color:var(--ink);">Docker --network=none · 0 Regressions</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SCENE 2: THE BLIND-ROUTING PROBLEM (PRICE VS OUTCOME)
+  ========================================================= -->
+  <section id="s1" class="scene" style="align-items:center; justify-content:space-between; gap:64px;">
+    <div style="flex:0 0 640px; display:flex; flex-direction:column; gap:28px;">
+      <div class="eyebrow">Empirical Reality</div>
+      <div class="section-h2">
+        <span class="mask-line"><span class="mask-inner" id="s1-l1">Token price</span></span>
+        <span class="mask-line"><span class="mask-inner" id="s1-l2" style="color:var(--indigo);">hides failure</span></span>
+        <span class="mask-line"><span class="mask-inner" id="s1-l3">and retries.</span></span>
+      </div>
+      <p class="lead-copy" id="s1-sub">Generic benchmarks cannot predict which model solves your repository at the lowest cost per verified outcome.</p>
+    </div>
+
+    <div id="s1-stage" style="flex:1; display:flex; flex-direction:column; gap:30px; transform-style:preserve-3d;">
+      <!-- Card A: Dominated -->
+      <div id="s1-c1" class="stripe-panel" style="padding:36px 42px; display:flex; align-items:center; justify-content:space-between;">
+        <div>
+          <div class="pill pill-slate" style="margin-bottom:14px;">Cheaper Per-Token Model</div>
+          <div style="font-size:38px; font-weight:800; color:var(--ink);">GPT-OSS 20B (Groq)</div>
+          <div class="mono" style="font-size:26px; color:var(--muted); margin-top:8px;">50.0% task completion · retry overhead</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:20px; font-weight:700; color:var(--muted); text-transform:uppercase;">Cost / Success</div>
+          <div class="mono" style="font-size:56px; font-weight:800; color:#DC2626;">$0.00612</div>
+        </div>
+      </div>
+
+      <!-- Card B: Pareto Winner -->
+      <div id="s1-c2" class="stripe-panel" style="padding:40px 44px; border:2.5px solid var(--emerald); background:linear-gradient(135deg,#FFFFFF 60%,#ECFDF5 100%); display:flex; align-items:center; justify-content:space-between;">
+        <div>
+          <div class="pill pill-green" style="margin-bottom:14px;">● Pareto Optimal · Measured in Docker</div>
+          <div style="font-size:40px; font-weight:800; color:var(--ink);">Gemini 2.5 Flash</div>
+          <div class="mono" style="font-size:26px; color:var(--emerald); margin-top:8px;">62.5% completion · 0% regressions</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:20px; font-weight:700; color:var(--emerald); text-transform:uppercase;">Cost / Success</div>
+          <div class="mono" style="font-size:62px; font-weight:800; color:var(--indigo);">$0.00247</div>
+        </div>
+      </div>
+
+      <!-- Callout Badge -->
+      <div id="s1-badge" style="align-self:flex-end; background:var(--ink); color:#fff; padding:18px 34px; border-radius:18px; font-size:28px; font-weight:800; box-shadow:var(--shadow-md);">
+        <span style="color:#34D399;" class="mono">2.48×</span> lower real cost per verified engineering solve
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SCENE 3: INTRODUCING ORBIT FORGE (HERO POSTER FRAME)
+  ========================================================= -->
+  <section id="s2" class="scene" style="flex-direction:column; justify-content:center; align-items:center; text-align:center; gap:36px;">
+    <div id="s2-eyebrow" class="eyebrow">Introducing ORBIT Forge</div>
+    <div class="hero-h1" style="font-size:128px;">
+      <span class="mask-line"><span class="mask-inner" id="s2-l1">Engineering Intelligence</span></span>
+      <span class="mask-line"><span class="mask-inner" id="s2-l2" style="color:var(--indigo);">for Verified Outcomes.</span></span>
+    </div>
+
+    <!-- 3D Perspective Connected Architecture with Animated SVG Data Packets -->
+    <div id="s2-arch" class="stripe-panel" style="width:1700px; padding:44px 48px; margin-top:16px; position:relative;">
+      <svg id="s2-svg" viewBox="0 0 1604 230" style="width:100%; height:230px; display:block;">
+        <!-- Connecting Bezier Paths -->
+        <path id="p2-1" d="M 276 115 C 312 115, 312 115, 348 115" fill="none" stroke="#CBD5E1" stroke-width="4" stroke-dasharray="8 8"/>
+        <path id="p2-2" d="M 604 115 C 640 115, 640 115, 676 115" fill="none" stroke="#CBD5E1" stroke-width="4" stroke-dasharray="8 8"/>
+        <path id="p2-3" d="M 932 115 C 968 115, 968 115, 1004 115" fill="none" stroke="#CBD5E1" stroke-width="4" stroke-dasharray="8 8"/>
+        <path id="p2-4" d="M 1260 115 C 1296 115, 1296 115, 1332 115" fill="none" stroke="#CBD5E1" stroke-width="4" stroke-dasharray="8 8"/>
+
+        <!-- Nodes -->
+        <g id="n2-0">
+          <rect x="16" y="34" width="260" height="162" rx="20" fill="#F6F9FC" stroke="#CBD5E1" stroke-width="2.5"/>
+          <text x="146" y="84" text-anchor="middle" fill="#4F46E5" font-size="20" font-weight="800">01 · BASELINE</text>
+          <text x="146" y="126" text-anchor="middle" fill="#0A2540" font-size="28" font-weight="800">Real Git Repo</text>
+          <text x="146" y="162" text-anchor="middle" fill="#697386" font-size="21" font-family="monospace">pallets/click</text>
+        </g>
+        <g id="n2-1">
+          <rect x="348" y="34" width="256" height="162" rx="20" fill="#EEF2FF" stroke="#4F46E5" stroke-width="3"/>
+          <text x="476" y="84" text-anchor="middle" fill="#4F46E5" font-size="20" font-weight="800">02 · SYSTEM A</text>
+          <text x="476" y="126" text-anchor="middle" fill="#0A2540" font-size="28" font-weight="800">Task Factory</text>
+          <text x="476" y="162" text-anchor="middle" fill="#425466" font-size="21" font-family="monospace">4 Verified Tasks</text>
+        </g>
+        <g id="n2-2">
+          <rect x="676" y="34" width="256" height="162" rx="20" fill="#ECFDF5" stroke="#059669" stroke-width="3"/>
+          <text x="804" y="84" text-anchor="middle" fill="#059669" font-size="20" font-weight="800">03 · ISOLATED</text>
+          <text x="804" y="126" text-anchor="middle" fill="#0A2540" font-size="28" font-weight="800">Harbor v0.25</text>
+          <text x="804" y="162" text-anchor="middle" fill="#059669" font-size="21" font-family="monospace">oracle=1.0</text>
+        </g>
+        <g id="n2-3">
+          <rect x="1004" y="34" width="256" height="162" rx="20" fill="#F6F9FC" stroke="#0284C7" stroke-width="2.5"/>
+          <text x="1132" y="84" text-anchor="middle" fill="#0284C7" font-size="20" font-weight="800">04 · SYSTEM B</text>
+          <text x="1132" y="126" text-anchor="middle" fill="#0A2540" font-size="28" font-weight="800">Model Intel</text>
+          <text x="1132" y="162" text-anchor="middle" fill="#425466" font-size="21" font-family="monospace">20 Real Trials</text>
+        </g>
+        <g id="n2-4">
+          <rect x="1332" y="34" width="256" height="162" rx="20" fill="#0A2540" stroke="#0A2540" stroke-width="3"/>
+          <text x="1460" y="84" text-anchor="middle" fill="#A5B4FC" font-size="20" font-weight="800">05 · SYSTEM C</text>
+          <text x="1460" y="126" text-anchor="middle" fill="#FFFFFF" font-size="28" font-weight="800">Budget Engine</text>
+          <text x="1460" y="162" text-anchor="middle" fill="#34D399" font-size="21" font-family="monospace">Hard Cap Plan</text>
+        </g>
+
+        <!-- Continuously flowing glowing packets -->
+        <circle id="pkt2-1" r="9" fill="#4F46E5"/>
+        <circle id="pkt2-2" r="9" fill="#059669"/>
+        <circle id="pkt2-3" r="9" fill="#0284C7"/>
+        <circle id="pkt2-4" r="9" fill="#4F46E5"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SCENE 4: AUTONOMOUS CODING TASK FACTORY (3D UI CHOREOGRAPHY)
+  ========================================================= -->
+  <section id="s3" class="scene" style="align-items:center; justify-content:space-between; gap:56px;">
+    <div style="flex:0 0 580px; display:flex; flex-direction:column; gap:26px;">
+      <div class="eyebrow">System A · Task Factory</div>
+      <div class="section-h2">
+        <span class="mask-line"><span class="mask-inner" id="s3-l1">Real repos.</span></span>
+        <span class="mask-line"><span class="mask-inner" id="s3-l2" style="color:var(--indigo);">Verified tasks.</span></span>
+      </div>
+      <p class="lead-copy">AST repository intelligence extracts public symbols and synthesizes complete contracts, reference patches, and pytest suites.</p>
+      <div class="stripe-panel" style="padding:26px 32px; display:flex; align-items:center; justify-content:space-between;">
+        <div>
+          <div style="font-size:19px; font-weight:700; color:var(--muted); text-transform:uppercase;">Pinned Baseline</div>
+          <div class="mono" style="font-size:28px; font-weight:800; color:var(--ink);">pallets/click @ 08b803cf</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:19px; font-weight:700; color:var(--muted); text-transform:uppercase;">Symbols</div>
+          <div class="mono" style="font-size:40px; font-weight:800; color:var(--indigo);" id="s3-sym">0</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3D Perspective Floating UI Window -->
+    <div id="s3-window" class="stripe-panel" style="flex:1; padding:38px 42px; display:flex; flex-direction:column; gap:22px; transform-style:preserve-3d;">
+      <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:2px solid var(--border); padding-bottom:20px;">
+        <div>
+          <div style="font-size:32px; font-weight:800; color:var(--ink);">Coding Task Factory</div>
+          <div style="font-size:22px; color:var(--muted);">pallets/click · 4 deterministic categories</div>
+        </div>
+        <div id="s3-btn" style="background:var(--indigo); color:#fff; padding:16px 30px; border-radius:14px; font-size:24px; font-weight:700; box-shadow:0 8px 20px rgba(79,70,229,0.3);">
+          ▶ Generate Tasks
+        </div>
+      </div>
+
+      <div id="s3-t1" style="background:var(--bg); border:1.5px solid var(--border); border-radius:16px; padding:22px 28px; display:flex; align-items:center; justify-content:space-between;">
+        <div>
+          <div style="font-size:26px; font-weight:700; color:var(--ink);">click.IntRange step-increment validation</div>
+          <div class="mono" style="font-size:20px; color:var(--muted); margin-top:4px;">feature_extension · medium · 7 reqs · 5 tests</div>
+        </div>
+        <span class="pill pill-green">● VERIFIED</span>
+      </div>
+      <div id="s3-t2" style="background:var(--bg); border:1.5px solid var(--border); border-radius:16px; padding:22px 28px; display:flex; align-items:center; justify-content:space-between;">
+        <div>
+          <div style="font-size:26px; font-weight:700; color:var(--ink);">click.Choice unambiguous prefix matching</div>
+          <div class="mono" style="font-size:20px; color:var(--muted); margin-top:4px;">edge_case_handling · medium · 7 reqs · 5 tests</div>
+        </div>
+        <span class="pill pill-green">● VERIFIED</span>
+      </div>
+      <div id="s3-t3" style="background:var(--bg); border:1.5px solid var(--border); border-radius:16px; padding:22px 28px; display:flex; align-items:center; justify-content:space-between;">
+        <div>
+          <div style="font-size:26px; font-weight:700; color:var(--ink);">HelpFormatter.write_dl sorting &amp; empty safety</div>
+          <div class="mono" style="font-size:20px; color:var(--muted); margin-top:4px;">api_compatibility · hard · 5 reqs · 4 tests</div>
+        </div>
+        <span class="pill pill-green">● VERIFIED</span>
+      </div>
+      <div id="s3-t4" style="background:var(--bg); border:1.5px solid var(--border); border-radius:16px; padding:22px 28px; display:flex; align-items:center; justify-content:space-between;">
+        <div>
+          <div style="font-size:26px; font-weight:700; color:var(--ink);">_make_default_short_help configurable ellipsis</div>
+          <div class="mono" style="font-size:20px; color:var(--muted); margin-top:4px;">bug_fix · easy · 6 reqs · 4 tests</div>
+        </div>
+        <span class="pill pill-green">● VERIFIED</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SCENE 5: 7-GATE VERIFICATION & HARBOR v0.25.0
+  ========================================================= -->
+  <section id="s4" class="scene" style="flex-direction:column; justify-content:center; gap:40px;">
+    <div style="display:flex; align-items:flex-end; justify-content:space-between;">
+      <div>
+        <div class="eyebrow emerald" style="margin-bottom:20px;">Zero-Leakage Verification</div>
+        <div class="section-h2">
+          <span class="mask-line"><span class="mask-inner" id="s4-l1">7-Gate Self-Auditing &amp;</span></span>
+          <span class="mask-line"><span class="mask-inner" id="s4-l2" style="color:var(--emerald);">Harbor v0.25.0 Containers.</span></span>
+        </div>
+      </div>
+      <div class="stripe-panel" style="padding:26px 40px; text-align:right; border:2px solid var(--emerald);">
+        <div style="font-size:20px; font-weight:700; color:var(--emerald); text-transform:uppercase;">Isolated Docker Regressions</div>
+        <div class="mono" style="font-size:58px; font-weight:800; color:var(--ink);"><span id="s4-pass">0</span> <span style="font-size:28px; color:var(--emerald);">/ 2,628 PASSED</span></div>
+      </div>
+    </div>
+
+    <!-- 7-Gate Sequential Lighting Track -->
+    <div id="s4-gates" style="display:grid; grid-template-columns:repeat(7,1fr); gap:18px; transform-style:preserve-3d;">
+      <div class="stripe-panel s4-g" id="s4-g0" style="padding:26px 20px; text-align:center;"><div class="mono" style="font-size:22px; font-weight:800; color:var(--indigo);">GATE 1</div><div style="font-size:24px; font-weight:800; margin-top:10px;">Unified Diff</div><div style="font-size:19px; color:var(--muted); margin-top:6px;">Valid Patch</div></div>
+      <div class="stripe-panel s4-g" id="s4-g1" style="padding:26px 20px; text-align:center;"><div class="mono" style="font-size:22px; font-weight:800; color:var(--indigo);">GATE 2</div><div style="font-size:24px; font-weight:800; margin-top:10px;">Base Fail</div><div style="font-size:19px; color:var(--muted); margin-top:6px;">Non-Trivial</div></div>
+      <div class="stripe-panel s4-g" id="s4-g2" style="padding:26px 20px; text-align:center;"><div class="mono" style="font-size:22px; font-weight:800; color:var(--indigo);">GATE 3</div><div style="font-size:24px; font-weight:800; margin-top:10px;">Clean Apply</div><div style="font-size:19px; color:var(--muted); margin-top:6px;">Zero Fuzz</div></div>
+      <div class="stripe-panel s4-g" id="s4-g3" style="padding:26px 20px; text-align:center;"><div class="mono" style="font-size:22px; font-weight:800; color:var(--emerald);">GATE 4</div><div style="font-size:24px; font-weight:800; margin-top:10px;">Oracle 1.0</div><div style="font-size:19px; color:var(--muted); margin-top:6px;">100% Pass</div></div>
+      <div class="stripe-panel s4-g" id="s4-g4" style="padding:26px 20px; text-align:center;"><div class="mono" style="font-size:22px; font-weight:800; color:var(--emerald);">GATE 5</div><div style="font-size:24px; font-weight:800; margin-top:10px;">0 Regress</div><div style="font-size:19px; color:var(--muted); margin-top:6px;">Full Suite</div></div>
+      <div class="stripe-panel s4-g" id="s4-g5" style="padding:26px 20px; text-align:center;"><div class="mono" style="font-size:22px; font-weight:800; color:var(--emerald);">GATE 6</div><div style="font-size:24px; font-weight:800; margin-top:10px;">Nop 0.0</div><div style="font-size:19px; color:var(--muted); margin-top:6px;">Anti-Cheat</div></div>
+      <div class="stripe-panel s4-g" id="s4-g6" style="padding:26px 20px; text-align:center;"><div class="mono" style="font-size:22px; font-weight:800; color:var(--emerald);">GATE 7</div><div style="font-size:24px; font-weight:800; margin-top:10px;">Harbor Pkg</div><div style="font-size:19px; color:var(--muted); margin-top:6px;">v0.25.0</div></div>
+    </div>
+
+    <!-- Harbor Proof Strip -->
+    <div id="s4-strip" class="stripe-panel" style="padding:30px 44px; background:var(--ink); color:#fff; display:flex; align-items:center; justify-content:space-between;">
+      <div style="font-size:28px; font-weight:700;">Standardized Harbor v0.25.0 Execution Proof</div>
+      <div style="display:flex; gap:36px;" class="mono">
+        <span style="font-size:28px; color:#34D399; font-weight:800;">oracle = 1.0</span>
+        <span style="font-size:28px; color:#A5B4FC; font-weight:800;">nop = 0.0</span>
+        <span style="font-size:28px; color:#F8FAFC; font-weight:800;">4 / 4 VERIFIED</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SCENE 6: EMPIRICAL MODEL INTELLIGENCE & PARETO FRONTIER
+  ========================================================= -->
+  <section id="s5" class="scene" style="flex-direction:column; justify-content:center; gap:36px;">
+    <div style="display:flex; align-items:flex-end; justify-content:space-between;">
+      <div>
+        <div class="eyebrow" style="margin-bottom:16px;">System B · Model Intelligence</div>
+        <div class="section-h2">
+          <span class="mask-line"><span class="mask-inner" id="s5-l1">Measured Docker Trials.</span></span>
+          <span class="mask-line"><span class="mask-inner" id="s5-l2" style="color:var(--indigo);">Zero Synthetic Scores.</span></span>
+        </div>
+      </div>
+      <div class="pill pill-green" style="font-size:24px; padding:14px 28px;">● 20 Real Trials · Infra Errors Isolated</div>
+    </div>
+
+    <div id="s5-grid" style="display:grid; grid-template-columns:1.15fr 0.85fr; gap:36px; transform-style:preserve-3d;">
+      <!-- Animated Horizontal Leaderboard -->
+      <div class="stripe-panel" style="padding:40px 44px; display:flex; flex-direction:column; gap:30px;">
+        <div style="font-size:28px; font-weight:800; color:var(--ink);">Verified Completion Rate &amp; Cost / Success</div>
+
+        <div>
+          <div style="display:flex; justify-content:space-between; font-size:26px; font-weight:700; margin-bottom:12px;">
+            <span>Gemini 2.5 Flash <span class="pill pill-green" style="font-size:18px; padding:4px 14px; margin-left:8px;">Pareto Optimal</span></span>
+            <span class="mono" style="color:var(--emerald);">62.5% · $0.00247</span>
+          </div>
+          <div style="height:26px; background:#EDF2F7; border-radius:999px; overflow:hidden;">
+            <div id="s5-b1" style="height:100%; width:0%; background:var(--emerald); border-radius:999px;"></div>
+          </div>
+        </div>
+
+        <div>
+          <div style="display:flex; justify-content:space-between; font-size:26px; font-weight:700; margin-bottom:12px;">
+            <span>GPT-OSS 120B (Groq)</span>
+            <span class="mono" style="color:var(--indigo);">60.0% · $0.00486</span>
+          </div>
+          <div style="height:26px; background:#EDF2F7; border-radius:999px; overflow:hidden;">
+            <div id="s5-b2" style="height:100%; width:0%; background:var(--indigo); border-radius:999px;"></div>
+          </div>
+        </div>
+
+        <div>
+          <div style="display:flex; justify-content:space-between; font-size:26px; font-weight:700; margin-bottom:12px;">
+            <span>GPT-OSS 20B (Groq)</span>
+            <span class="mono" style="color:var(--ink2);">50.0% · $0.00612</span>
+          </div>
+          <div style="height:26px; background:#EDF2F7; border-radius:999px; overflow:hidden;">
+            <div id="s5-b3" style="height:100%; width:0%; background:#64748B; border-radius:999px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Animated Pareto Frontier SVG Plot -->
+      <div class="stripe-panel" style="padding:40px 42px; display:flex; flex-direction:column; justify-content:space-between;">
+        <div style="font-size:28px; font-weight:800; color:var(--ink);">Cost vs. Reliability Frontier</div>
+        <svg viewBox="0 0 640 340" style="width:100%; height:340px;">
+          <rect x="64" y="20" width="540" height="250" rx="12" fill="#F6F9FC"/>
+          <line x1="64" y1="82" x2="604" y2="82" stroke="#E3E8EE" stroke-dasharray="6 6"/>
+          <line x1="64" y1="145" x2="604" y2="145" stroke="#E3E8EE" stroke-dasharray="6 6"/>
+          <line x1="64" y1="208" x2="604" y2="208" stroke="#E3E8EE" stroke-dasharray="6 6"/>
+          <text x="52" y="88" text-anchor="end" fill="#425466" font-size="20" font-family="monospace">75%</text>
+          <text x="52" y="151" text-anchor="end" fill="#425466" font-size="20" font-family="monospace">50%</text>
+          <text x="52" y="214" text-anchor="end" fill="#425466" font-size="20" font-family="monospace">25%</text>
+          <text x="334" y="314" text-anchor="middle" fill="#425466" font-size="21" font-weight="700">Avg Cost per Verified Solve (USD) →</text>
+
+          <!-- Animated Pareto Frontier Curve -->
+          <path id="s5-curve" d="M 180 112 Q 260 120, 390 124 L 515 148" fill="none" stroke="#059669" stroke-width="5" stroke-dasharray="420" stroke-dashoffset="420"/>
+
+          <!-- Nodes -->
+          <circle id="s5-pulse" cx="180" cy="112" r="28" fill="#059669" fill-opacity="0.18"/>
+          <circle cx="180" cy="112" r="13" fill="#059669" stroke="#FFFFFF" stroke-width="4"/>
+          <text x="180" y="76" text-anchor="middle" fill="#0A2540" font-size="22" font-weight="800">Gemini 2.5 Flash</text>
+
+          <circle cx="390" cy="124" r="11" fill="#4F46E5" stroke="#FFFFFF" stroke-width="3.5"/>
+          <text x="390" y="166" text-anchor="middle" fill="#0A2540" font-size="20" font-weight="700">GPT-OSS 120B</text>
+
+          <circle cx="515" cy="148" r="10" fill="#64748B" stroke="#FFFFFF" stroke-width="3.5"/>
+          <text x="515" y="190" text-anchor="middle" fill="#425466" font-size="20" font-weight="700">GPT-OSS 20B</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SCENE 7: OUTCOME INTELLIGENCE & BUDGET OPTIMIZER (3D SCENARIOS + CURSOR CLICK)
+  ========================================================= -->
+  <section id="s6" class="scene" style="flex-direction:column; justify-content:center; gap:30px;">
+    <div style="display:flex; align-items:flex-end; justify-content:space-between;">
+      <div>
+        <div class="eyebrow" style="margin-bottom:14px;">System C · Outcome Intelligence</div>
+        <div class="section-h2">
+          <span class="mask-line"><span class="mask-inner" id="s6-l1">Plan the outcome,</span></span>
+          <span class="mask-line"><span class="mask-inner" id="s6-l2" style="color:var(--indigo);">govern every rupee.</span></span>
+        </div>
+      </div>
+      <div class="stripe-panel" style="padding:22px 34px; display:flex; align-items:center; gap:26px;">
+        <div>
+          <div style="font-size:18px; font-weight:700; color:var(--muted); text-transform:uppercase;">Hard Budget Cap</div>
+          <div class="mono" style="font-size:44px; font-weight:800; color:var(--ink);">₹<span id="s6-cap">0</span> <span style="font-size:24px; color:var(--muted);">/ 7 Days</span></div>
+        </div>
+        <span class="pill pill-green">Hard Cap Enforced</span>
+      </div>
+    </div>
+
+    <!-- Stripe Stacked Budget Allocation Bar -->
+    <div class="stripe-panel" style="padding:26px 36px;">
+      <div style="display:flex; justify-content:space-between; font-size:22px; font-weight:700; margin-bottom:14px;">
+        <span>Transactional Budget Allocation Envelope</span>
+        <span class="mono" style="color:var(--emerald);">Projected Spend + 20% Verification Reserve + Headroom</span>
+      </div>
+      <div style="height:24px; width:100%; border-radius:999px; background:#E3E8EE; overflow:hidden; display:flex;">
+        <div id="s6-bar1" style="height:100%; width:0%; background:var(--indigo);"></div>
+        <div id="s6-bar2" style="height:100%; width:0%; background:var(--emerald);"></div>
+      </div>
+    </div>
+
+    <!-- 3 Macro Scenario Cards in 3D Perspective -->
+    <div id="s6-cards" style="display:grid; grid-template-columns:repeat(3,1fr); gap:28px; transform-style:preserve-3d;">
+      <div id="s6-c0" class="stripe-panel" style="padding:34px 36px; display:flex; flex-direction:column; gap:18px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div style="font-size:32px; font-weight:800;">Budget</div>
+          <span class="pill pill-slate">Min Cost</span>
+        </div>
+        <div class="mono" style="font-size:48px; font-weight:800; color:var(--ink);">₹14.20</div>
+        <div style="font-size:22px; color:var(--ink2);">Gemini 2.5 Flash primary · parallel waves</div>
+      </div>
+
+      <div id="s6-c1" class="stripe-panel" style="padding:34px 36px; border:3px solid var(--indigo); display:flex; flex-direction:column; gap:18px; position:relative;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div style="font-size:32px; font-weight:800;">Balanced</div>
+          <span id="s6-status" class="pill pill-indigo">Recommended</span>
+        </div>
+        <div class="mono" style="font-size:48px; font-weight:800; color:var(--indigo);">₹21.85</div>
+        <div style="font-size:22px; color:var(--ink2);">Gemini Flash + GPT-OSS 120B independent verifier</div>
+        <div id="s6-approve" style="margin-top:8px; background:var(--indigo); color:#fff; text-align:center; padding:16px; border-radius:14px; font-size:24px; font-weight:800;">
+          Approve Balanced Plan
+        </div>
+      </div>
+
+      <div id="s6-c2" class="stripe-panel" style="padding:34px 36px; display:flex; flex-direction:column; gap:18px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div style="font-size:32px; font-weight:800;">Quality</div>
+          <span class="pill pill-slate">Max Reliability</span>
+        </div>
+        <div class="mono" style="font-size:48px; font-weight:800; color:var(--ink);">₹36.40</div>
+        <div style="font-size:22px; color:var(--ink2);">Multi-retry frontier verification + rollback guard</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SCENE 8: ICONIC STRIPE-STYLE BRAND REVEAL
+  ========================================================= -->
+  <section id="s7" class="scene" style="flex-direction:column; justify-content:center; align-items:center; text-align:center; gap:36px;">
+    <svg width="136" height="136" viewBox="0 0 136 136" id="s7-logo">
+      <rect x="8" y="8" width="120" height="120" rx="30" fill="#0A2540"/>
+      <circle id="s7-ring" cx="68" cy="68" r="38" fill="none" stroke="#818CF8" stroke-width="6" stroke-dasharray="240" stroke-dashoffset="240"/>
+      <circle cx="68" cy="68" r="14" fill="#34D399"/>
+    </svg>
+    <div class="hero-h1" style="font-size:138px;">
+      <span class="mask-line"><span class="mask-inner" id="s7-l1">ORBIT Forge</span></span>
+    </div>
+    <p id="s7-sub" style="font-size:40px; font-weight:600; color:var(--ink2); max-width:1280px;">
+      From AI capability to <span style="color:var(--indigo); font-weight:800;">verified engineering outcomes.</span>
+    </p>
+    <div id="s7-meta" style="display:flex; gap:20px; margin-top:14px;">
+      <span class="pill pill-slate" style="font-size:24px; padding:12px 26px;">Innodata AI Hackathon · Challenge 01</span>
+      <span class="pill pill-green" style="font-size:24px; padding:12px 26px;">● 29/29 Tests Passing · Harbor v0.25.0</span>
+    </div>
+  </section>
+
+  <!-- Animated Interactive Cursor + Ripple Overlay -->
+  <div id="cursor-layer">
+    <div id="cursor-ripple"></div>
+    <svg id="cursor" viewBox="0 0 44 44">
+      <path d="M8 5 L8 35 L16 27 L23 39 L28 36 L21 24 L33 24 Z" fill="#0A2540" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+  <div id="progress-track"><div id="progress-fill"></div></div>
+</div>
+
+<script>
+(function () {
+  const params = new URLSearchParams(window.location.search);
+  const defaultDurs = [11.0, 10.5, 13.5, 13.5, 11.5, 11.5, 15.5, 9.0];
+  const durs = params.get("durs")
+    ? params.get("durs").split(",").map(Number)
+    : defaultDurs;
+  const totalDur = durs.reduce((a, b) => a + b, 0);
+
+  const CHAPTERS = [
+    ["01 · THE VERIFICATION GAP", "#4F46E5"],
+    ["02 · PRICE VS. VERIFIED OUTCOME", "#D97706"],
+    ["03 · INTRODUCING ORBIT FORGE", "#4F46E5"],
+    ["04 · CODING TASK FACTORY", "#4F46E5"],
+    ["05 · HARBOR v0.25.0 ISOLATION", "#059669"],
+    ["06 · EMPIRICAL MODEL INTELLIGENCE", "#0284C7"],
+    ["07 · OUTCOME & BUDGET OPTIMIZER", "#4F46E5"],
+    ["08 · ORBIT FORGE", "#059669"],
+  ];
+
+  const scenes = Array.from({ length: 8 }, (_, i) => document.getElementById("s" + i));
+  const chapterLabel = document.getElementById("chapter-label");
+  const chapterDot = document.getElementById("chapter-dot");
+  const progressFill = document.getElementById("progress-fill");
+  const gridLayer = document.getElementById("grid-layer");
+  const cursorEl = document.getElementById("cursor");
+  const rippleEl = document.getElementById("cursor-ripple");
+
+  // Stripe-style smooth animated aurora ribbon on canvas
+  const canvas = document.getElementById("aurora-canvas");
+  const ctx = canvas.getContext("2d");
+  function drawAurora(t) {
+    ctx.clearRect(0, 0, 1920, 1080);
+    const blobs = [
+      { x: 1580 + Math.sin(t * 0.45) * 180, y: 180 + Math.cos(t * 0.38) * 110, r: 520, c: "rgba(79, 70, 229, 0.11)" },
+      { x: 340 + Math.cos(t * 0.32) * 160, y: 920 + Math.sin(t * 0.41) * 120, r: 500, c: "rgba(5, 150, 105, 0.09)" },
+      { x: 1020 + Math.sin(t * 0.28 + 1.5) * 240, y: 540 + Math.cos(t * 0.35) * 140, r: 460, c: "rgba(14, 165, 233, 0.08)" },
+    ];
+    for (const b of blobs) {
+      const g = ctx.createRadialGradient(b.x, b.y, 10, b.x, b.y, b.r);
+      g.addColorStop(0, b.c);
+      g.addColorStop(1, "rgba(246, 249, 252, 0)");
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  const clamp = (v, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, v));
+  const easeOut = (x) => 1 - Math.pow(1 - clamp(x), 3.6);
+  const easeInOut = (x) => {
+    const t = clamp(x);
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  };
+  const seg = (t, t0, t1) => clamp((t - t0) / Math.max(0.001, t1 - t0));
+
+  function maskSlide(id, p) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const e = easeOut(p);
+    el.style.transform = `translateY(${(1 - e) * 118}%)`;
+    el.style.opacity = String(clamp(p * 2.2));
+  }
+
+  function setCursor(x, y, opacity, clickP = 0) {
+    cursorEl.style.opacity = String(opacity);
+    const s = clickP > 0 && clickP < 0.4 ? 0.86 : 1.0;
+    cursorEl.style.transform = `translate(${x}px, ${y}px) scale(${s})`;
+    if (clickP > 0 && clickP < 1) {
+      rippleEl.style.opacity = String((1 - clickP) * 0.85);
+      rippleEl.style.transform = `translate(${x + 8}px, ${y + 6}px) scale(${0.35 + clickP * 1.45})`;
+    } else {
+      rippleEl.style.opacity = "0";
+    }
+  }
+
+  function movePacket(pathId, circleId, frac) {
+    const path = document.getElementById(pathId);
+    const circ = document.getElementById(circleId);
+    if (!path || !circ) return;
+    const len = path.getTotalLength();
+    const pt = path.getPointAtLength((frac % 1) * len);
+    circ.setAttribute("cx", pt.x);
+    circ.setAttribute("cy", pt.y);
+  }
+
+  function render(globalT) {
+    const t = clamp(globalT, 0, totalDur);
+    drawAurora(t);
+    gridLayer.style.transform = `translate(${-(t * 14) % 80}px, ${-(t * 8) % 80}px)`;
+    progressFill.style.width = `${(t / totalDur) * 100}%`;
+
+    // Determine active scene
+    let acc = 0, idx = 0, localT = 0;
+    for (let i = 0; i < durs.length; i++) {
+      if (t <= acc + durs[i] || i === durs.length - 1) {
+        idx = i;
+        localT = Math.max(0, t - acc);
+        break;
+      }
+      acc += durs[i];
+    }
+    const dur = durs[idx];
+    const u = clamp(localT / dur);
+
+    chapterLabel.textContent = CHAPTERS[idx][0];
+    chapterDot.style.background = CHAPTERS[idx][1];
+
+    scenes.forEach((sc, i) => {
+      if (i === idx) {
+        sc.classList.add("active");
+        // Directional shutter wipe + subtle zoom push on entry & clean exit
+        const enter = easeOut(seg(localT, 0, 0.55));
+        const exit = 1 - easeInOut(seg(localT, dur - 0.45, dur));
+        sc.style.opacity = String(clamp(enter * exit));
+        sc.style.clipPath = `inset(0 ${(1 - enter) * 6}% 0 0)`;
+        sc.style.transform = `scale(${0.985 + enter * 0.015 + u * 0.014})`;
+      } else {
+        sc.classList.remove("active");
+      }
+    });
+
+    setCursor(0, 0, 0, 0);
+
+    // SCENE 1: Kinetic Hook
+    if (idx === 0) {
+      maskSlide("s0-l1", seg(localT, 0.15, 1.0));
+      maskSlide("s0-l2", seg(localT, 0.45, 1.35));
+      maskSlide("s0-l3", seg(localT, 0.85, 1.75));
+      const cp = easeOut(seg(localT, 1.5, 2.5));
+      const card = document.getElementById("s0-card");
+      const rx = 5 - u * 4 + Math.sin(localT * 1.4) * 1.2;
+      const ry = -6 + u * 8;
+      card.style.opacity = String(cp);
+      card.style.transform = `translateY(${(1 - cp) * 44}px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+      const chk = easeOut(seg(localT, 2.1, 3.0));
+      document.getElementById("s0-check").setAttribute("stroke-dashoffset", String(40 * (1 - chk)));
+      document.getElementById("s0-counter").textContent = Math.round(2628 * easeOut(seg(localT, 1.9, 3.8))).toLocaleString();
+    }
+
+    // SCENE 2: Blind Routing Problem
+    if (idx === 1) {
+      maskSlide("s1-l1", seg(localT, 0.1, 0.9));
+      maskSlide("s1-l2", seg(localT, 0.35, 1.15));
+      maskSlide("s1-l3", seg(localT, 0.6, 1.4));
+      const st = document.getElementById("s1-stage");
+      st.style.transform = `rotateY(${-10 + u * 12}deg) rotateX(${3 - u * 3}deg)`;
+      const c1 = easeOut(seg(localT, 0.7, 1.6));
+      const c2 = easeOut(seg(localT, 1.4, 2.4));
+      const b = easeOut(seg(localT, 2.6, 3.5));
+      document.getElementById("s1-c1").style.transform = `translateX(${(1 - c1) * 90}px)`;
+      document.getElementById("s1-c1").style.opacity = String(c1);
+      document.getElementById("s1-c2").style.transform = `translateX(${(1 - c2) * 110}px) translateZ(${c2 * 36}px)`;
+      document.getElementById("s1-c2").style.opacity = String(c2);
+      document.getElementById("s1-badge").style.transform = `scale(${0.85 + b * 0.15}) translateY(${(1 - b) * 20}px)`;
+      document.getElementById("s1-badge").style.opacity = String(b);
+    }
+
+    // SCENE 3: Introducing ORBIT Forge (Hero Poster)
+    if (idx === 2) {
+      maskSlide("s2-l1", seg(localT, 0.15, 1.05));
+      maskSlide("s2-l2", seg(localT, 0.45, 1.35));
+      const arch = document.getElementById("s2-arch");
+      const ap = easeOut(seg(localT, 0.9, 2.0));
+      arch.style.opacity = String(ap);
+      arch.style.transform = `translateY(${(1 - ap) * 50}px) rotateX(${7 - u * 6}deg) rotateY(${Math.sin(localT * 0.7) * 2.5}deg)`;
+      // Continuous flowing glowing data packets along SVG paths
+      movePacket("p2-1", "pkt2-1", localT * 0.85);
+      movePacket("p2-2", "pkt2-2", localT * 0.85 + 0.25);
+      movePacket("p2-3", "pkt2-3", localT * 0.85 + 0.5);
+      movePacket("p2-4", "pkt2-4", localT * 0.85 + 0.75);
+    }
+
+    // SCENE 4: Task Factory + Interactive Cursor Click
+    if (idx === 3) {
+      maskSlide("s3-l1", seg(localT, 0.1, 0.9));
+      maskSlide("s3-l2", seg(localT, 0.35, 1.15));
+      document.getElementById("s3-sym").textContent = Math.round(721 * easeOut(seg(localT, 0.6, 2.2))).toLocaleString();
+      const win = document.getElementById("s3-window");
+      win.style.transform = `rotateY(${-9 + u * 11}deg) rotateX(${4 - u * 3}deg)`;
+
+      // Cursor glides to Generate Tasks button and clicks at t=1.9s
+      const curMove = easeInOut(seg(localT, 0.5, 1.8));
+      const curX = 1120 + curMove * 560;
+      const curY = 720 - curMove * 440;
+      const clickP = seg(localT, 1.85, 2.55);
+      const curOp = localT < 4.2 ? clamp(seg(localT, 0.3, 0.7)) * (1 - seg(localT, 3.6, 4.2)) : 0;
+      setCursor(curX, curY, curOp, clickP);
+      const btn = document.getElementById("s3-btn");
+      btn.style.transform = clickP > 0 && clickP < 0.35 ? "scale(0.95)" : "scale(1)";
+
+      // Cascade 4 verified task cards right after click
+      ["s3-t1", "s3-t2", "s3-t3", "s3-t4"].forEach((id, k) => {
+        const p = easeOut(seg(localT, 2.1 + k * 0.35, 2.9 + k * 0.35));
+        const el = document.getElementById(id);
+        el.style.opacity = String(p);
+        el.style.transform = `translateY(${(1 - p) * 32}px)`;
+      });
+    }
+
+    // SCENE 5: 7-Gate Verification & Harbor v0.25.0
+    if (idx === 4) {
+      maskSlide("s4-l1", seg(localT, 0.1, 0.9));
+      maskSlide("s4-l2", seg(localT, 0.35, 1.15));
+      document.getElementById("s4-pass").textContent = Math.round(2628 * easeOut(seg(localT, 1.0, 4.2))).toLocaleString();
+      const grid = document.getElementById("s4-gates");
+      grid.style.transform = `rotateX(${5 - u * 4}deg) rotateY(${-3 + u * 6}deg)`;
+
+      for (let g = 0; g < 7; g++) {
+        const el = document.getElementById("s4-g" + g);
+        const lit = easeOut(seg(localT, 0.8 + g * 0.45, 1.45 + g * 0.45));
+        el.style.opacity = String(0.35 + lit * 0.65);
+        el.style.transform = `translateY(${(1 - lit) * 26}px) scale(${0.96 + lit * 0.04})`;
+        el.style.borderColor = lit > 0.7 ? "#059669" : "#E3E8EE";
+        el.style.background = lit > 0.7 ? "#ECFDF5" : "#FFFFFF";
+      }
+      const st = easeOut(seg(localT, 3.8, 4.7));
+      document.getElementById("s4-strip").style.opacity = String(st);
+      document.getElementById("s4-strip").style.transform = `translateY(${(1 - st) * 24}px)`;
+    }
+
+    // SCENE 6: Model Intelligence & Pareto Frontier
+    if (idx === 5) {
+      maskSlide("s5-l1", seg(localT, 0.1, 0.9));
+      maskSlide("s5-l2", seg(localT, 0.35, 1.15));
+      document.getElementById("s5-grid").style.transform = `rotateY(${-5 + u * 8}deg) rotateX(${2 - u * 2}deg)`;
+      document.getElementById("s5-b1").style.width = `${62.5 * easeOut(seg(localT, 0.8, 2.2))}%`;
+      document.getElementById("s5-b2").style.width = `${60.0 * easeOut(seg(localT, 1.1, 2.5))}%`;
+      document.getElementById("s5-b3").style.width = `${50.0 * easeOut(seg(localT, 1.4, 2.8))}%`;
+      const curveP = easeOut(seg(localT, 1.3, 3.2));
+      document.getElementById("s5-curve").setAttribute("stroke-dashoffset", String(420 * (1 - curveP)));
+      const pulse = 24 + Math.sin(localT * 4.5) * 8;
+      document.getElementById("s5-pulse").setAttribute("r", String(pulse));
+    }
+
+    // SCENE 7: Outcome Intelligence & Budget Optimizer + Cursor Click Approval
+    if (idx === 6) {
+      maskSlide("s6-l1", seg(localT, 0.1, 0.9));
+      maskSlide("s6-l2", seg(localT, 0.35, 1.15));
+      document.getElementById("s6-cap").textContent = Math.round(5000 * easeOut(seg(localT, 0.5, 2.0))).toLocaleString();
+      document.getElementById("s6-bar1").style.width = `${34 * easeOut(seg(localT, 0.9, 2.3))}%`;
+      document.getElementById("s6-bar2").style.width = `${18 * easeOut(seg(localT, 1.2, 2.6))}%`;
+      document.getElementById("s6-cards").style.transform = `rotateX(${5 - u * 4}deg) rotateY(${-4 + u * 7}deg)`;
+
+      // Cursor glides to "Approve Balanced Plan" and clicks at t=3.8s
+      const curMove = easeInOut(seg(localT, 2.0, 3.6));
+      const curX = 1480 - curMove * 520;
+      const curY = 890 - curMove * 120;
+      const clickP = seg(localT, 3.7, 4.4);
+      const curOp = localT < 6.4 ? clamp(seg(localT, 1.8, 2.2)) * (1 - seg(localT, 5.8, 6.4)) : 0;
+      setCursor(curX, curY, curOp, clickP);
+
+      const approved = localT > 3.95;
+      const c1 = document.getElementById("s6-c1");
+      const btn = document.getElementById("s6-approve");
+      const badge = document.getElementById("s6-status");
+      if (approved) {
+        c1.style.borderColor = "#059669";
+        c1.style.background = "linear-gradient(135deg,#FFFFFF 55%,#ECFDF5 100%)";
+        c1.style.transform = "translateZ(42px) scale(1.03)";
+        btn.style.background = "#059669";
+        btn.textContent = "✓ Plan Approved & Guarded";
+        badge.className = "pill pill-green";
+        badge.textContent = "● APPROVED";
+      } else {
+        c1.style.borderColor = "#4F46E5";
+        c1.style.background = "#FFFFFF";
+        c1.style.transform = "translateZ(0px) scale(1)";
+        btn.style.background = "#4F46E5";
+        btn.textContent = "Approve Balanced Plan";
+        badge.className = "pill pill-indigo";
+        badge.textContent = "Recommended";
+      }
+    }
+
+    // SCENE 8: Iconic Finale
+    if (idx === 7) {
+      const rp = easeOut(seg(localT, 0.2, 1.8));
+      document.getElementById("s7-ring").setAttribute("stroke-dashoffset", String(240 * (1 - rp)));
+      document.getElementById("s7-logo").style.transform = `scale(${0.86 + rp * 0.14}) rotate(${(1 - rp) * -18}deg)`;
+      maskSlide("s7-l1", seg(localT, 0.55, 1.65));
+      const sp = easeOut(seg(localT, 1.2, 2.3));
+      document.getElementById("s7-sub").style.opacity = String(sp);
+      document.getElementById("s7-sub").style.transform = `translateY(${(1 - sp) * 20}px)`;
+      const mp = easeOut(seg(localT, 1.7, 2.7));
+      document.getElementById("s7-meta").style.opacity = String(mp);
+    }
+  }
+
+  // Support exact deterministic frame jump (?t=XX.XX) for thumbnail/QA OR smooth 60fps playback (?autoplay=1)
+  if (params.has("t")) {
+    render(Number(params.get("t")));
+  } else {
+    let start = null;
+    function tick(now) {
+      if (start === null) start = now;
+      const elapsed = (now - start) / 1000;
+      render(elapsed);
+      if (elapsed < totalDur + 0.5) {
+        requestAnimationFrame(tick);
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1211 @@
+{
+  "analysis": {
+    "repository_id": "cf0d14ce-8991-4f70-a2b3-23fed58fdfb5",
+    "analysis_id": "126cf81f-5310-4189-8662-3408ed2dfe2f",
+    "name": "pallets/click",
+    "repo_url": "https://github.com/pallets/click",
+    "baseline_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+    "commit_message": "Python 3.11 cleanups (#3921)",
+    "commit_date": "2026-11-16T09:03:40-08:00",
+    "languages": {
+      "Python": 30575,
+      "Markdown": 9045,
+      "TOML": 423,
+      "YAML": 317,
+      "JSON": 18
+    },
+    "frameworks": [
+      "flit_core",
+      "mypy",
+      "pytest",
+      "python-pyproject",
+      "ruff"
+    ],
+    "source_dirs": [
+      "src"
+    ],
+    "test_dirs": [
+      "tests"
+    ],
+    "dependencies": {
+      "runtime": [],
+      "dev_test": [
+        "ruff",
+        "tox",
+        "tox-uv",
+        "myst-parser",
+        "pallets-sphinx-themes",
+        "sphinx",
+        "sphinx-tabs",
+        "sphinxcontrib-log-cabinet",
+        "sphinx-autobuild",
+        "gha-update ; python_full_version >= '3.12'",
+        "pre-commit",
+        "pre-commit-uv",
+        "pytest",
+        "pytest",
+        "pytest-randomly",
+        "pytest-xdist",
+        "mypy",
+        "pyright",
+        "pytest"
+      ],
+      "build": [
+        "flit_core>=3.11,<4"
+      ]
+    },
+    "test_command": "pytest -q",
+    "metadata": {
+      "test_api_references": {
+        "tests/conftest.py": [],
+        "tests/test_abort_interrupt.py": [
+          "click.command",
+          "click.echo",
+          "click.option"
+        ],
+        "tests/test_arguments.py": [
+          "click.Argument",
+          "click.Choice",
+          "click.Command",
+          "click.Context",
+          "click.File",
+          "click.Option",
+          "click.Path",
+          "click.Tuple",
+          "click.argument",
+          "click.command",
+          "click.echo",
+          "click.group",
+          "click.option"
+        ],
+        "tests/test_basic.py": [
+          "click.Argument",
+          "click.Choice",
+          "click.Command",
+          "click.Context",
+          "click.DateTime",
+          "click.File",
+          "click.Group",
+          "click.Option",
+          "click.Path",
+          "click.argument",
+          "click.command",
+          "click.custom_version_option",
+          "click.echo",
+          "click.group",
+          "click.option",
+          "click.version_option"
+        ],
+        "tests/test_chain.py": [
+          "click.File",
+          "click.argument",
+          "click.echo",
+          "click.get_current_context",
+          "click.group",
+          "click.option"
+        ],
+        "tests/test_command_decorators.py": [
+          "click.Argument",
+          "click.argument",
+          "click.command",
+          "click.echo",
+          "click.group"
+        ],
+        "tests/test_commands.py": [
+          "click.Choice",
+          "click.Command",
+          "click.Context",
+          "click.Group",
+          "click.Option",
+          "click.Path",
+          "click.argument",
+          "click.command",
+          "click.core.iter_params_for_processing",
+          "click.echo",
+          "click.group",
+          "click.option"
+        ],
+        "tests/test_compat.py": [
+          "click._compat._is_jupyter_kernel_output",
+          "click._compat.should_strip_ansi"
+        ],
+        "tests/test_context.py": [
+          "click.Command",
+          "click.Context",
+          "click.Group",
+          "click.Option",
+          "click.argument",
+          "click.command",
+          "click.echo",
+          "click.get_current_context",
+          "click.get_current_context().meta.get",
+          "click.group",
+          "click.make_pass_decorator",
+          "click.option",
+          "click.testing.CliRunner"
+        ],
+        "tests/test_custom_classes.py": [
+          "click.Command",
+          "click.Option",
+          "click.argument",
+          "click.command",
+          "click.style"
+        ],
+        "tests/test_defaults.py": [
+          "click.Command",
+          "click.Context",
+          "click.command",
+          "click.echo",
+          "click.get_current_context",
+          "click.get_current_context().get_parameter_source",
+          "click.group",
+          "click.option"
+        ],
+        "tests/test_deprecations.py": [
+          "click.Argument",
+          "click.Command",
+          "click.Context",
+          "click.Option"
+        ],
+        "tests/test_exceptions/__init__.py": [],
+        "tests/test_exceptions/test_FileError.py": [
+          "click.FileError",
+          "click.FileError(filename='\\udcff').format_message"
+        ],
+        "tests/test_formatting.py": [
+          "click.Argument",
+          "click.Command",
+          "click.HelpFormatter",
+          "click.argument",
+          "click.command",
+          "click.echo",
+          "click.formatting.wrap_text",
+          "click.formatting.wrap_text(text, width).splitlines",
+          "click.group",
+          "click.help_option",
+          "click.option"
+        ],
+        "tests/test_imports.py": [],
+        "tests/test_info_dict.py": [
+          "click.Argument",
+          "click.Choice",
+          "click.Command",
+          "click.Context",
+          "click.DateTime",
+          "click.File",
+          "click.FloatRange",
+          "click.Group",
+          "click.IntRange",
+          "click.Option",
+          "click.Path",
+          "click.Tuple",
+          "click.argument",
+          "click.command",
+          "click.types.FuncParamType"
+        ],
+        "tests/test_normalization.py": [
+          "click.Choice",
+          "click.command",
+          "click.echo",
+          "click.group",
+          "click.option"
+        ],
+        "tests/test_options.py": [
+          "click.Argument",
+          "click.BadParameter",
+          "click.Choice",
+          "click.Command",
+          "click.Context",
+          "click.File",
+          "click.IntRange",
+          "click.Option",
+          "click.Path",
+          "click.Path(exists=True, dir_okay=False).convert",
+          "click.argument",
+          "click.command",
+          "click.echo",
+          "click.group",
+          "click.help_option",
+          "click.option",
+          "click.secho"
+        ],
+        "tests/test_parser.py": [
+          "click.Command",
+          "click.Context",
+          "click.Option",
+          "click.Option('!e', is_flag=True).add_to_parser",
+          "click.Option('+p', is_flag=True).add_to_parser"
+        ],
+        "tests/test_shell_completion.py": [
+          "click.File",
+          "click.group",
+          "click.option",
+          "click.shell_completion._available_shells.clear",
+          "click.shell_completion._available_shells.copy",
+          "click.shell_completion._available_shells.update"
+        ],
+        "tests/test_stream_lifecycle.py": [
+          "click.argument",
+          "click.command",
+          "click.echo",
+          "click.option"
+        ],
+        "tests/test_termui.py": [
+          "click.Choice",
+          "click.File",
+          "click.IntRange",
+          "click._termui_impl._pipepager",
+          "click.command",
+          "click.echo",
+          "click.echo_via_pager",
+          "click.edit",
+          "click.get_pager_file",
+          "click.getchar",
+          "click.option",
+          "click.progressbar",
+          "click.prompt",
+          "click.secho",
+          "click.style"
+        ],
+        "tests/test_testing.py": [
+          "click.File",
+          "click.Path",
+          "click.argument",
+          "click.command",
+          "click.echo",
+          "click.echo_via_pager",
+          "click.getchar",
+          "click.option",
+          "click.pause",
+          "click.secho",
+          "click.style"
+        ],
+        "tests/test_types/__init__.py": [],
+        "tests/test_types/test_Choice.py": [
+          "click.Choice"
+        ],
+        "tests/test_types/test_convert_type.py": [
+          "click.types.convert_type"
+        ],
+        "tests/test_types/test_File.py": [
+          "click.File"
+        ],
+        "tests/test_types/test_FloatRange.py": [
+          "click.FloatRange"
+        ],
+        "tests/test_types/test_FuncParamType.py": [
+          "click.types.FuncParamType"
+        ],
+        "tests/test_types/test_IntRange.py": [
+          "click.IntRange"
+        ],
+        "tests/test_types/test_ParamType.py": [],
+        "tests/test_types/test_Path.py": [
+          "click.Argument",
+          "click.Command",
+          "click.Context",
+          "click.Path",
+          "click.Path(dir_okay=False).convert"
+        ],
+        "tests/test_utils/__init__.py": [],
+        "tests/test_utils/test__detect_program_name.py": [
+          "click.utils._detect_program_name"
+        ],
+        "tests/test_utils/test__expand_args.py": [
+          "click.utils._expand_args"
+        ],
+        "tests/test_utils/test_confirm.py": [
+          "click.Command",
+          "click.Option",
+          "click.command",
+          "click.confirm",
+          "click.echo"
+        ],
+        "tests/test_utils/test_echo.py": [
+          "click.command",
+          "click.confirm",
+          "click.echo",
+          "click.pause",
+          "click.prompt",
+          "click.style"
+        ],
+        "tests/test_utils/test_echo_via_pager.py": [
+          "click.echo",
+          "click.echo_via_pager"
+        ],
+        "tests/test_utils/test_format_filename.py": [
+          "click.format_filename"
+        ],
+        "tests/test_utils/test_KeepOpenFile.py": [
+          "click.utils._KeepOpenFile"
+        ],
+        "tests/test_utils/test_LazyFile.py": [
+          "click.utils._LazyFile"
+        ],
+        "tests/test_utils/test_make_default_short_help.py": [
+          "click.utils._make_default_short_help"
+        ],
+        "tests/test_utils/test_open_file.py": [
+          "click.Path",
+          "click.argument",
+          "click.command",
+          "click.echo",
+          "click.open_file",
+          "click.open_file(filename, 'w', atomic=True).close"
+        ],
+        "tests/test_utils/test_prompt.py": [
+          "click.IntRange",
+          "click.confirm",
+          "click.echo",
+          "click.prompt"
+        ],
+        "tests/test_utils/test_sentinel.py": [
+          "click.Option"
+        ],
+        "tests/test_utils/test_style.py": [
+          "click.ClickException",
+          "click.style",
+          "click.unstyle"
+        ],
+        "tests/typing/typing_aliased_group.py": [
+          "click.Group.get_command",
+          "click.command"
+        ],
+        "tests/typing/typing_confirmation_option.py": [
+          "click.command",
+          "click.confirmation_option",
+          "click.echo"
+        ],
+        "tests/typing/typing_edit.py": [
+          "click.edit"
+        ],
+        "tests/typing/typing_group_kw_options.py": [
+          "click.group"
+        ],
+        "tests/typing/typing_help_option.py": [
+          "click.command",
+          "click.echo",
+          "click.help_option"
+        ],
+        "tests/typing/typing_options.py": [
+          "click.argument",
+          "click.command",
+          "click.echo",
+          "click.option"
+        ],
+        "tests/typing/typing_password_option.py": [
+          "click.command",
+          "click.echo",
+          "click.password_option"
+        ],
+        "tests/typing/typing_path.py": [
+          "click.Path",
+          "click.Path().convert",
+          "click.Path(path_type=bytes).convert",
+          "click.Path(path_type=pathlib.Path).convert",
+          "click.Path(path_type=str).convert",
+          "click.prompt"
+        ],
+        "tests/typing/typing_progressbar.py": [],
+        "tests/typing/typing_prompt.py": [
+          "click.IntRange",
+          "click.prompt"
+        ],
+        "tests/typing/typing_simple_example.py": [
+          "click.command",
+          "click.echo",
+          "click.option"
+        ],
+        "tests/typing/typing_version_option.py": [
+          "click.command",
+          "click.echo",
+          "click.version_option"
+        ]
+      },
+      "total_files": 179,
+      "total_symbols": 721,
+      "module_graph_edges": 59,
+      "treesitter_enabled": true,
+      "top_fan_in_modules": [
+        [
+          "click",
+          12
+        ],
+        [
+          "_compat",
+          9
+        ],
+        [
+          "utils",
+          8
+        ],
+        [
+          "exceptions",
+          6
+        ],
+        [
+          "globals",
+          6
+        ],
+        [
+          "core",
+          3
+        ],
+        [
+          "",
+          3
+        ],
+        [
+          "formatting",
+          2
+        ],
+        [
+          "termui",
+          2
+        ],
+        [
+          "types",
+          2
+        ]
+      ],
+      "test_files_count": 59,
+      "source_files_count": 32
+    },
+    "baseline_test_status": "passed",
+    "baseline_test_summary": {
+      "command": "python -m pytest -q --tb=short tests",
+      "runner_image": "orbit-click-sandbox:py312-pager",
+      "environment": "Python 3.12.8\nflit_core==3.11.0\niniconfig==2.3.1\npackaging==26.4\npluggy==1.7.0\npytest==8.3.4\n",
+      "exit_code": 0,
+      "duration_sec": 28.208,
+      "stdout": "..................................................................... [ 54%]\n........................................................................ [ 56%]\n........................................................................ [ 59%]\n........................................................................ [ 62%]\n..........................................................ssssssssssssss [ 65%]\nsssssss..................ss............................................. [ 67%]\n........................................................................ [ 70%]\n........................................................................ [ 73%]\n.......................................................s................ [ 75%]\n........................................................................ [ 78%]\n........................................................................ [ 81%]\n........................................................................ [ 84%]\n........................................................................ [ 86%]\n........................................................................ [ 89%]\n........................................................................ [ 92%]\n........................................................................ [ 94%]\n........................................................................ [ 97%]\n.............................................................            [100%]\n2628 passed, 24 skipped, 31000 deselected, 1 xfailed in 17.99s\n",
+      "stderr": ""
+    }
+  },
+  "tasks": [
+    {
+      "task_id": "65b4e9f2-f88e-4f1b-adb5-ac3415c6188c",
+      "slug": "click-int-range-step-validation",
+      "verification": {
+        "task_slug": "click-int-range-step-validation",
+        "task_contract_id": "65b4e9f2-f88e-4f1b-adb5-ac3415c6188c",
+        "overall_passed": true,
+        "execution_mode": "docker_sandbox",
+        "gates": [
+          {
+            "gate_number": 1,
+            "name": "Baseline Validation",
+            "status": "passed",
+            "details": "Repository test suite passed in 24.669s.",
+            "metrics": {
+              "duration_sec": 24.669,
+              "targets": [
+                "tests"
+              ]
+            },
+            "logs": "Python 3.12.8\nflit_core==3.11.0\niniconfig==2.3.1\npackaging==26.4\npluggy==1.7.0\npytest==8.3.4\nProcessing /tmp/project\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: click\n  Building wheel for click (pyproject.toml): started\n  Building wheel for click (pyproject.toml): finished with status 'done'\n  Created wheel for click: filename=click-8.6.0.dev0-py3-none-any.whl size=129276 sha256=4e6256f214fd1558a6b8be8386a56d422ec08f2df506a5f2e4d9b3abfaa115b7\n  Stored in directory: /tmp/pip-ephem-wheel-cache-z9bldofo/wheels/3a/3b/44/a635a299f1d7619235a8cbde1949e8b21d96e88175412af443\nSuccessfully built click\nInstalling collected packages: click\nSuccessfully installed click-8.6.0.dev0\n........................................................................ [  2%]\n........................................................................ [  5%]\n........................................................................ [  8%]\n........................................................................ [ 10%]\n..................................................x..................... [ 13%]\n........................................................................ [ 16%]\n........................................................................ [ 18%]\n........................................................................ [ 21%]\n........................................................................ [ 24%]\n........................................................................ [ 27%]\n........................................................................ [ 29%]\n........................................................................ [ 32%]\n........................................................................ [ 35%]\n........................................................................ [ 37%]\n........................................................................ [ 40%]\n........................................................................ [ 43%]\n........................................................................ [ 46%]\n........................................................................ [ 48%]\n........................................................................ [ 51%]\n........................................................................ [ 54%]\n........................................................................ [ 56%]\n........................................................................ [ 59%]\n........................................................................ [ 62%]\n..........................................................ssssssssssssss [ 65%]\nsssssss..................ss............................................. [ 67%]\n........................................................................ [ 70%]\n........................................................................ [ 73%]\n.......................................................s................ [ 75%]\n........................................................................ [ 78%]\n........................................................................ [ 81%]\n........................................................................ [ 84%]\n........................................................................ [ 86%]\n........................................................................ [ 89%]\n........................................................................ [ 92%]\n........................................................................ [ 94%]\n........................................................................ [ 97%]\n.............................................................            [100%]\n2628 passed, 24 skipped, 31000 deselected, 1 xfailed in 15.62s\n"
+          },
+          {
+            "gate_number": 2,
+            "name": "Test Discrimination",
+            "status": "passed",
+            "details": "New functional tests cleanly FAILED on unmodified baseline (exit=1), confirming non-trivial discrimination.",
+            "metrics": {
+              "baseline_exit_code": 1,
+              "duration_sec": 6.568
+            },
+            "logs": "Python 3.12.8\nflit_core==3.11.0\niniconfig==2.3.1\npackaging==26.4\npluggy==1.7.0\npytest==8.3.4\nProcessing /tmp/project\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: click\n  Building wheel for click (pyproject.toml): started\n  Building wheel for click (pyproject.toml): finished with status 'done'\n  Created wheel for click: filename=click-8.6.0.dev0-py3-none-any.whl size=129276 sha256=534943b74662b57a9041181e57d44b31745e9f0f9ee4f7db5c6ef1a9d4f6d1bb\n  Stored in directory: /tmp/pip-ephem-wheel-cache-_mixe779/wheels/3a/3b/44/a635a299f1d7619235a8cbde1949e8b21d96e88175412af443\nSuccessfully built click\nInstalling collected packages: click\nSuccessfully installed click-8.6.0.dev0\nFFFFFFFFFFF                                                              [100%]\n=================================== FAILURES ===================================\n__________________ test_int_range_step_invalid_init_values[0] __________________\ntests/test_orbit_int_range_step.py:13: in test_int_range_step_invalid_init_values\n    click.IntRange(0, 10, step=bad_step)\nE   TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'\n_________________ test_int_range_step_invalid_init_values[-1] __________________\ntests/test_orbit_int_range_step.py:13: in test_int_range_step_invalid_init_values\n    click.IntRange(0, 10, step=bad_step)\nE   TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'\n_________________ test_int_range_step_invalid_init_values[-5] __________________\ntests/test_orbit_int_range_step.py:13: in test_int_range_step_invalid_init_values\n    click.IntRange(0, 10, step=bad_step)\nE   TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'\n________________ test_int_range_step_invalid_init_values[True] _________________\ntests/test_orbit_int_range_step.py:13: in test_int_range_step_invalid_init_values\n    click.IntRange(0, 10, step=bad_step)\nE   TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'\n________________ test_int_range_step_invalid_init_values[False] ________________\ntests/test_orbit_int_range_step.py:13: in test_int_range_step_invalid_init_values\n    click.IntRange(0, 10, step=bad_step)\nE   TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'\n_________________ test_int_range_step_invalid_init_values[1.5] _________________\ntests/test_orbit_int_range_step.py:13: in test_int_range_step_invalid_init_values\n    click.IntRange(0, 10, step=bad_step)\nE   TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'\n__________________ test_int_range_step_invalid_init_values[2] __________________\ntests/test_orbit_int_range_step.py:13: in test_int_range_step_invalid_init_values\n    click.IntRange(0, 10, step=bad_step)\nE   TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'\n_______________ test_int_range_step_valid_conversions_and_anchor _______________\ntests/test_orbit_int_range_step.py:18: in test_int_range_step_valid_conversions_and_anchor\n    even_range = click.IntRange(0, 10, step=2)\nE   TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'\n____________ test_int_range_step_unaligned_fails_with_bad_parameter ____________\ntests/test_orbit_int_range_step.py:39: in test_int_range_step_unaligned_fails_with_bad_parameter\n    param_type = click.IntRange(0, 10, step=2)\nE   TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'\n_______________ test_int_range_step_clamping_snaps_within_bounds _______________\ntests/test_orbit_int_range_step.py:60: in test_int_range_step_clamping_snaps_within_bounds\n    clamped = click.IntRange(0, 10, step=3, clamp=True)\nE   TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'\n________________ test_int_range_step_info_dict_and_repr_compat _________________\ntests/test_orbit_int_range_step.py:83: in test_int_range_step_info_dict_and_repr_compat\n    stepped = click.IntRange(0, 10, step=2)\nE   TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'\n=========================== short test summary info ============================\nFAILED tests/test_orbit_int_range_step.py::test_int_range_step_invalid_init_values[0]\nFAILED tests/test_orbit_int_range_step.py::test_int_range_step_invalid_init_values[-1]\nFAILED tests/test_orbit_int_range_step.py::test_int_range_step_invalid_init_values[-5]\nFAILED tests/test_orbit_int_range_step.py::test_int_range_step_invalid_init_values[True]\nFAILED tests/test_orbit_int_range_step.py::test_int_range_step_invalid_init_values[False]\nFAILED tests/test_orbit_int_range_step.py::test_int_range_step_invalid_init_values[1.5]\nFAILED tests/test_orbit_int_range_step.py::test_int_range_step_invalid_init_values[2]\nFAILED tests/test_orbit_int_range_step.py::test_int_range_step_valid_conversions_and_anchor\nFAILED tests/test_orbit_int_range_step.py::test_int_range_step_unaligned_fails_with_bad_parameter\nFAILED tests/test_orbit_int_range_step.py::test_int_range_step_clamping_snaps_within_bounds\nFAILED tests/test_orbit_int_range_step.py::test_int_range_step_info_dict_and_repr_compat\n11 failed in 0.08s\n"
+          },
+          {
+            "gate_number": 3,
+            "name": "Reference Solution & Regression Validation",
+            "status": "passed",
+            "details": "Reference patch passed ALL new functional tests AND regression tests in 6.012s.",
+            "metrics": {
+              "duration_sec": 6.012,
+              "targets": [
+                "tests/test_orbit_int_range_step.py",
+                "tests/test_info_dict.py",
+                "tests/test_types/test_IntRange.py",
+                "tests/test_types/test_FloatRange.py"
+              ]
+            },
+            "logs": "Python 3.12.8\nflit_core==3.11.0\niniconfig==2.3.1\npackaging==26.4\npluggy==1.7.0\npytest==8.3.4\nProcessing /tmp/project\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: click\n  Building wheel for click (pyproject.toml): started\n  Building wheel for click (pyproject.toml): finished with status 'done'\n  Created wheel for click: filename=click-8.6.0.dev0-py3-none-any.whl size=129781 sha256=728f21e7489859fedb0e3940ae46923c5e2e726da258517ce271189f31f59142\n  Stored in directory: /tmp/pip-ephem-wheel-cache-hyoo85vy/wheels/3a/3b/44/a635a299f1d7619235a8cbde1949e8b21d96e88175412af443\nSuccessfully built click\nInstalling collected packages: click\nSuccessfully installed click-8.6.0.dev0\n.......................................................................  [100%]\n71 passed in 0.13s\n"
+          },
+          {
+            "gate_number": 4,
+            "name": "Mutation Testing",
+            "status": "passed",
+            "details": "Killed 6/6 mutants (score=100.00%, threshold=70%).",
+            "metrics": {
+              "killed": 6,
+              "total": 6,
+              "mutation_score": 1.0,
+              "survived": [],
+              "mutants": [
+                {
+                  "id": "M1",
+                  "type": "invert_condition",
+                  "line": 742,
+                  "description": "Inverted `if` branch condition at line 742",
+                  "killed": true
+                },
+                {
+                  "id": "M2",
+                  "type": "invert_condition",
+                  "line": 757,
+                  "description": "Inverted `if` branch condition at line 757",
+                  "killed": true
+                },
+                {
+                  "id": "M3",
+                  "type": "invert_condition",
+                  "line": 765,
+                  "description": "Inverted `if` branch condition at line 765",
+                  "killed": true
+                },
+                {
+                  "id": "M4",
+                  "type": "invert_condition",
+                  "line": 769,
+                  "description": "Inverted `if` branch condition at line 769",
+                  "killed": true
+                },
+                {
+                  "id": "M5",
+                  "type": "invert_condition",
+                  "line": 772,
+                  "description": "Inverted `if` branch condition at line 772",
+                  "killed": true
+                },
+                {
+                  "id": "M6",
+                  "type": "remove_validation_raise",
+                  "line": 745,
+                  "description": "Removed validation `raise` at line 745",
+                  "killed": true
+                }
+              ]
+            },
+            "logs": ""
+          },
+          {
+            "gate_number": 5,
+            "name": "Requirement-Test Alignment",
+            "status": "passed",
+            "details": "100% criterion coverage (5/5) with zero ambiguity or orphan tests.",
+            "metrics": {
+              "criteria_covered": 5,
+              "criteria_total": 5,
+              "alignment_score": 1.0,
+              "test_functions": [
+                "test_int_range_step_invalid_init_values",
+                "test_int_range_step_valid_conversions_and_anchor",
+                "test_int_range_step_unaligned_fails_with_bad_parameter",
+                "test_int_range_step_clamping_snaps_within_bounds",
+                "test_int_range_step_info_dict_and_repr_compat"
+              ],
+              "issues": []
+            },
+            "logs": ""
+          },
+          {
+            "gate_number": 6,
+            "name": "Reproducibility Verification",
+            "status": "passed",
+            "details": "Clean container rebuild reproduced identical PASS verdict in 7.488s.",
+            "metrics": {
+              "run1_status": "passed",
+              "run2_status": "passed"
+            },
+            "logs": "Python 3.12.8\nflit_core==3.11.0\niniconfig==2.3.1\npackaging==26.4\npluggy==1.7.0\npytest==8.3.4\nProcessing /tmp/project\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: click\n  Building wheel for click (pyproject.toml): started\n  Building wheel for click (pyproject.toml): finished with status 'done'\n  Created wheel for click: filename=click-8.6.0.dev0-py3-none-any.whl size=129781 sha256=90174027081dd32279303fcb37d466c0fe487992da93b6bd5067744505325886\n  Stored in directory: /tmp/pip-ephem-wheel-cache-wcycw_7n/wheels/3a/3b/44/a635a299f1d7619235a8cbde1949e8b21d96e88175412af443\nSuccessfully built click\nInstalling collected packages: click\nSuccessfully installed click-8.6.0.dev0\n...........                                                              [100%]\n11 passed in 0.06s\n"
+          },
+          {
+            "gate_number": 7,
+            "name": "Independent Review",
+            "status": "passed",
+            "details": "Deterministic independent rubric passed (no prompt leakage, non-trivial diff, multi-test coverage). Configure a separate reviewer LLM key to enable LLM auditing.",
+            "metrics": {
+              "reviewer_mode": "deterministic_rubric",
+              "flags": []
+            },
+            "logs": ""
+          }
+        ],
+        "mutation_score": 1.0,
+        "alignment_score": 1.0,
+        "needs_human_review": false,
+        "rejection_reasons": []
+      },
+      "package": {
+        "id": "954d73ff-36cb-443c-b33f-93a96a748d4f",
+        "task_slug": "click-int-range-step-validation",
+        "harbor_version": "0.25.0",
+        "package_dir": "C:\\git\\innodata\\data\\harbor_packages\\click-int-range-step-validation",
+        "schema_valid": true,
+        "schema_errors": [],
+        "harbor_lint": {
+          "exit_code": 0,
+          "passed": true,
+          "findings": [],
+          "stdout": "[]\n",
+          "stderr": ""
+        },
+        "files": [
+          "environment/Dockerfile",
+          "environment/baseline.tar.gz",
+          "environment/docker-compose.yaml",
+          "instruction.md",
+          "solution/reference.patch",
+          "solution/solve.sh",
+          "task.toml",
+          "tests/criterion_mapping.json",
+          "tests/fail_to_pass.json",
+          "tests/pass_to_pass.json",
+          "tests/test.sh",
+          "tests/test_orbit_int_range_step.py"
+        ]
+      }
+    },
+    {
+      "task_id": "ab49a35e-ff47-4014-ba33-468b04cd198b",
+      "slug": "click-choice-prefix-matching",
+      "verification": {
+        "task_slug": "click-choice-prefix-matching",
+        "task_contract_id": "ab49a35e-ff47-4014-ba33-468b04cd198b",
+        "overall_passed": true,
+        "execution_mode": "docker_sandbox",
+        "gates": [
+          {
+            "gate_number": 1,
+            "name": "Baseline Validation",
+            "status": "passed",
+            "details": "Repository test suite passed in 29.059s.",
+            "metrics": {
+              "duration_sec": 29.059,
+              "targets": [
+                "tests"
+              ]
+            },
+            "logs": "Python 3.12.8\nflit_core==3.11.0\niniconfig==2.3.1\npackaging==26.4\npluggy==1.7.0\npytest==8.3.4\nProcessing /tmp/project\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: click\n  Building wheel for click (pyproject.toml): started\n  Building wheel for click (pyproject.toml): finished with status 'done'\n  Created wheel for click: filename=click-8.6.0.dev0-py3-none-any.whl size=129276 sha256=55f0fe6302495637b4d699466731508ad3852d25cd657f3d024f6e732c82dc59\n  Stored in directory: /tmp/pip-ephem-wheel-cache-w4xnid_e/wheels/3a/3b/44/a635a299f1d7619235a8cbde1949e8b21d96e88175412af443\nSuccessfully built click\nInstalling collected packages: click\nSuccessfully installed click-8.6.0.dev0\n........................................................................ [  2%]\n........................................................................ [  5%]\n........................................................................ [  8%]\n........................................................................ [ 10%]\n..................................................x..................... [ 13%]\n........................................................................ [ 16%]\n........................................................................ [ 18%]\n........................................................................ [ 21%]\n........................................................................ [ 24%]\n........................................................................ [ 27%]\n........................................................................ [ 29%]\n........................................................................ [ 32%]\n........................................................................ [ 35%]\n........................................................................ [ 37%]\n........................................................................ [ 40%]\n........................................................................ [ 43%]\n........................................................................ [ 46%]\n........................................................................ [ 48%]\n........................................................................ [ 51%]\n........................................................................ [ 54%]\n........................................................................ [ 56%]\n........................................................................ [ 59%]\n........................................................................ [ 62%]\n..........................................................ssssssssssssss [ 65%]\nsssssss..................ss............................................. [ 67%]\n........................................................................ [ 70%]\n........................................................................ [ 73%]\n.......................................................s................ [ 75%]\n........................................................................ [ 78%]\n........................................................................ [ 81%]\n........................................................................ [ 84%]\n........................................................................ [ 86%]\n........................................................................ [ 89%]\n........................................................................ [ 92%]\n........................................................................ [ 94%]\n........................................................................ [ 97%]\n.............................................................            [100%]\n2628 passed, 24 skipped, 31000 deselected, 1 xfailed in 17.63s\n"
+          },
+          {
+            "gate_number": 2,
+            "name": "Test Discrimination",
+            "status": "passed",
+            "details": "New functional tests cleanly FAILED on unmodified baseline (exit=1), confirming non-trivial discrimination.",
+            "metrics": {
+              "baseline_exit_code": 1,
+              "duration_sec": 8.644
+            },
+            "logs": "Python 3.12.8\nflit_core==3.11.0\niniconfig==2.3.1\npackaging==26.4\npluggy==1.7.0\npytest==8.3.4\nProcessing /tmp/project\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: click\n  Building wheel for click (pyproject.toml): started\n  Building wheel for click (pyproject.toml): finished with status 'done'\n  Created wheel for click: filename=click-8.6.0.dev0-py3-none-any.whl size=129276 sha256=4f3dfba7b0e1a9bd335624e6bd50d26dbf90eac74b90872274fcb0fa81db788e\n  Stored in directory: /tmp/pip-ephem-wheel-cache-xw_pow4w/wheels/3a/3b/44/a635a299f1d7619235a8cbde1949e8b21d96e88175412af443\nSuccessfully built click\nInstalling collected packages: click\nSuccessfully installed click-8.6.0.dev0\nFFFFF                                                                    [100%]\n=================================== FAILURES ===================================\n__________ test_choice_unique_prefix_resolution_and_case_insensitive ___________\ntests/test_orbit_choice_prefix.py:18: in test_choice_unique_prefix_resolution_and_case_insensitive\n    choice = click.Choice([\"deploy\", \"delete\", \"status\"], allow_prefix=True)\nE   TypeError: Choice.__init__() got an unexpected keyword argument 'allow_prefix'\n_____________ test_choice_exact_match_takes_precedence_over_prefix _____________\ntests/test_orbit_choice_prefix.py:31: in test_choice_exact_match_takes_precedence_over_prefix\n    choice = click.Choice([\"run\", \"runner\", \"runtime\"], allow_prefix=True)\nE   TypeError: Choice.__init__() got an unexpected keyword argument 'allow_prefix'\n______________ test_choice_ambiguous_prefix_fails_with_candidates ______________\ntests/test_orbit_choice_prefix.py:38: in test_choice_ambiguous_prefix_fails_with_candidates\n    choice = click.Choice([\"deploy\", \"delete\", \"status\"], allow_prefix=True)\nE   TypeError: Choice.__init__() got an unexpected keyword argument 'allow_prefix'\n________________ test_choice_empty_and_disabled_prefix_rejected ________________\ntests/test_orbit_choice_prefix.py:63: in test_choice_empty_and_disabled_prefix_rejected\n    enabled = click.Choice([\"alpha\"], allow_prefix=True)\nE   TypeError: Choice.__init__() got an unexpected keyword argument 'allow_prefix'\n__________________ test_choice_allow_prefix_info_dict_compat ___________________\ntests/test_orbit_choice_prefix.py:77: in test_choice_allow_prefix_info_dict_compat\n    prefix_choice = click.Choice((\"a\", \"b\"), allow_prefix=True)\nE   TypeError: Choice.__init__() got an unexpected keyword argument 'allow_prefix'\n=========================== short test summary info ============================\nFAILED tests/test_orbit_choice_prefix.py::test_choice_unique_prefix_resolution_and_case_insensitive\nFAILED tests/test_orbit_choice_prefix.py::test_choice_exact_match_takes_precedence_over_prefix\nFAILED tests/test_orbit_choice_prefix.py::test_choice_ambiguous_prefix_fails_with_candidates\nFAILED tests/test_orbit_choice_prefix.py::test_choice_empty_and_disabled_prefix_rejected\nFAILED tests/test_orbit_choice_prefix.py::test_choice_allow_prefix_info_dict_compat\n5 failed in 0.08s\n"
+          },
+          {
+            "gate_number": 3,
+            "name": "Reference Solution & Regression Validation",
+            "status": "passed",
+            "details": "Reference patch passed ALL new functional tests AND regression tests in 8.5s.",
+            "metrics": {
+              "duration_sec": 8.5,
+              "targets": [
+                "tests/test_orbit_choice_prefix.py",
+                "tests/test_info_dict.py",
+                "tests/test_types/test_Choice.py"
+              ]
+            },
+            "logs": "Python 3.12.8\nflit_core==3.11.0\niniconfig==2.3.1\npackaging==26.4\npluggy==1.7.0\npytest==8.3.4\nProcessing /tmp/project\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: click\n  Building wheel for click (pyproject.toml): started\n  Building wheel for click (pyproject.toml): finished with status 'done'\n  Created wheel for click: filename=click-8.6.0.dev0-py3-none-any.whl size=129491 sha256=6c17ba7139626148248437ccbecd44217ae2cc799484b6941dc4022b59a9fd4a\n  Stored in directory: /tmp/pip-ephem-wheel-cache-yt0oypgs/wheels/3a/3b/44/a635a299f1d7619235a8cbde1949e8b21d96e88175412af443\nSuccessfully built click\nInstalling collected packages: click\nSuccessfully installed click-8.6.0.dev0\n............................................                             [100%]\n44 passed in 0.18s\n"
+          },
+          {
+            "gate_number": 4,
+            "name": "Mutation Testing",
+            "status": "passed",
+            "details": "Killed 6/6 mutants (score=100.00%, threshold=70%).",
+            "metrics": {
+              "killed": 6,
+              "total": 6,
+              "mutation_score": 1.0,
+              "survived": [],
+              "mutants": [
+                {
+                  "id": "M1",
+                  "type": "invert_condition",
+                  "line": 374,
+                  "description": "Inverted `if` branch condition at line 374",
+                  "killed": true
+                },
+                {
+                  "id": "M2",
+                  "type": "invert_condition",
+                  "line": 462,
+                  "description": "Inverted `if` branch condition at line 462",
+                  "killed": true
+                },
+                {
+                  "id": "M3",
+                  "type": "invert_condition",
+                  "line": 468,
+                  "description": "Inverted `if` branch condition at line 468",
+                  "killed": true
+                },
+                {
+                  "id": "M4",
+                  "type": "invert_condition",
+                  "line": 470,
+                  "description": "Inverted `if` branch condition at line 470",
+                  "killed": true
+                },
+                {
+                  "id": "M5",
+                  "type": "flip_comparison",
+                  "line": 462,
+                  "description": "Flipped comparison operator NotEq -> Eq at line 462",
+                  "killed": true
+                },
+                {
+                  "id": "M6",
+                  "type": "flip_comparison",
+                  "line": 468,
+                  "description": "Flipped comparison operator Eq -> NotEq at line 468",
+                  "killed": true
+                }
+              ]
+            },
+            "logs": ""
+          },
+          {
+            "gate_number": 5,
+            "name": "Requirement-Test Alignment",
+            "status": "passed",
+            "details": "100% criterion coverage (5/5) with zero ambiguity or orphan tests.",
+            "metrics": {
+              "criteria_covered": 5,
+              "criteria_total": 5,
+              "alignment_score": 1.0,
+              "test_functions": [
+                "test_choice_unique_prefix_resolution_and_case_insensitive",
+                "test_choice_exact_match_takes_precedence_over_prefix",
+                "test_choice_ambiguous_prefix_fails_with_candidates",
+                "test_choice_empty_and_disabled_prefix_rejected",
+                "test_choice_allow_prefix_info_dict_compat"
+              ],
+              "issues": []
+            },
+            "logs": ""
+          },
+          {
+            "gate_number": 6,
+            "name": "Reproducibility Verification",
+            "status": "passed",
+            "details": "Clean container rebuild reproduced identical PASS verdict in 14.82s.",
+            "metrics": {
+              "run1_status": "passed",
+              "run2_status": "passed"
+            },
+            "logs": "Python 3.12.8\nflit_core==3.11.0\niniconfig==2.3.1\npackaging==26.4\npluggy==1.7.0\npytest==8.3.4\nProcessing /tmp/project\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: click\n  Building wheel for click (pyproject.toml): started\n  Building wheel for click (pyproject.toml): finished with status 'done'\n  Created wheel for click: filename=click-8.6.0.dev0-py3-none-any.whl size=129491 sha256=2543fd0faaf1395e5678c195bc162f3b630ea095a42d64ebbd9d9d28bf22258e\n  Stored in directory: /tmp/pip-ephem-wheel-cache-9563ggd1/wheels/3a/3b/44/a635a299f1d7619235a8cbde1949e8b21d96e88175412af443\nSuccessfully built click\nInstalling collected packages: click\nSuccessfully installed click-8.6.0.dev0\n.....                                                                    [100%]\n5 passed in 0.16s\n"
+          },
+          {
+            "gate_number": 7,
+            "name": "Independent Review",
+            "status": "passed",
+            "details": "Deterministic independent rubric passed (no prompt leakage, non-trivial diff, multi-test coverage). Configure a separate reviewer LLM key to enable LLM auditing.",
+            "metrics": {
+              "reviewer_mode": "deterministic_rubric",
+              "flags": []
+            },
+            "logs": ""
+          }
+        ],
+        "mutation_score": 1.0,
+        "alignment_score": 1.0,
+        "needs_human_review": false,
+        "rejection_reasons": []
+      },
+      "package": {
+        "id": "be54d5e2-35ba-49c9-96fe-c4d4ac23cf51",
+        "task_slug": "click-choice-prefix-matching",
+        "harbor_version": "0.25.0",
+        "package_dir": "C:\\git\\innodata\\data\\harbor_packages\\click-choice-prefix-matching",
+        "schema_valid": true,
+        "schema_errors": [],
+        "harbor_lint": {
+          "exit_code": 0,
+          "passed": true,
+          "findings": [],
+          "stdout": "[]\n",
+          "stderr": ""
+        },
+        "files": [
+          "environment/Dockerfile",
+          "environment/baseline.tar.gz",
+          "environment/docker-compose.yaml",
+          "instruction.md",
+          "solution/reference.patch",
+          "solution/solve.sh",
+          "task.toml",
+          "tests/criterion_mapping.json",
+          "tests/fail_to_pass.json",
+          "tests/pass_to_pass.json",
+          "tests/test.sh",
+          "tests/test_orbit_choice_prefix.py"
+        ]
+      }
+    },
+    {
+      "task_id": "8c986d13-4a11-4be9-8fca-8654f2f9f3c8",
+      "slug": "click-help-formatter-dl-sorting-and-empty-safety",
+      "verification": {
+        "task_slug": "click-help-formatter-dl-sorting-and-empty-safety",
+        "task_contract_id": "8c986d13-4a11-4be9-8fca-8654f2f9f3c8",
+        "overall_passed": true,
+        "execution_mode": "docker_sandbox",
+        "gates": [
+          {
+            "gate_number": 1,
+            "name": "Baseline Validation",
+            "status": "passed",
+            "details": "Repository test suite passed in 49.739s.",
+            "metrics": {
+              "duration_sec": 49.739,
+              "targets": [
+                "tests"
+              ]
+            },
+            "logs": "Python 3.12.8\nflit_core==3.11.0\niniconfig==2.3.1\npackaging==26.4\npluggy==1.7.0\npytest==8.3.4\nProcessing /tmp/project\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: click\n  Building wheel for click (pyproject.toml): started\n  Building wheel for click (pyproject.toml): finished with status 'done'\n  Created wheel for click: filename=click-8.6.0.dev0-py3-none-any.whl size=129276 sha256=6b5d670825d5c24e1685215bf32f575ef29fbae1769dc88b4d4680bd48c0c06b\n  Stored in directory: /tmp/pip-ephem-wheel-cache-lx8ykn6s/wheels/3a/3b/44/a635a299f1d7619235a8cbde1949e8b21d96e88175412af443\nSuccessfully built click\nInstalling collected packages: click\nSuccessfully installed click-8.6.0.dev0\n........................................................................ [  2%]\n........................................................................ [  5%]\n........................................................................ [  8%]\n........................................................................ [ 10%]\n..................................................x..................... [ 13%]\n........................................................................ [ 16%]\n........................................................................ [ 18%]\n........................................................................ [ 21%]\n........................................................................ [ 24%]\n........................................................................ [ 27%]\n........................................................................ [ 29%]\n........................................................................ [ 32%]\n........................................................................ [ 35%]\n........................................................................ [ 37%]\n........................................................................ [ 40%]\n........................................................................ [ 43%]\n........................................................................ [ 46%]\n........................................................................ [ 48%]\n........................................................................ [ 51%]\n........................................................................ [ 54%]\n........................................................................ [ 56%]\n........................................................................ [ 59%]\n........................................................................ [ 62%]\n..........................................................ssssssssssssss [ 65%]\nsssssss..................ss............................................. [ 67%]\n........................................................................ [ 70%]\n........................................................................ [ 73%]\n.......................................................s................ [ 75%]\n........................................................................ [ 78%]\n........................................................................ [ 81%]\n........................................................................ [ 84%]\n........................................................................ [ 86%]\n........................................................................ [ 89%]\n........................................................................ [ 92%]\n........................................................................ [ 94%]\n........................................................................ [ 97%]\n.............................................................            [100%]\n2628 passed, 24 skipped, 31000 deselected, 1 xfailed in 34.15s\n"
+          },
+          {
+            "gate_number": 2,
+            "name": "Test Discrimination",
+            "status": "passed",
+            "details": "New functional tests cleanly FAILED on unmodified baseline (exit=1), confirming non-trivial discrimination.",
+            "metrics": {
+              "baseline_exit_code": 1,
+              "duration_sec": 14.035
+            },
+            "logs": "Python 3.12.8\nflit_core==3.11.0\niniconfig==2.3.1\npackaging==26.4\npluggy==1.7.0\npytest==8.3.4\nProcessing /tmp/project\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: click\n  Building wheel for click (pyproject.toml): started\n  Building wheel for click (pyproject.toml): finished with status 'done'\n  Created wheel for click: filename=click-8.6.0.dev0-py3-none-any.whl size=129276 sha256=13386ce0d1933cfe27e3320717f7e238ec383757f54261d191df62a8044eab99\n  Stored in directory: /tmp/pip-ephem-wheel-cache-jfm8rps7/wheels/3a/3b/44/a635a299f1d7619235a8cbde1949e8b21d96e88175412af443\nSuccessfully built click\nInstalling collected packages: click\nSuccessfully installed click-8.6.0.dev0\nFF....                                                                   [100%]\n=================================== FAILURES ===================================\n__________________ test_write_dl_empty_iterable_is_safe_noop ___________________\ntests/test_orbit_help_formatter_dl.py:11: in test_write_dl_empty_iterable_is_safe_noop\n    fmt.write_dl([])\nsrc/click/formatting.py:255: in write_dl\n    raise TypeError(\"Expected two columns for definition list\")\nE   TypeError: Expected two columns for definition list\n_____________ test_write_dl_sort_rows_case_insensitive_and_stable ______________\ntests/test_orbit_help_formatter_dl.py:27: in test_write_dl_sort_rows_case_insensitive_and_stable\n    fmt.write_dl(rows, sort_rows=True)\nE   TypeError: HelpFormatter.write_dl() got an unexpected keyword argument 'sort_rows'\n=========================== short test summary info ============================\nFAILED tests/test_orbit_help_formatter_dl.py::test_write_dl_empty_iterable_is_safe_noop\nFAILED tests/test_orbit_help_formatter_dl.py::test_write_dl_sort_rows_case_insensitive_and_stable\n2 failed, 4 passed in 0.06s\n"
+          },
+          {
+            "gate_number": 3,
+            "name": "Reference Solution & Regression Validation",
+            "status": "passed",
+            "details": "Reference patch passed ALL new functional tests AND regression tests in 23.524s.",
+            "metrics": {
+              "duration_sec": 23.524,
+              "targets": [
+                "tests/test_orbit_help_formatter_dl.py",
+                "tests/test_formatting.py"
+              ]
+            },
+            "logs": "Python 3.12.8\nflit_core==3.11.0\niniconfig==2.3.1\npackaging==26.4\npluggy==1.7.0\npytest==8.3.4\nProcessing /tmp/project\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: click\n  Building wheel for click (pyproject.toml): started\n  Building wheel for click (pyproject.toml): finished with status 'done'\n  Created wheel for click: filename=click-8.6.0.dev0-py3-none-any.whl size=129394 sha256=9a12fcfd5585bd468d753af8836a80301db71d6ca28b3704aa39092a9bf2132b\n  Stored in directory: /tmp/pip-ephem-wheel-cache-ky75mbm6/wheels/3a/3b/44/a635a299f1d7619235a8cbde1949e8b21d96e88175412af443\nSuccessfully built click\nInstalling collected packages: click\nSuccessfully installed click-8.6.0.dev0\n.....................................................                    [100%]\n53 passed in 0.47s\n"
+          },
+          {
+            "gate_number": 4,
+            "name": "Mutation Testing",
+            "status": "passed",
+            "details": "Killed 4/5 mutants (score=80.00%, threshold=70%).",
+            "metrics": {
+              "killed": 4,
+              "total": 5,
+              "mutation_score": 0.8,
+              "survived": [
+                "M4"
+              ],
+              "mutants": [
+                {
+                  "id": "M1",
+                  "type": "invert_condition",
+                  "line": 256,
+                  "description": "Inverted `if` branch condition at line 256",
+                  "killed": true
+                },
+                {
+                  "id": "M2",
+                  "type": "invert_condition",
+                  "line": 259,
+                  "description": "Inverted `if` branch condition at line 259",
+                  "killed": true
+                },
+                {
+                  "id": "M3",
+                  "type": "invert_condition",
+                  "line": 262,
+                  "description": "Inverted `if` branch condition at line 262",
+                  "killed": true
+                },
+                {
+                  "id": "M4",
+                  "type": "remove_validation_raise",
+                  "line": 260,
+                  "description": "Removed validation `raise` at line 260",
+                  "killed": false
+                },
+                {
+                  "id": "M5",
+                  "type": "flip_comparison",
+                  "line": 259,
+                  "description": "Flipped comparison operator NotEq -> Eq at line 259",
+                  "killed": true
+                }
+              ]
+            },
+            "logs": ""
+          },
+          {
+            "gate_number": 5,
+            "name": "Requirement-Test Alignment",
+            "status": "passed",
+            "details": "100% criterion coverage (4/4) with zero ambiguity or orphan tests.",
+            "metrics": {
+              "criteria_covered": 4,
+              "criteria_total": 4,
+              "alignment_score": 1.0,
+              "test_functions": [
+                "test_write_dl_empty_iterable_is_safe_noop",
+                "test_write_dl_sort_rows_case_insensitive_and_stable",
+                "test_write_dl_malformed_rows_raise_type_error",
+                "test_write_dl_preserves_insertion_order_by_default"
+              ],
+              "issues": []
+            },
+            "logs": ""
+          },
+          {
+            "gate_number": 6,
+            "name": "Reproducibility Verification",
+            "status": "passed",
+            "details": "Clean container rebuild reproduced identical PASS verdict in 18.797s.",
+            "metrics": {
+              "run1_status": "passed",
+              "run2_status": "passed"
+            },
+            "logs": "Python 3.12.8\nflit_core==3.11.0\niniconfig==2.3.1\npackaging==26.4\npluggy==1.7.0\npytest==8.3.4\nProcessing /tmp/project\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: click\n  Building wheel for click (pyproject.toml): started\n  Building wheel for click (pyproject.toml): finished with status 'done'\n  Created wheel for click: filename=click-8.6.0.dev0-py3-none-any.whl size=129394 sha256=84598e4927f0ae1ec8a7a170b9cbf2c34bf32a7ae637b540412c3b7b8bcedb24\n  Stored in directory: /tmp/pip-ephem-wheel-cache-jrhtbchk/wheels/3a/3b/44/a635a299f1d7619235a8cbde1949e8b21d96e88175412af443\nSuccessfully built click\nInstalling collected packages: click\nSuccessfully installed click-8.6.0.dev0\n......                                                                   [100%]\n6 passed in 0.12s\n"
+          },
+          {
+            "gate_number": 7,
+            "name": "Independent Review",
+            "status": "passed",
+            "details": "Deterministic independent rubric passed (no prompt leakage, non-trivial diff, multi-test coverage). Configure a separate reviewer LLM key to enable LLM auditing.",
+            "metrics": {
+              "reviewer_mode": "deterministic_rubric",
+              "flags": []
+            },
+            "logs": ""
+          }
+        ],
+        "mutation_score": 0.8,
+        "alignment_score": 1.0,
+        "needs_human_review": false,
+        "rejection_reasons": []
+      },
+      "package": {
+        "id": "7982d8ab-3480-4125-a5f0-dcf667fe4edc",
+        "task_slug": "click-help-formatter-dl-sorting-and-empty-safety",
+        "harbor_version": "0.25.0",
+        "package_dir": "C:\\git\\innodata\\data\\harbor_packages\\click-help-formatter-dl-sorting-and-empty-safety",
+        "schema_valid": true,
+        "schema_errors": [],
+        "harbor_lint": {
+          "exit_code": 0,
+          "passed": true,
+          "findings": [],
+          "stdout": "[]\n",
+          "stderr": ""
+        },
+        "files": [
+          "environment/Dockerfile",
+          "environment/baseline.tar.gz",
+          "environment/docker-compose.yaml",
+          "instruction.md",
+          "solution/reference.patch",
+          "solution/solve.sh",
+          "task.toml",
+          "tests/criterion_mapping.json",
+          "tests/fail_to_pass.json",
+          "tests/pass_to_pass.json",
+          "tests/test.sh",
+          "tests/test_orbit_help_formatter_dl.py"
+        ]
+      }
+    },
+    {
+      "task_id": "75468e60-8f36-4d34-a234-b7655e8057f3",
+      "slug": "click-short-help-custom-ellipsis",
+      "verification": {
+        "task_slug": "click-short-help-custom-ellipsis",
+        "task_contract_id": "75468e60-8f36-4d34-a234-b7655e8057f3",
+        "overall_passed": true,
+        "execution_mode": "docker_sandbox",
+        "gates": [
+          {
+            "gate_number": 1,
+            "name": "Baseline Validation",
+            "status": "passed",
+            "details": "Repository test suite passed in 27.228s.",
+            "metrics": {
+              "duration_sec": 27.228,
+              "targets": [
+                "tests"
+              ]
+            },
+            "logs": "Python 3.12.8\nflit_core==3.11.0\niniconfig==2.3.1\npackaging==26.4\npluggy==1.7.0\npytest==8.3.4\nProcessing /tmp/project\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: click\n  Building wheel for click (pyproject.toml): started\n  Building wheel for click (pyproject.toml): finished with status 'done'\n  Created wheel for click: filename=click-8.6.0.dev0-py3-none-any.whl size=129276 sha256=7ab2217d618ab79ab2f003f59542ec3b0d5b45673aa6560623b3f020e46b95ea\n  Stored in directory: /tmp/pip-ephem-wheel-cache-1hzu2094/wheels/3a/3b/44/a635a299f1d7619235a8cbde1949e8b21d96e88175412af443\nSuccessfully built click\nInstalling collected packages: click\nSuccessfully installed click-8.6.0.dev0\n........................................................................ [  2%]\n........................................................................ [  5%]\n........................................................................ [  8%]\n........................................................................ [ 10%]\n..................................................x..................... [ 13%]\n........................................................................ [ 16%]\n........................................................................ [ 18%]\n........................................................................ [ 21%]\n........................................................................ [ 24%]\n........................................................................ [ 27%]\n........................................................................ [ 29%]\n........................................................................ [ 32%]\n........................................................................ [ 35%]\n........................................................................ [ 37%]\n........................................................................ [ 40%]\n........................................................................ [ 43%]\n........................................................................ [ 46%]\n........................................................................ [ 48%]\n........................................................................ [ 51%]\n........................................................................ [ 54%]\n........................................................................ [ 56%]\n........................................................................ [ 59%]\n........................................................................ [ 62%]\n..........................................................ssssssssssssss [ 65%]\nsssssss..................ss............................................. [ 67%]\n........................................................................ [ 70%]\n........................................................................ [ 73%]\n.......................................................s................ [ 75%]\n........................................................................ [ 78%]\n........................................................................ [ 81%]\n........................................................................ [ 84%]\n........................................................................ [ 86%]\n........................................................................ [ 89%]\n........................................................................ [ 92%]\n........................................................................ [ 94%]\n........................................................................ [ 97%]\n.............................................................            [100%]\n2628 passed, 24 skipped, 31000 deselected, 1 xfailed in 14.01s\n"
+          },
+          {
+            "gate_number": 2,
+            "name": "Test Discrimination",
+            "status": "passed",
+            "details": "New functional tests cleanly FAILED on unmodified baseline (exit=1), confirming non-trivial discrimination.",
+            "metrics": {
+              "baseline_exit_code": 1,
+              "duration_sec": 8.378
+            },
+            "logs": "Python 3.12.8\nflit_core==3.11.0\niniconfig==2.3.1\npackaging==26.4\npluggy==1.7.0\npytest==8.3.4\nProcessing /tmp/project\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: click\n  Building wheel for click (pyproject.toml): started\n  Building wheel for click (pyproject.toml): finished with status 'done'\n  Created wheel for click: filename=click-8.6.0.dev0-py3-none-any.whl size=129276 sha256=ef69b8fe46ffc608c2f275bdb442267cb7db117247136fde9531359bf37315ed\n  Stored in directory: /tmp/pip-ephem-wheel-cache-eg5vhz0o/wheels/3a/3b/44/a635a299f1d7619235a8cbde1949e8b21d96e88175412af443\nSuccessfully built click\nInstalling collected packages: click\nSuccessfully installed click-8.6.0.dev0\nFFFFF.                                                                   [100%]\n=================================== FAILURES ===================================\n____________ test_short_help_invalid_ellipsis_raises_value_error[] _____________\ntests/test_orbit_short_help_ellipsis.py:12: in test_short_help_invalid_ellipsis_raises_value_error\n    _make_default_short_help(\"Some help text\", ellipsis=bad_ellipsis)\nE   TypeError: _make_default_short_help() got an unexpected keyword argument 'ellipsis'\n__________ test_short_help_invalid_ellipsis_raises_value_error[None] ___________\ntests/test_orbit_short_help_ellipsis.py:12: in test_short_help_invalid_ellipsis_raises_value_error\n    _make_default_short_help(\"Some help text\", ellipsis=bad_ellipsis)\nE   TypeError: _make_default_short_help() got an unexpected keyword argument 'ellipsis'\n___________ test_short_help_invalid_ellipsis_raises_value_error[123] ___________\ntests/test_orbit_short_help_ellipsis.py:12: in test_short_help_invalid_ellipsis_raises_value_error\n    _make_default_short_help(\"Some help text\", ellipsis=bad_ellipsis)\nE   TypeError: _make_default_short_help() got an unexpected keyword argument 'ellipsis'\n__________________ test_short_help_custom_ellipsis_truncation __________________\ntests/test_orbit_short_help_ellipsis.py:18: in test_short_help_custom_ellipsis_truncation\n    out_unicode = _make_default_short_help(text, max_length=20, ellipsis=\"\u00e2\u20ac\u00a6\")\nE   TypeError: _make_default_short_help() got an unexpected keyword argument 'ellipsis'\n_______________ test_short_help_tight_max_length_never_overflows _______________\ntests/test_orbit_short_help_ellipsis.py:29: in test_short_help_tight_max_length_never_overflows\n    assert _make_default_short_help(\"Hello world\", max_length=0) == \"\"\nE   AssertionError: assert '...' == ''\nE     \nE     + ...\n=========================== short test summary info ============================\nFAILED tests/test_orbit_short_help_ellipsis.py::test_short_help_invalid_ellipsis_raises_value_error[]\nFAILED tests/test_orbit_short_help_ellipsis.py::test_short_help_invalid_ellipsis_raises_value_error[None]\nFAILED tests/test_orbit_short_help_ellipsis.py::test_short_help_invalid_ellipsis_raises_value_error[123]\nFAILED tests/test_orbit_short_help_ellipsis.py::test_short_help_custom_ellipsis_truncation\nFAILED tests/test_orbit_short_help_ellipsis.py::test_short_help_tight_max_length_never_overflows\n5 failed, 1 passed in 0.08s\n"
+          },
+          {
+            "gate_number": 3,
+            "name": "Reference Solution & Regression Validation",
+            "status": "passed",
+            "details": "Reference patch passed ALL new functional tests AND regression tests in 13.762s.",
+            "metrics": {
+              "duration_sec": 13.762,
+              "targets": [
+                "tests/test_orbit_short_help_ellipsis.py",
+                "tests/test_commands.py"
+              ]
+            },
+            "logs": "Python 3.12.8\nflit_core==3.11.0\niniconfig==2.3.1\npackaging==26.4\npluggy==1.7.0\npytest==8.3.4\nProcessing /tmp/project\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: click\n  Building wheel for click (pyproject.toml): started\n  Building wheel for click (pyproject.toml): finished with status 'done'\n  Created wheel for click: filename=click-8.6.0.dev0-py3-none-any.whl size=129349 sha256=c72da82e227f55c9dd8b36f8e2783458c761a6396717b06933511109d4bd7f40\n  Stored in directory: /tmp/pip-ephem-wheel-cache-rp373pp4/wheels/3a/3b/44/a635a299f1d7619235a8cbde1949e8b21d96e88175412af443\nSuccessfully built click\nInstalling collected packages: click\nSuccessfully installed click-8.6.0.dev0\n........................................................................ [ 65%]\n......................................                                   [100%]\n110 passed in 0.47s\n"
+          },
+          {
+            "gate_number": 4,
+            "name": "Mutation Testing",
+            "status": "passed",
+            "details": "Killed 6/6 mutants (score=100.00%, threshold=70%).",
+            "metrics": {
+              "killed": 6,
+              "total": 6,
+              "mutation_score": 1.0,
+              "survived": [],
+              "mutants": [
+                {
+                  "id": "M1",
+                  "type": "invert_condition",
+                  "line": 65,
+                  "description": "Inverted `if` branch condition at line 65",
+                  "killed": true
+                },
+                {
+                  "id": "M2",
+                  "type": "invert_condition",
+                  "line": 68,
+                  "description": "Inverted `if` branch condition at line 68",
+                  "killed": true
+                },
+                {
+                  "id": "M3",
+                  "type": "invert_condition",
+                  "line": 97,
+                  "description": "Inverted `if` branch condition at line 97",
+                  "killed": true
+                },
+                {
+                  "id": "M4",
+                  "type": "remove_validation_raise",
+                  "line": 66,
+                  "description": "Removed validation `raise` at line 66",
+                  "killed": true
+                },
+                {
+                  "id": "M5",
+                  "type": "flip_comparison",
+                  "line": 68,
+                  "description": "Flipped comparison operator LtE -> Gt at line 68",
+                  "killed": true
+                },
+                {
+                  "id": "M6",
+                  "type": "flip_comparison",
+                  "line": 97,
+                  "description": "Flipped comparison operator Lt -> GtE at line 97",
+                  "killed": true
+                }
+              ]
+            },
+            "logs": ""
+          },
+          {
+            "gate_number": 5,
+            "name": "Requirement-Test Alignment",
+            "status": "passed",
+            "details": "100% criterion coverage (4/4) with zero ambiguity or orphan tests.",
+            "metrics": {
+              "criteria_covered": 4,
+              "criteria_total": 4,
+              "alignment_score": 1.0,
+              "test_functions": [
+                "test_short_help_invalid_ellipsis_raises_value_error",
+                "test_short_help_custom_ellipsis_truncation",
+                "test_short_help_tight_max_length_never_overflows",
+                "test_short_help_preserves_default_sentence_and_raw_behavior"
+              ],
+              "issues": []
+            },
+            "logs": ""
+          },
+          {
+            "gate_number": 6,
+            "name": "Reproducibility Verification",
+            "status": "passed",
+            "details": "Clean container rebuild reproduced identical PASS verdict in 6.238s.",
+            "metrics": {
+              "run1_status": "passed",
+              "run2_status": "passed"
+            },
+            "logs": "Python 3.12.8\nflit_core==3.11.0\niniconfig==2.3.1\npackaging==26.4\npluggy==1.7.0\npytest==8.3.4\nProcessing /tmp/project\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: click\n  Building wheel for click (pyproject.toml): started\n  Building wheel for click (pyproject.toml): finished with status 'done'\n  Created wheel for click: filename=click-8.6.0.dev0-py3-none-any.whl size=129349 sha256=f8a8b8498bd137e1f9fe955000a8a929b2d5ff1d856bd338759f8b4868dd79ad\n  Stored in directory: /tmp/pip-ephem-wheel-cache-030q4tit/wheels/3a/3b/44/a635a299f1d7619235a8cbde1949e8b21d96e88175412af443\nSuccessfully built click\nInstalling collected packages: click\nSuccessfully installed click-8.6.0.dev0\n......                                                                   [100%]\n6 passed in 0.04s\n"
+          },
+          {
+            "gate_number": 7,
+            "name": "Independent Review",
+            "status": "passed",
+            "details": "Deterministic independent rubric passed (no prompt leakage, non-trivial diff, multi-test coverage). Configure a separate reviewer LLM key to enable LLM auditing.",
+            "metrics": {
+              "reviewer_mode": "deterministic_rubric",
+              "flags": []
+            },
+            "logs": ""
+          }
+        ],
+        "mutation_score": 1.0,
+        "alignment_score": 1.0,
+        "needs_human_review": false,
+        "rejection_reasons": []
+      },
+      "package": {
+        "id": "f75636ec-7605-423f-8727-fe35aa92eccd",
+        "task_slug": "click-short-help-custom-ellipsis",
+        "harbor_version": "0.25.0",
+        "package_dir": "C:\\git\\innodata\\data\\harbor_packages\\click-short-help-custom-ellipsis",
+        "schema_valid": true,
+        "schema_errors": [],
+        "harbor_lint": {
+          "exit_code": 0,
+          "passed": true,
+          "findings": [],
+          "stdout": "[]\n",
+          "stderr": ""
+        },
+        "files": [
+          "environment/Dockerfile",
+          "environment/baseline.tar.gz",
+          "environment/docker-compose.yaml",
+          "instruction.md",
+          "solution/reference.patch",
+          "solution/solve.sh",
+          "task.toml",
+          "tests/criterion_mapping.json",
+          "tests/fail_to_pass.json",
+          "tests/pass_to_pass.json",
+          "tests/test.sh",
+          "tests/test_orbit_short_help_ellipsis.py"
+        ]
+      }
+    }
+  ]
+}

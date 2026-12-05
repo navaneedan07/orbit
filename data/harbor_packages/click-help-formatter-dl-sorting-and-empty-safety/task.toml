@@ -1,0 +1,46 @@
+schema_version = "1.4"
+artifacts = [
+    "/workspace/src/click/formatting.py",
+]
+
+[task]
+name = "orbit/click-help-formatter-dl-sorting-and-empty-safety"
+version = "1.0.0"
+description = "Support optional sorting and empty-list safety in HelpFormatter.write_dl"
+authors = [
+    { name = "ORBIT Task Factory", email = "orbit@innodata-hackathon.local" },
+]
+keywords = [
+    "orbit",
+    "click",
+    "api_compatibility",
+    "hard",
+]
+
+[metadata]
+author_name = "ORBIT Task Factory"
+difficulty = "hard"
+category = "api_compatibility"
+repository = "https://github.com/pallets/click"
+baseline_commit = "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+tags = [
+    "coding-task-factory",
+    "pallets-click",
+    "api_compatibility",
+]
+
+[verifier]
+timeout_sec = 300.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 600.0
+user = "orbit"
+
+[environment]
+build_timeout_sec = 600.0
+os = "linux"
+cpus = 2
+memory_mb = 2048
+storage_mb = 4096
+workdir = "/workspace"

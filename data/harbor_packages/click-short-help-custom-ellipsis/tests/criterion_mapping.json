@@ -1,0 +1,14 @@
+{
+  "AC-1": [
+    "test_short_help_invalid_ellipsis_raises_value_error"
+  ],
+  "AC-2": [
+    "test_short_help_custom_ellipsis_truncation"
+  ],
+  "AC-3": [
+    "test_short_help_tight_max_length_never_overflows"
+  ],
+  "AC-4": [
+    "test_short_help_preserves_default_sentence_and_raw_behavior"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+    "job_name": "orbit_click-help-formatter-dl-sorting-and-empty-safety_oracle_1796370382",
+    "jobs_dir": "C:\\git\\innodata\\data\\harbor_jobs",
+    "tasks": [
+        {
+            "path": "C:\\git\\innodata\\data\\harbor_packages\\62dfa8446ee448e1ae13b1041bbce8f8\\click-help-formatter-dl-sorting-and-empty-safety"
+        }
+    ]
+}

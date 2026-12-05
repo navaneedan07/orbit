@@ -1,0 +1,9 @@
+{
+    "job_name": "orbit_click-int-range-step-validation_oracle_1796368504",
+    "jobs_dir": "C:\\git\\innodata\\data\\harbor_jobs",
+    "tasks": [
+        {
+            "path": "C:\\git\\innodata\\data\\harbor_packages\\click-int-range-step-validation"
+        }
+    ]
+}

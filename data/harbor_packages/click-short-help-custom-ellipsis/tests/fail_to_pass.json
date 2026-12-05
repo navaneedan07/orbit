@@ -1,0 +1,6 @@
+[
+  "tests/test_orbit_short_help_ellipsis.py::test_short_help_invalid_ellipsis_raises_value_error",
+  "tests/test_orbit_short_help_ellipsis.py::test_short_help_custom_ellipsis_truncation",
+  "tests/test_orbit_short_help_ellipsis.py::test_short_help_tight_max_length_never_overflows",
+  "tests/test_orbit_short_help_ellipsis.py::test_short_help_preserves_default_sentence_and_raw_behavior"
+]

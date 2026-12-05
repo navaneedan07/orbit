@@ -1,0 +1,2 @@
+error: patch failed: src/click/types.py:728
+error: src/click/types.py: patch does not apply

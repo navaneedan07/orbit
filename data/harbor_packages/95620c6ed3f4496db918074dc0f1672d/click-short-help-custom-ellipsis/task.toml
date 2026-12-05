@@ -1,0 +1,46 @@
+schema_version = "1.4"
+artifacts = [
+    "/workspace/src/click/utils.py",
+]
+
+[task]
+name = "orbit/click-short-help-custom-ellipsis"
+version = "1.0.0"
+description = "Add configurable ellipsis and boundary handling to _make_default_short_help"
+authors = [
+    { name = "ORBIT Task Factory", email = "orbit@innodata-hackathon.local" },
+]
+keywords = [
+    "orbit",
+    "click",
+    "bug_fix",
+    "easy",
+]
+
+[metadata]
+author_name = "ORBIT Task Factory"
+difficulty = "easy"
+category = "bug_fix"
+repository = "https://github.com/pallets/click"
+baseline_commit = "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+tags = [
+    "coding-task-factory",
+    "pallets-click",
+    "bug_fix",
+]
+
+[verifier]
+timeout_sec = 300.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 600.0
+user = "orbit"
+
+[environment]
+build_timeout_sec = 600.0
+os = "linux"
+cpus = 2
+memory_mb = 2048
+storage_mb = 4096
+workdir = "/workspace"

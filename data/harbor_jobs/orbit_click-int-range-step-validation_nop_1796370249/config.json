@@ -1,0 +1,14 @@
+{
+    "job_name": "orbit_click-int-range-step-validation_nop_1796370249",
+    "jobs_dir": "C:\\git\\innodata\\data\\harbor_jobs",
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "C:\\git\\innodata\\data\\harbor_packages\\609dc2baed6c4d9ba4c0a1bcd4b29349\\click-int-range-step-validation"
+        }
+    ]
+}

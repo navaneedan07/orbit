@@ -1,0 +1,91 @@
+1
+00:00:00,700 --> 00:00:05,316
+Imagine asking three different AI assistants to
+fix a bug in your coding project.
+
+2
+00:00:05,316 --> 00:00:07,481
+They all write code fast and say Done!
+
+3
+00:00:07,481 --> 00:00:12,268
+But how do you know whose code actually
+works without breaking the rest of your app?
+
+4
+00:00:14,968 --> 00:00:17,505
+Picking the cheapest AI often backfires.
+
+5
+00:00:17,505 --> 00:00:21,310
+When a cheaper model fails half the time, retries cost more.
+
+6
+00:00:21,310 --> 00:00:24,544
+What matters is the lowest cost per working answer.
+
+7
+00:00:27,244 --> 00:00:28,444
+Meet ORBIT Forge.
+
+8
+00:00:28,444 --> 00:00:33,242
+Think of it like a science lab
+and smart project manager for AI coders.
+
+9
+00:00:33,242 --> 00:00:40,084
+It works in three simple steps: create real coding
+tests, grade every AI fairly, and plan your budget.
+
+10
+00:00:42,784 --> 00:00:49,246
+First, ORBIT reads a real open-source Python
+library called Click, used by millions of developers.
+
+11
+00:00:49,246 --> 00:00:56,368
+It automatically creates four verified coding challenges
+with clear rules, answer keys, and automatic tests.
+
+12
+00:00:59,068 --> 00:01:06,350
+Next, every AI is graded inside a locked, offline Docker
+box, like an exam hall with no internet and no peeking.
+
+13
+00:01:06,350 --> 00:01:13,372
+To pass, its code must solve the new task and
+pass all two thousand six hundred twenty eight existing tests.
+
+14
+00:01:16,272 --> 00:01:21,222
+We ran twenty real tests on Gemini
+and Groq models with zero fake numbers.
+
+15
+00:01:21,222 --> 00:01:27,912
+Gemini 2.5 Flash solved the most tasks at the lowest
+cost: just a quarter of a cent per working fix.
+
+16
+00:01:30,612 --> 00:01:37,050
+Finally, give ORBIT a real project and a
+strict budget, like five thousand rupees for seven days.
+
+17
+00:01:37,050 --> 00:01:45,612
+It picks the best AI team for each task and offers three
+clear plans — Saver, Balanced, and Top Quality — so you never overspend.
+
+18
+00:01:48,712 --> 00:01:49,912
+ORBIT Forge.
+
+19
+00:01:49,912 --> 00:01:52,877
+Stop guessing which AI writes good code.
+
+20
+00:01:52,877 --> 00:01:55,384
+Test it, prove it, and stay on budget.

@@ -1,0 +1,7 @@
+[
+  "tests/test_orbit_int_range_step.py::test_int_range_step_invalid_init_values",
+  "tests/test_orbit_int_range_step.py::test_int_range_step_valid_conversions_and_anchor",
+  "tests/test_orbit_int_range_step.py::test_int_range_step_unaligned_fails_with_bad_parameter",
+  "tests/test_orbit_int_range_step.py::test_int_range_step_clamping_snaps_within_bounds",
+  "tests/test_orbit_int_range_step.py::test_int_range_step_info_dict_and_repr_compat"
+]

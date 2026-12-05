@@ -1,0 +1,11 @@
+{
+    "task": {
+        "path": "C:\\git\\innodata\\data\\harbor_packages\\click-int-range-step-validation"
+    },
+    "trial_name": "click-int-range-step-validation__xxs8Sy3",
+    "trials_dir": "C:\\git\\innodata\\data\\harbor_jobs\\orbit_click-int-range-step-validation_nop_1796368710",
+    "agent": {
+        "name": "nop"
+    },
+    "job_id": "0201f433-db3e-40ba-8a7b-b3ac7713d852"
+}

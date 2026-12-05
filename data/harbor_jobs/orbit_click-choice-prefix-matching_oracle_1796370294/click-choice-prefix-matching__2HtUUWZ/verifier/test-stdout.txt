@@ -1,0 +1,53 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.8, pytest-8.3.4, pluggy-1.7.0 -- /usr/local/bin/python3.12
+cachedir: /tmp/pytest_cache
+rootdir: /workspace
+configfile: pyproject.toml
+collecting ... collected 44 items
+
+tests/test_orbit_choice_prefix.py::test_choice_unique_prefix_resolution_and_case_insensitive PASSED [  2%]
+tests/test_orbit_choice_prefix.py::test_choice_exact_match_takes_precedence_over_prefix PASSED [  4%]
+tests/test_orbit_choice_prefix.py::test_choice_ambiguous_prefix_fails_with_candidates PASSED [  6%]
+tests/test_orbit_choice_prefix.py::test_choice_empty_and_disabled_prefix_rejected PASSED [  9%]
+tests/test_orbit_choice_prefix.py::test_choice_allow_prefix_info_dict_compat PASSED [ 11%]
+tests/test_info_dict.py::test_parameter[Func ParamType] PASSED           [ 13%]
+tests/test_info_dict.py::test_parameter[UNPROCESSED ParamType] PASSED    [ 15%]
+tests/test_info_dict.py::test_parameter[STRING ParamType] PASSED         [ 18%]
+tests/test_info_dict.py::test_parameter[Choice ParamType] PASSED         [ 20%]
+tests/test_info_dict.py::test_parameter[DateTime ParamType] PASSED       [ 22%]
+tests/test_info_dict.py::test_parameter[INT ParamType] PASSED            [ 25%]
+tests/test_info_dict.py::test_parameter[IntRange ParamType] PASSED       [ 27%]
+tests/test_info_dict.py::test_parameter[FLOAT ParamType] PASSED          [ 29%]
+tests/test_info_dict.py::test_parameter[FloatRange ParamType] PASSED     [ 31%]
+tests/test_info_dict.py::test_parameter[Bool ParamType] PASSED           [ 34%]
+tests/test_info_dict.py::test_parameter[UUID ParamType] PASSED           [ 36%]
+tests/test_info_dict.py::test_parameter[File ParamType] PASSED           [ 38%]
+tests/test_info_dict.py::test_parameter[Path ParamType] PASSED           [ 40%]
+tests/test_info_dict.py::test_parameter[Tuple ParamType] PASSED          [ 43%]
+tests/test_info_dict.py::test_parameter[Option] PASSED                   [ 45%]
+tests/test_info_dict.py::test_parameter[Flag Option] PASSED              [ 47%]
+tests/test_info_dict.py::test_parameter[Argument] PASSED                 [ 50%]
+tests/test_info_dict.py::test_command[Command] PASSED                    [ 52%]
+tests/test_info_dict.py::test_command[Group] PASSED                      [ 54%]
+tests/test_info_dict.py::test_command[Nested Group] PASSED               [ 56%]
+tests/test_info_dict.py::test_context PASSED                             [ 59%]
+tests/test_info_dict.py::test_paramtype_no_name PASSED                   [ 61%]
+tests/test_info_dict.py::test_param_to_info_dict_help[None-option] PASSED [ 63%]
+tests/test_info_dict.py::test_param_to_info_dict_help[None-argument] PASSED [ 65%]
+tests/test_info_dict.py::test_param_to_info_dict_help[empty-option] PASSED [ 68%]
+tests/test_info_dict.py::test_param_to_info_dict_help[empty-argument] PASSED [ 70%]
+tests/test_info_dict.py::test_param_to_info_dict_help[single-line-option] PASSED [ 72%]
+tests/test_info_dict.py::test_param_to_info_dict_help[single-line-argument] PASSED [ 75%]
+tests/test_info_dict.py::test_param_to_info_dict_help[multi-line-option] PASSED [ 77%]
+tests/test_info_dict.py::test_param_to_info_dict_help[multi-line-argument] PASSED [ 79%]
+tests/test_info_dict.py::test_param_to_info_dict_deprecated_help[no-help-option] PASSED [ 81%]
+tests/test_info_dict.py::test_param_to_info_dict_deprecated_help[no-help-argument] PASSED [ 84%]
+tests/test_info_dict.py::test_param_to_info_dict_deprecated_help[help-option] PASSED [ 86%]
+tests/test_info_dict.py::test_param_to_info_dict_deprecated_help[help-argument] PASSED [ 88%]
+tests/test_info_dict.py::test_param_to_info_dict_deprecated_help[custom-label-option] PASSED [ 90%]
+tests/test_info_dict.py::test_param_to_info_dict_deprecated_help[custom-label-argument] PASSED [ 93%]
+tests/test_info_dict.py::test_argument_to_info_dict_nargs PASSED         [ 95%]
+tests/test_info_dict.py::test_command_to_info_dict_multiple_arguments PASSED [ 97%]
+tests/test_types/test_Choice.py::test_choice_get_invalid_choice_message PASSED [100%]
+
+============================== 44 passed in 0.13s ==============================
