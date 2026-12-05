@@ -1,148 +1,27 @@
 1
-00:00:00,000 --> 00:00:02,887
-AI coding models are becoming increasingly capable.
+00:00:00,280 --> 00:00:07,943
+Orbit Forge turns measured engineering results into a delivery decision. Here is how it chose between three plans for eight tasks.
 
 2
-00:00:02,887 --> 00:00:07,020
-But choosing the right model for real engineering work remains difficult.
+00:00:09,030 --> 00:00:19,437
+In Orbit’s reference benchmarks, the solution earns a passing reward and the unchanged baseline earns zero. That gives the team a meaningful test of whether a model actually solved the task.
 
 3
-00:00:07,020 --> 00:00:19,248
-How do we know which model actually solves the task, how much it costs, and whether the
-result works? This is ORBIT Forge, an autonomous coding benchmark factory and outcome-driven AI engineering intelligence platform.
+00:00:20,488 --> 00:00:30,286
+Orbit compares model trials on task completion, regression rate, and cost per successful task. The same model can lead on one type of work and fall behind on another.
 
 4
-00:00:20,748 --> 00:00:28,560
-Static public benchmarks do not continuously represent the
-architecture, dependencies, or regression surfaces of every repository.
+00:00:31,363 --> 00:00:40,246
+For this run, Solly is the input repository. Orbit indexed sixty-four files at this commit and decomposed the proposed work into eight tasks.
 
 5
-00:00:28,560 --> 00:00:38,356
-Meanwhile, choosing models purely by per-token list price or generic rankings
-often backfires when cheaper models require repeated retries or break existing tests.
+00:00:41,322 --> 00:00:51,301
+Orbit uses model evidence to compare quality, balanced, and budget plans under the same twenty-five-hundred-rupee cap. It also reserves funds for verification.
 
 6
-00:00:38,356 --> 00:00:43,284
-Engineering teams need verified software
-outcomes inside a hard, predictable budget.
+00:00:52,363 --> 00:01:01,596
+The quality plan projects seventy percent completion versus fourteen percent for the budget plan. The difference in projected model cost is less than one US cent.
 
 7
-00:00:44,784 --> 00:00:49,447
-ORBIT Forge starts with a real repository pinned to an exact Git commit.
-
-8
-00:00:49,447 --> 00:01:01,299
-Here, we imported pallets slash click at commit 08b803cf and verified its unmodified
-baseline inside Docker: two thousand six hundred twenty-eight passing tests in twenty-one seconds.
-
-9
-00:01:01,299 --> 00:01:11,726
-Instead of dumping the entire repository into an LLM, Tree-sitter
-and Python AST extract symbols, cyclomatic complexity, dependencies, and code-to-test mappings.
-
-10
-00:01:11,726 --> 00:01:22,607
-Using that structural map, the Coding Task Factory generates four orthogonal
-challenges across bug fixes, feature extensions, edge-case handling, and API compatibility.
-
-11
-00:01:22,607 --> 00:01:34,200
-Every task includes explicit requirements, acceptance criteria, a verified unified diff validated by
-git apply check, and an executable pytest suite mapped directly to each criterion.
-
-12
-00:01:35,700 --> 00:01:39,287
-A reference patch is never allowed to certify itself.
-
-13
-00:01:39,287 --> 00:01:55,867
-Every generated task must clear seven automated verification gates inside a network-isolated, read-only, non-root Docker container, including
-live AST mutation testing that achieved eighty to one hundred percent kill rates across all four tasks.
-
-14
-00:01:55,867 --> 00:02:04,597
-Verified tasks export directly into Harbor version 0.25.0 packages
-using schema version 1.4 with a separate verifier environment.
-
-15
-00:02:04,597 --> 00:02:14,748
-Every package passed harbor lint with zero findings, and real harbor run
-trials confirmed oracle reward 1.0 and nop reward 0.0 with full reproducibility.
-
-16
-00:02:16,248 --> 00:02:23,009
-Next, ORBIT benchmarks configured AI models against
-those verified Harbor tasks in isolated containers.
-
-17
-00:02:23,009 --> 00:02:35,481
-Here we see twenty real live trials across Gemini 2.5 Flash, GPT-OSS 120B, and
-GPT-OSS 20B, with zero synthetic rows and unconfigured providers transparently reported rather than fabricated.
-
-18
-00:02:35,481 --> 00:02:42,636
-Five Groq rate-limit errors are isolated as
-infrastructure failures so they never distort coding reliability.
-
-19
-00:02:42,636 --> 00:03:02,328
-Even in this preliminary dataset, a critical insight emerges: Gemini 2.5 Flash achieved sixty-two point five percent task completion at zero point zero
-zero two four six five dollars per successful task, nearly two point five times cheaper per verified success than the lower-priced-per-token 20B model.
-
-20
-00:03:03,828 --> 00:03:08,802
-Those real empirical measurements directly
-power ORBIT's Outcome Intelligence Engine.
-
-21
-00:03:08,802 --> 00:03:25,303
-Given a repository, a product requirements document, a deadline, and a fixed budget, here two thousand five hundred rupees for
-our pallets slash click upgrade, ORBIT scans untrusted text for prompt-injection payloads and decomposes the specification into a validated dependency DAG.
-
-22
-00:03:25,303 --> 00:03:37,766
-Tasks editing overlapping files are automatically serialized into separate parallel waves, and each node
-carries an eight-factor complexity and risk profile grounded in static analysis and real benchmark variance.
-
-23
-00:03:37,766 --> 00:03:51,166
-The deterministic optimizer then computes three constrained scenarios, Budget Optimized, Balanced, and Quality Optimized,
-using bounded geometric retries, verification reserves, and hard budget caps that never silently overspend.
-
-24
-00:03:51,166 --> 00:03:59,124
-When real benchmark history is missing, ORBIT explicitly activates
-cold-start mode with documented uncertainty rather than inventing scores.
-
-25
-00:04:00,624 --> 00:04:15,798
-Once an engineer approves a scenario, ORBIT's sixteen-stage crash-resumable orchestrator executes tasks through a concurrency-safe transactional
-budget guard that reserves maximum estimated cost before every call and settles actual spend into usage records.
-
-26
-00:04:15,798 --> 00:04:29,495
-Every implementation is evaluated by a strictly independent verifier, never the same model, and generated patches
-are staged in the Approval Center with pre-apply rollback snapshots, leaving the user's original repository untouched.
-
-27
-00:04:29,495 --> 00:04:38,116
-If actual spend exceeds estimates by more than twenty-five
-percent or verification fails, execution pauses for approval-gated adaptive replanning.
-
-28
-00:04:38,116 --> 00:04:47,208
-Finally, the outcome report records verified requirements, actual versus projected
-cost, and a zero-orphan integrity audit across all thirty database tables.
-
-29
-00:04:48,708 --> 00:04:52,696
-ORBIT Forge doesn't simply choose which AI model answers a prompt.
-
-30
-00:04:52,696 --> 00:04:58,678
-It helps determine which AI capabilities can
-deliver verified engineering outcomes within a budget.
-
-31
-00:04:58,678 --> 00:05:00,732
-Built for the Innodata AI Hackathon.
+00:01:02,655 --> 00:01:12,313
+With completion as the priority, the quality plan is the strongest candidate for approval. This is Orbit’s planning output. The eight tasks are still pending.

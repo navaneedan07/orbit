@@ -156,7 +156,7 @@ docker compose up --build
 - **Official Demo Guide**: [docs/DEMO_GUIDE.md](docs/DEMO_GUIDE.md)
 - **Known Limitations**: [docs/LIMITATIONS.md](docs/LIMITATIONS.md)
 - **Hackathon Submission Pack**: [submission/BENCHMARK_EVIDENCE_REPORT.md](submission/BENCHMARK_EVIDENCE_REPORT.md), [submission/TECHNICAL_INNOVATION.md](submission/TECHNICAL_INNOVATION.md), [submission/PRESENTATION_SLIDES.md](submission/PRESENTATION_SLIDES.md), [submission/SUBMISSION_CHECKLIST.md](submission/SUBMISSION_CHECKLIST.md)
-- **Rendered Demo Video**: [submission/video/demo_video.mp4](submission/video/demo_video.mp4)
+- **Rendered Demo Video**: [Watch the ORBIT Forge product demo](demo_video.mp4)
 
 ---
 
