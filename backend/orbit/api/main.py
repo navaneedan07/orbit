@@ -98,6 +98,7 @@ app = FastAPI(
 
 from orbit.api.orchestration_router import router as orchestration_router
 from orbit.api.projects_router import router as projects_router
+from orbit.outcome_intel.model_router import MultiModelRouter
 
 app.add_middleware(
     CORSMiddleware,
@@ -410,6 +411,13 @@ def health_check() -> dict[str, Any]:
         "docker": {"available": docker_ok, "info": docker_info},
         "providers": get_provider_status(),
     }
+
+
+@app.get("/api/v1/model-routing")
+def get_model_routing() -> dict[str, Any]:
+    """Return the active multi-model routing table (shown in the Architecture View)."""
+    router = MultiModelRouter()
+    return router.routing_summary()
 
 
 # =====================================================================

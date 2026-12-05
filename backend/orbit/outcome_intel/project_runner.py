@@ -53,7 +53,12 @@ def _utcnow() -> datetime:
 
 
 def _model_provider(model_id: str) -> str:
-    return model_id.split("/", 1)[0] if "/" in model_id else "gemini"
+    """Extract provider prefix from a model_id like 'openrouter/meta-llama/...' or 'gemini/...'."""
+    if "/" not in model_id:
+        return "gemini"
+    prefix = model_id.split("/", 1)[0]
+    # openrouter/... → provider is openrouter
+    return prefix
 
 
 class ProjectExecutionRunner:
@@ -137,8 +142,16 @@ class ProjectExecutionRunner:
         self, assigned_model_id: str
     ) -> tuple[str, bool]:
         """Return (model_id, provider_is_configured) for live execution."""
-        status = get_provider_status()
+        from orbit.config import get_settings
+        settings = get_settings()
         prov = _model_provider(assigned_model_id)
+
+        # OpenRouter: configured when OPENROUTER_API_KEY or PRUNE_API_KEY is set
+        if prov == "openrouter":
+            configured = bool(settings.openrouter_api_key or settings.prune_api_key)
+            return assigned_model_id, configured
+
+        status = get_provider_status()
         if status.get(prov, {}).get("configured"):
             return assigned_model_id, True
         return assigned_model_id, False
@@ -365,6 +378,25 @@ class ProjectExecutionRunner:
         ver_model = str(assignment.get("verifier_model_id") or "isolated_docker_pytest_verifier")
         if ver_model == impl_model:
             ver_model = "isolated_docker_pytest_verifier"
+
+        # Reroute stale Ollama assignments through MultiModelRouter at execution time.
+        # This handles resumed workflows whose plans were approved before routing was wired in.
+        from orbit.config import get_settings as _get_settings
+        if _get_settings().prototype_mode and impl_model.startswith("ollama/"):
+            from orbit.outcome_intel.model_router import MultiModelRouter
+            _router = MultiModelRouter()
+            _task_category = getattr(target, "task_category", "feature_development")
+            _routed = _router.assign(_task_category)
+            _VERIFIER_FALLBACK = {
+                "bug_fixing": "testing", "feature_development": "refactoring",
+                "testing": "documentation", "documentation": "bug_fixing",
+                "refactoring": "feature_development", "security_improvements": "testing",
+                "performance_optimization": "refactoring", "integration_work": "testing",
+            }
+            _ver_routed = _router.assign(_VERIFIER_FALLBACK.get(_task_category, "testing"))
+            impl_model = _routed.model_id
+            ver_model = _ver_routed.model_id
+            print(f"[orbit] Rerouted stale ollama: task={target.task_key} impl={impl_model} ver={ver_model}", flush=True)
 
         # TRANSACTIONAL HARD BUDGET RESERVATION BEFORE INVOCATION (Concurrency-Safe)
         idem_key = f"exec:{plan.id}:{target.id}:{uuid.uuid4().hex[:12]}"

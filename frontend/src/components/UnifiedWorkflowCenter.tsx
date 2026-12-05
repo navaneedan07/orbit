@@ -553,7 +553,7 @@ export function UnifiedWorkflowCenter({
                         </div>
                         <button
                           type="button"
-                          onClick={() => handleApprovePlan(snapshot.project.id, sc.plan_id, sc.scenario_type)}
+                          onClick={() => handleApprovePlan(snapshot.project?.id ?? snapshot.project_id, sc.plan_id, sc.scenario_type)}
                           className="mt-3 w-full rounded bg-[#0052CC] py-1.5 text-[16px] font-semibold text-white hover:bg-[#003E99]"
                         >
                           Approve {sc.scenario_type.replace("_", " ")}

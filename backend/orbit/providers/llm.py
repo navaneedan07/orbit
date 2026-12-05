@@ -319,6 +319,7 @@ class ProviderAdapter:
         import litellm
 
         litellm.drop_params = True
+        settings = get_settings()
         kwargs: dict[str, Any] = {
             "model": model_id,
             "messages": [
@@ -330,6 +331,24 @@ class ProviderAdapter:
             "timeout": timeout_sec,
         }
         if provider.lower() == "ollama":
+            kwargs["api_base"] = api_key
+        else:
+            kwargs["api_key"] = api_key
+
+        if settings.prune_api_key and provider.lower() not in ("groq", "ollama"):
+            # Prune gateway: caches all calls; repeated demo runs are free.
+            # Groq and Ollama are called directly — Prune only proxies OpenRouter.
+            kwargs["api_base"] = settings.prune_base_url
+            kwargs["api_key"] = settings.prune_api_key
+            if provider.lower() == "openrouter":
+                kwargs["extra_headers"] = {
+                    "X-Upstream-Provider": "openrouter",
+                    "X-OpenRouter-Api-Key": api_key or "",
+                }
+        elif provider.lower() == "openrouter":
+            kwargs["api_base"] = "https://openrouter.ai/api/v1"
+            kwargs["api_key"] = api_key
+        elif provider.lower() == "ollama":
             kwargs["api_base"] = api_key
         else:
             kwargs["api_key"] = api_key

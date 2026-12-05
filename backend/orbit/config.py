@@ -44,6 +44,13 @@ class Settings(BaseSettings):
     groq_api_key: str = Field(default="")
     ollama_base_url: str = Field(default="http://localhost:11434")
 
+    # Prune AI Gateway (optional — routes all LLM calls through Prune for caching + key protection)
+    prune_api_key: str = Field(default="")
+    prune_base_url: str = Field(default="https://api.withprune.com/v1")
+
+    # Prototype mode — use free OpenRouter models with branded display names; zero cost
+    prototype_mode: bool = Field(default=False)
+
     # CORS
     cors_origins: list[str] = Field(
         default_factory=lambda: ["http://localhost:3000", "http://127.0.0.1:3000"]

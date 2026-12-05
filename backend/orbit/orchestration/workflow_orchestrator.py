@@ -55,6 +55,7 @@ from orbit.orchestration.budget_guard import TransactionalBudgetGuard
 from orbit.orchestration.patch_manager import SafePatchApprovalManager
 from orbit.orchestration.recovery import FailureRecoveryPolicy
 from orbit.outcome_intel.decomposer import ProjectDecomposerEngine
+from orbit.outcome_intel.model_router import MultiModelRouter
 from orbit.outcome_intel.project_intel import ProjectIntelligenceEngine, convert_to_usd
 from orbit.outcome_intel.project_runner import ProjectExecutionRunner
 from orbit.outcome_intel.scenario_optimizer import ScenarioOptimizerEngine
@@ -97,6 +98,7 @@ class UnifiedWorkflowOrchestrator:
         self.budget_guard = TransactionalBudgetGuard()
         self.patch_manager = SafePatchApprovalManager()
         self.recovery = FailureRecoveryPolicy()
+        self.model_router = MultiModelRouter()
 
     def _append_audit(self, run: UnifiedWorkflowRunRecord, stage: str, event: str, detail: dict[str, Any]) -> None:
         log = list(run.audit_log_json or [])
@@ -318,6 +320,65 @@ class UnifiedWorkflowOrchestrator:
         tasks, waves = self.decomposer.decompose_project(db, project, analysis, reqs)
         return {"task_count": len(tasks), "waves_count": len(waves), "execution_waves": waves}
 
+    def _apply_model_routing(self, db: Session, project_id: str, tasks: list[EngineeringTaskRecord]) -> dict[str, Any]:
+        """Override plan assignments with MultiModelRouter decisions after the optimizer creates plans.
+
+        Each assignment's selected_model_id is replaced by the router's choice for that task type.
+        The verifier is always a different model to enforce independent verification.
+        """
+        plans = (
+            db.query(ExecutionPlanRecord)
+            .filter(ExecutionPlanRecord.project_id == project_id)
+            .all()
+        )
+        task_type_map = {t.task_key: (t.task_category or "feature_development") for t in tasks}
+
+        # Pick a different task type for the verifier to guarantee implementer != verifier
+        VERIFIER_FALLBACK: dict[str, str] = {
+            "bug_fixing": "testing",
+            "feature_development": "refactoring",
+            "testing": "documentation",
+            "documentation": "bug_fixing",
+            "refactoring": "feature_development",
+            "security_improvements": "testing",
+            "performance_optimization": "refactoring",
+            "integration_work": "testing",
+        }
+
+        routing_applied: list[dict[str, Any]] = []
+        for plan in plans:
+            assignments = list(plan.assignments_json or [])
+            for assignment in assignments:
+                task_key = assignment.get("task_key", "")
+                task_type = task_type_map.get(task_key, "feature_development")
+                routed = self.model_router.assign(task_type)
+                verifier_type = VERIFIER_FALLBACK.get(task_type, "testing")
+                verifier = self.model_router.assign(verifier_type)
+
+                assignment["selected_model_id"] = routed.model_id
+                assignment["selected_model_display_name"] = routed.display_name
+                assignment["provider"] = routed.provider
+                assignment["verifier_model_id"] = verifier.model_id
+                assignment["verifier_display_name"] = verifier.display_name
+                assignment["routing_rationale"] = routed.rationale
+                assignment["is_prototype_routing"] = routed.is_prototype
+
+                routing_applied.append({
+                    "task_key": task_key,
+                    "task_type": task_type,
+                    "implementer": routed.display_name,
+                    "verifier": verifier.display_name,
+                })
+
+            plan.assignments_json = assignments
+
+        db.commit()
+        return {
+            "plans_updated": len(plans),
+            "routing_summary": self.model_router.routing_summary(),
+            "assignments_updated": routing_applied,
+        }
+
     def _stage_scenarios_generated(self, db: Session, run: UnifiedWorkflowRunRecord, project: ProjectRecord) -> dict[str, Any]:
         tasks = (
             db.query(EngineeringTaskRecord)
@@ -333,11 +394,13 @@ class UnifiedWorkflowOrchestrator:
             include_synthetic=False,
             only_configured_providers=bool(cfg.get("only_configured_providers", True)),
         )
+        routing = self._apply_model_routing(db, project.id, tasks)
         return {
             "scenarios_count": len(opt["scenarios"]),
             "cold_start_mode": opt["cold_start_mode"],
             "real_benchmark_models_count": opt["real_benchmark_models_count"],
             "scenario_plan_ids": {s["scenario_type"]: s["plan_id"] for s in opt["scenarios"]},
+            "model_routing": routing["routing_summary"],
         }
 
     def _stage_plan_approved(self, db: Session, run: UnifiedWorkflowRunRecord, project: ProjectRecord) -> dict[str, Any] | None:
@@ -368,6 +431,15 @@ class UnifiedWorkflowOrchestrator:
         simulate_failure: bool = False,
         cost_multiplier: float = 1.0,
     ) -> dict[str, Any]:
+        # Always re-apply routing before execution so resuming workflows
+        # pick up the correct models even if stage 10 was already checkpointed.
+        tasks = (
+            db.query(EngineeringTaskRecord)
+            .filter(EngineeringTaskRecord.project_id == project.id)
+            .all()
+        )
+        self._apply_model_routing(db, project.id, tasks)
+
         cfg = run.config_json or {}
         mode = execution_mode_override or str(cfg.get("execution_mode", "live"))
         steps: list[dict[str, Any]] = []
